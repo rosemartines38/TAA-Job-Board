@@ -78,11 +78,85 @@ def norm_state(s):
     return STATE_NAMES.get(s.lower(), s.upper()[:2])
 
 
+# NC cities and towns we expect to see. Anything else gets flagged in report.json
+# so a human can check it, instead of silently showing junk in the dropdown.
+KNOWN_CITIES = TRIANGLE | {
+    "charlotte", "greensboro", "winston-salem", "high point", "burlington", "fayetteville",
+    "spring lake", "wilmington", "leland", "belville", "bolivia", "supply", "calabash",
+    "hampstead", "jacksonville", "morehead city", "new bern", "greenville", "rocky mount",
+    "wilson", "goldsboro", "asheville", "arden", "weaverville", "hendersonville", "boone",
+    "hickory", "statesville", "mooresville", "huntersville", "cornelius", "davidson",
+    "concord", "kannapolis", "gastonia", "belmont", "matthews", "mint hill", "pineville",
+    "indian trail", "monroe", "waxhaw", "salisbury", "lexington", "thomasville", "kernersville",
+    "clemmons", "elon", "graham", "gibsonville", "henderson", "oxford", "roxboro", "lumberton",
+    "southern pines", "aberdeen", "pinehurst", "harrisburg", "fort mill", "huntersville",
+}
+
+# Neighborhoods / alternate spellings -> the city people would search for.
+CITY_ALIASES = {
+    "uptown charlotte": "charlotte", "south end": "charlotte", "southpark": "charlotte",
+    "ballantyne": "charlotte", "university city": "charlotte", "noda": "charlotte",
+    "north hills": "raleigh", "downtown raleigh": "raleigh", "brier creek": "raleigh",
+    "downtown durham": "durham", "rtp": "research triangle park",
+    "winston salem": "winston-salem", "fuquay varina": "fuquay-varina",
+    "mt holly": "mount holly", "n. myrtle beach": "north myrtle beach",
+}
+
+SMALL_WORDS = {"at", "of", "the", "and", "on", "in"}
+
+
+def nice_case(s):
+    words = s.split(" ")
+    return " ".join(w if (i and w in SMALL_WORDS) else "-".join(p[:1].upper() + p[1:] for p in w.split("-"))
+                    for i, w in enumerate(words))
+
+
+def clean_location(raw):
+    """Turn whatever a hiring system puts in 'city' into (city, property).
+
+    Handles things like:
+      'Hawthorne At Friendly - 900 Hobbs Rd - Greensboro'  -> ('Greensboro', 'Hawthorne At Friendly')
+      'Hrp Corporate - 804 Green Valley Road - #300 - Greensboro' -> ('Greensboro', 'Hrp Corporate')
+      'Uptown Charlotte' -> ('Charlotte', None)
+      'Cary / Morrisville' -> ('Cary', None)
+      '2 Locations' -> ('', None)   (shown as 'Multiple locations')
+    """
+    raw = re.sub(r"\s+", " ", (raw or "")).strip()
+    if not raw or re.fullmatch(r"\d+ locations?", raw, re.I):
+        return "", None
+    prop = None
+    # "Property - street address - City": the city is the last real segment.
+    parts = [p.strip() for p in re.split(r"\s+-\s+", raw) if p.strip()]
+    if len(parts) > 1:
+        prop = parts[0]
+        raw = parts[-1]
+    # drop a trailing state / zip / country: "Raleigh, NC 27601, US"
+    raw = re.split(r",", raw)[0].strip()
+    # "Cary / Morrisville" -> first city
+    raw = re.split(r"\s*/\s*|\s+or\s+|\s*&\s*", raw)[0].strip()
+    key = raw.lower().replace(".", "").strip()
+    key = CITY_ALIASES.get(key, key)
+    # last resort: a known city hiding inside a longer string ("Evolve Lake Norman Mooresville")
+    if key not in KNOWN_CITIES:
+        hits = [c for c in KNOWN_CITIES if re.search(rf"\b{re.escape(c)}\b", key)]
+        if hits:
+            leftover = re.sub(rf"\b{re.escape(max(hits, key=len))}\b", "", key).strip(" .-")
+            is_direction = re.fullmatch(r"(n|s|e|w|north|south|east|west|downtown|uptown|greater)?", leftover)
+            if prop is None and not is_direction:
+                prop = nice_case(raw)
+            key = max(hits, key=len)
+    if re.search(r"\d|#|\btbd\b", key):  # an address, not a city
+        return "", prop
+    return nice_case(key), prop
+
+
 def job(title, url, city, state, posted=None, pay=None):
+    city, prop = clean_location(city)
     return {
         "title": (title or "").strip(),
         "url": url,
-        "city": (city or "").strip().title() if city else "",
+        "city": city,
+        "property": prop,
         "state": norm_state(state),
         "posted_at": (posted or "")[:10] or None,
         "pay_range": pay,
@@ -270,7 +344,7 @@ def main():
         prev = json.loads(OUT.read_text())
         old = {j["url"] + "|" + j["title"]: j for j in prev.get("jobs", [])}
 
-    jobs, report = [], []
+    jobs, report, unknown_cities = [], [], {}
     for e in csv.DictReader(EMPLOYERS.open(encoding="utf-8")):
         if e["enabled"].strip().lower() != "yes":
             continue
@@ -285,6 +359,8 @@ def main():
                 j["employer"] = e["employer"]
                 j["role_category"] = categorize(j["title"])
                 j["triangle"] = j["city"].lower() in TRIANGLE
+                if j["city"] and j["city"].lower() not in KNOWN_CITIES:
+                    unknown_cities[j["city"]] = e["employer"]
                 j["first_seen"] = old.get(key, {}).get("first_seen", TODAY)
                 j["is_active"] = True
             jobs.extend(found)
@@ -310,7 +386,8 @@ def main():
                    "employers": len({j["employer"] for j in unique})},
         "jobs": unique,
     }, indent=1))
-    (ROOT / "data" / "report.json").write_text(json.dumps(report, indent=1))
+    (ROOT / "data" / "report.json").write_text(json.dumps(
+        {"employers": report, "cities_to_check": unknown_cities}, indent=1))
     print(f"\nWrote {len(unique)} NC jobs ({sum(j['triangle'] for j in unique)} in the Triangle).")
 
 

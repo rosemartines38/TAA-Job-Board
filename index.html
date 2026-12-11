@@ -42,7 +42,7 @@
 <div class="proto">Prototype for the TAA Community Outreach Committee. Listings are pulled automatically from employer career sites.</div>
 <main>
   <div class="filters">
-    <input id="q" placeholder="Search job title or company">
+    <input id="q" placeholder="Search job, company or property">
     <select id="employer"><option value="">All companies</option></select>
     <select id="city"><option value="">All cities</option></select>
     <select id="cat"><option value="">All role types</option></select>
@@ -79,6 +79,17 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 
 function fill(sel, vals){ [...new Set(vals)].filter(Boolean).sort().forEach(v => sel.add(new Option(v[0].toUpperCase()+v.slice(1), v))); }
 
+// City menu only lists cities in the chosen area, each with its job count.
+function fillCities(){
+  const sel = $("city"), keep = sel.value;
+  const pool = JOBS.filter(j => j.city && ($("area").value === "nc" || j.triangle));
+  const counts = {};
+  pool.forEach(j => counts[j.city] = (counts[j.city] || 0) + 1);
+  sel.length = 1;
+  Object.keys(counts).sort().forEach(c => sel.add(new Option(`${c} (${counts[c]})`, c)));
+  sel.value = counts[keep] ? keep : "";
+}
+
 function filtered(){
   const q = $("q").value.toLowerCase();
   return JOBS.filter(j =>
@@ -88,7 +99,7 @@ function filtered(){
     (!$("cat").value || j.role_category === $("cat").value) &&
     (!$("newOnly").checked || j.first_seen >= weekAgo) &&
     (!$("payOnly").checked || j.pay_range) &&
-    (!q || (j.title + " " + j.employer).toLowerCase().includes(q))
+    (!q || (j.title + " " + j.employer + " " + (j.property || "")).toLowerCase().includes(q))
   ).sort((a,b) => String(a[sortK] ?? "").localeCompare(String(b[sortK] ?? "")) * sortDir);
 }
 
@@ -101,8 +112,8 @@ function render(){
   $("rows").innerHTML = list.length ? list.slice(0, 1000).map(j => `
     <tr>
       <td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${j.first_seen >= weekAgo ? '<span class="new">NEW</span>' : ""}
-        <div class="cat">${esc(j.role_category)}</div></td>
-      <td>${esc(j.employer)}</td><td>${esc(j.city)}</td>
+        <div class="cat">${esc(j.role_category)}${j.property ? " · " + esc(j.property) : ""}</div></td>
+      <td>${esc(j.employer)}</td><td>${esc(j.city || "Multiple locations")}</td>
       <td>${esc(j.pay_range || "")}</td><td>${esc(j.first_seen)}</td>
     </tr>`).join("") : '<tr><td colspan="5" class="empty">No jobs match these filters.</td></tr>';
 }
@@ -118,13 +129,14 @@ function downloadCSV(){
 fetch("data/jobs.json").then(r => r.json()).then(d => {
   JOBS = d.jobs;
   fill($("employer"), JOBS.map(j => j.employer));
-  fill($("city"), JOBS.map(j => j.city));
+  fillCities();
   fill($("cat"), JOBS.map(j => j.role_category));
   $("updated").textContent = "Last updated " + new Date(d.generated_at).toLocaleString() + ". Updated daily.";
   render();
 }).catch(() => $("rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load jobs.</td></tr>');
 
-["q","employer","city","cat","area","newOnly","payOnly"].forEach(id => $(id).addEventListener("input", render));
+["q","employer","city","cat","newOnly","payOnly"].forEach(id => $(id).addEventListener("input", render));
+$("area").addEventListener("input", () => { fillCities(); render(); });
 document.querySelectorAll("th").forEach(th => th.onclick = () => { sortDir = sortK === th.dataset.k ? -sortDir : 1; sortK = th.dataset.k; render(); });
 $("csv").onclick = downloadCSV;
 </script>
