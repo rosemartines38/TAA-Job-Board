@@ -22,8 +22,8 @@
   },
   {
    "employer": "CWS Apartments",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://cwsapartments.wd5.myworkdayjobs.com/wday/cxs/cwsapartments/External-CWS/jobs",
-   "jobs": 0
+   "status": "ok",
+   "jobs": 3
   },
   {
    "employer": "Cardinal Group",
@@ -127,8 +127,8 @@
   },
   {
    "employer": "RangeWater Real Estate",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://liverangewater.wd1.myworkdayjobs.com/wday/cxs/liverangewater/RangeWaterRealEstate/jobs",
-   "jobs": 0
+   "status": "ok",
+   "jobs": 24
   },
   {
    "employer": "Sentral",
