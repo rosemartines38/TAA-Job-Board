@@ -1,0 +1,290 @@
+"""TAA job board scraper.
+
+Reads employers.csv, pulls open jobs from each employer's hiring system,
+keeps NC jobs (and tags Triangle-area ones), and writes site/data/jobs.json.
+
+Run:  python scraper/scrape.py
+"""
+import csv
+import json
+import re
+import sys
+import time
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
+
+import requests
+
+ROOT = Path(__file__).resolve().parent
+EMPLOYERS = ROOT / "employers.csv"
+OUT = ROOT / "data" / "jobs.json"
+TODAY = date.today().isoformat()
+
+S = requests.Session()
+S.headers.update({
+    "User-Agent": "Mozilla/5.0 (TAA Job Board; contact via triangleaptassn.org)",
+    "Accept": "application/json, text/html;q=0.9",
+})
+TIMEOUT = 30
+
+# Cities counted as "Triangle" (Wake, Durham, Orange, Johnston, Chatham + nearby).
+TRIANGLE = {
+    "raleigh", "durham", "chapel hill", "carrboro", "cary", "apex", "morrisville",
+    "wake forest", "garner", "holly springs", "fuquay-varina", "fuquay varina",
+    "knightdale", "wendell", "zebulon", "rolesville", "hillsborough", "clayton",
+    "smithfield", "pittsboro", "mebane", "research triangle park", "rtp",
+    "creedmoor", "youngsville", "benson", "angier", "siler city", "sanford",
+}
+
+CATEGORIES = [  # first match wins
+    ("maintenance", r"mainten|technician|\btech\b|make.?ready|hvac|service (tech|manager)|engineer|painter|electric|plumb"),
+    ("groundskeeping", r"ground|porter|housekeep|custodi|janitor|landscap|cleaner"),
+    ("leasing", r"leas|sales|marketing"),
+    ("management", r"property manager|community manager|assistant manager|business manager|portfolio|regional|director|supervisor"),
+    ("office", r"admin|accounting|bookkeep|receptionist|office|resident services|compliance"),
+]
+
+
+def categorize(title):
+    t = title.lower()
+    for name, pat in CATEGORIES:
+        if re.search(pat, t):
+            return name
+    return "other"
+
+
+def job(title, url, city, state, posted=None, pay=None):
+    return {
+        "title": (title or "").strip(),
+        "url": url,
+        "city": (city or "").strip().title() if city else "",
+        "state": (state or "").strip().upper()[:2],
+        "posted_at": (posted or "")[:10] or None,
+        "pay_range": pay,
+    }
+
+
+def fmt_pay(lo, hi, per=None):
+    if not lo and not hi:
+        return None
+    f = lambda v: f"${float(v):,.2f}".replace(".00", "")
+    s = f"{f(lo)} - {f(hi)}" if lo and hi and float(lo) != float(hi) else f(lo or hi)
+    return f"{s}/{per.lower()}" if per else s
+
+
+# ---------- adapters: one per hiring system ----------
+
+def greenhouse(url):
+    token = urlparse(url).path.strip("/").split("/")[0]
+    r = S.get(f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs", timeout=TIMEOUT)
+    r.raise_for_status()
+    for j in r.json()["jobs"]:
+        loc = (j.get("location") or {}).get("name", "")
+        city, _, st = loc.partition(",")
+        yield job(j["title"], j["absolute_url"], city, st.strip(), j.get("updated_at"))
+
+
+def workday(url):
+    u = urlparse(url)
+    tenant = u.netloc.split(".")[0]
+    parts = [p for p in u.path.split("/") if p and not re.fullmatch(r"[a-z]{2}-[A-Z]{2}", p)]
+    site = parts[0]
+    api = f"https://{u.netloc}/wday/cxs/{tenant}/{site}/jobs"
+    offset = 0
+    while True:
+        r = S.post(api, json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}, timeout=TIMEOUT)
+        r.raise_for_status()
+        d = r.json()
+        posts = d.get("jobPostings", [])
+        for j in posts:
+            loc = j.get("locationsText", "")  # e.g. "Raleigh, NC" or "2 Locations"
+            m = re.match(r"(?:[A-Z]{2}\s*-\s*)?([^,]+),\s*([A-Z]{2})", loc)
+            city, st = (m.group(1), m.group(2)) if m else (loc, "")
+            yield job(j["title"], f"https://{u.netloc}/{site}{j['externalPath']}", city, st)
+        offset += 20
+        if not posts or offset >= d.get("total", 0) or offset > 2000:
+            break
+        time.sleep(0.5)
+
+
+def ultipro(url):
+    u = urlparse(url)
+    m = re.search(r"/([A-Z0-9]+)/JobBoard/([0-9a-f-]+)", u.path, re.I)
+    tenant, board = m.group(1), m.group(2)
+    base = f"https://{u.netloc}/{tenant}/JobBoard/{board}"
+    skip = 0
+    while True:
+        body = {"opportunitySearch": {"Top": 50, "Skip": skip, "QueryString": "", "OrderBy": [
+            {"Value": "postedDateDesc", "PropertyName": "PostedDate", "Ascending": False}], "Filters": []},
+            "matchCriteria": {"PreferredJobs": [], "Educations": [], "LicenseAndCertifications": [],
+                              "Skills": [], "hasNoLicenses": False, "SkippedSkills": []}}
+        r = S.post(f"{base}/JobBoardView/LoadSearchResults", json=body, timeout=TIMEOUT)
+        r.raise_for_status()
+        d = r.json()
+        opps = d.get("opportunities", [])
+        for j in opps:
+            locs = j.get("Locations") or [{}]
+            for loc in locs:
+                a = loc.get("Address") or {}
+                st = (a.get("State") or {}).get("Code", "")
+                yield job(j["Title"], f"{base}/OpportunityDetail?opportunityId={j['Id']}", a.get("City"), st, j.get("PostedDate"))
+        skip += 50
+        if not opps or skip >= d.get("totalCount", 0):
+            break
+
+
+def adp(url):
+    q = parse_qs(urlparse(url).query)
+    cid, ccid = q["cid"][0], q.get("ccId", [""])[0]
+    api = "https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions"
+    skip = 0
+    while True:
+        r = S.get(api, params={"cid": cid, "ccId": ccid, "lang": "en_US", "locale": "en_US",
+                               "$top": 50, "$skip": skip}, timeout=TIMEOUT)
+        r.raise_for_status()
+        d = r.json()
+        reqs = d.get("jobRequisitions", [])
+        for j in reqs:
+            for loc in j.get("requisitionLocations") or [{}]:
+                a = loc.get("address", {})
+                st = (a.get("countrySubdivisionLevel1") or {}).get("codeValue", "")
+                link = (f"https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html"
+                        f"?cid={cid}&ccId={ccid}&lang=en_US&selectedMenuKey=CareerCenter&jobId={j['itemID']}")
+                yield job(j["requisitionTitle"], link, a.get("cityName"), st, j.get("postDate"))
+        skip += 50
+        if len(reqs) < 50:
+            break
+
+
+def ukgready(url):
+    u = urlparse(url)
+    company = re.search(r"/ta/([^./]+)\.careers", u.path).group(1)
+    api = f"https://{u.netloc}/ta/rest/ui/recruitment/companies/%7C{company}/job-requisitions"
+    offset = 0
+    while True:
+        r = S.get(api, params={"offset": offset, "size": 50, "sort": "desc", "lang": "en-US"}, timeout=TIMEOUT)
+        r.raise_for_status()
+        reqs = r.json().get("job_requisitions", [])
+        for j in reqs:
+            loc = j.get("location") or {}
+            pay = fmt_pay(j.get("base_pay_from"), j.get("base_pay_to"), j.get("base_pay_frequency"))
+            yield job(j["job_title"], f"https://{u.netloc}/ta/{company}.careers?ShowJob={j['id']}",
+                      loc.get("city"), loc.get("state"), None, pay)
+        offset += 50
+        if len(reqs) < 50:
+            break
+
+
+def paylocity(url):
+    r = S.get(url, timeout=TIMEOUT)
+    r.raise_for_status()
+    m = re.search(r"window\.pageData\s*=\s*(\{.*?\});\s*</script>", r.text, re.S)
+    if not m:
+        raise ValueError("pageData not found")
+    for j in json.loads(m.group(1)).get("Jobs", []):
+        loc = j.get("JobLocation") or {}
+        yield job(j["JobTitle"], f"https://recruiting.paylocity.com/Recruiting/Jobs/Details/{j['JobId']}",
+                  loc.get("City"), loc.get("State"), j.get("PublishedDate"))
+
+
+def workable(url):
+    account = urlparse(url).path.strip("/").split("/")[0]
+    api = f"https://apply.workable.com/api/v3/accounts/{account}/jobs"
+    token = None
+    while True:
+        body = {"query": "", "location": [], "department": [], "worktype": [], "remote": []}
+        if token:
+            body["token"] = token
+        r = S.post(api, json=body, timeout=TIMEOUT)
+        r.raise_for_status()
+        d = r.json()
+        for j in d.get("results", []):
+            loc = j.get("location") or {}
+            yield job(j["title"], f"https://apply.workable.com/{account}/j/{j['shortcode']}/",
+                      loc.get("city"), loc.get("region"), j.get("published"))
+        token = d.get("nextPage")
+        if not token:
+            break
+
+
+def bamboohr(url):
+    host = urlparse(url).netloc
+    r = S.get(f"https://{host}/careers/list", timeout=TIMEOUT)
+    r.raise_for_status()
+    for j in r.json().get("result", []):
+        loc = j.get("location") or {}
+        yield job(j["jobOpeningName"], f"https://{host}/careers/{j['id']}", loc.get("city"), loc.get("state"))
+
+
+def breezy(url):
+    host = urlparse(url).netloc
+    r = S.get(f"https://{host}/json", timeout=TIMEOUT)
+    r.raise_for_status()
+    for j in r.json():
+        loc = j.get("location") or {}
+        st = (loc.get("state") or {}).get("id", "") if isinstance(loc.get("state"), dict) else loc.get("state")
+        yield job(j["name"], j["url"], loc.get("city"), st, j.get("published_date"))
+
+
+ADAPTERS = {
+    "greenhouse": greenhouse, "workday": workday, "ultipro": ultipro, "adp": adp,
+    "ukgready": ukgready, "paylocity": paylocity, "workable": workable,
+    "bamboohr": bamboohr, "breezy": breezy,
+}
+
+
+# ---------- main ----------
+
+def main():
+    old = {}
+    if OUT.exists():
+        prev = json.loads(OUT.read_text())
+        old = {j["url"] + "|" + j["title"]: j for j in prev.get("jobs", [])}
+
+    jobs, report = [], []
+    for e in csv.DictReader(EMPLOYERS.open(encoding="utf-8")):
+        if e["enabled"].strip().lower() != "yes":
+            continue
+        fn = ADAPTERS.get(e["system"])
+        if not fn:
+            report.append({"employer": e["employer"], "status": "no adapter", "jobs": 0})
+            continue
+        try:
+            found = [j for j in fn(e["careers_url"]) if j["state"] == "NC"]
+            for j in found:
+                key = j["url"] + "|" + j["title"]
+                j["employer"] = e["employer"]
+                j["role_category"] = categorize(j["title"])
+                j["triangle"] = j["city"].lower() in TRIANGLE
+                j["first_seen"] = old.get(key, {}).get("first_seen", TODAY)
+                j["is_active"] = True
+            jobs.extend(found)
+            report.append({"employer": e["employer"], "status": "ok", "jobs": len(found)})
+            print(f"OK    {e['employer']}: {len(found)} NC jobs")
+        except Exception as ex:  # one broken site shouldn't stop the run
+            report.append({"employer": e["employer"], "status": f"error: {ex}"[:200], "jobs": 0})
+            print(f"FAIL  {e['employer']}: {ex}", file=sys.stderr)
+        time.sleep(1)
+
+    # dedupe (multi-location postings can repeat)
+    seen, unique = set(), []
+    for j in jobs:
+        k = (j["employer"], j["title"], j["city"], j["url"])
+        if k not in seen:
+            seen.add(k)
+            unique.append(j)
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "counts": {"jobs": len(unique), "triangle": sum(j["triangle"] for j in unique),
+                   "employers": len({j["employer"] for j in unique})},
+        "jobs": unique,
+    }, indent=1))
+    (ROOT / "data" / "report.json").write_text(json.dumps(report, indent=1))
+    print(f"\nWrote {len(unique)} NC jobs ({sum(j['triangle'] for j in unique)} in the Triangle).")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle Apartment Jobs</title>
+<style>
+  :root { --navy:#123049; --teal:#1f7a8c; --bg:#f6f7f9; --line:#e3e6ea; --muted:#5b6670; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:#1b2228; }
+  header { background:var(--navy); color:#fff; padding:28px 24px 22px; }
+  header h1 { margin:0 0 6px; font-size:26px; }
+  header p { margin:0; opacity:.85; font-size:15px; }
+  .proto { background:#fff4d6; color:#6b4e00; padding:8px 24px; font-size:14px; border-bottom:1px solid #f0dc9c; }
+  main { max-width:1200px; margin:0 auto; padding:20px 24px 60px; }
+  .filters { display:grid; grid-template-columns:2fr repeat(4,1fr); gap:10px; margin-bottom:12px; }
+  input, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; background:#fff; }
+  .toggles { display:flex; gap:18px; align-items:center; flex-wrap:wrap; font-size:14px; margin-bottom:16px; }
+  .toggles button { margin-left:auto; padding:8px 14px; border:1px solid var(--teal); color:var(--teal); background:#fff; border-radius:8px; cursor:pointer; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
+  th { background:#eef1f4; cursor:pointer; user-select:none; white-space:nowrap; }
+  tr:hover td { background:#f9fbfc; }
+  a { color:var(--teal); font-weight:600; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .new { background:#e3f4e9; color:#1d6b3a; font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px; margin-left:6px; }
+  .cat { font-size:12px; color:var(--muted); text-transform:capitalize; }
+  .empty { padding:40px; text-align:center; color:var(--muted); }
+  footer { color:var(--muted); font-size:13px; margin-top:18px; }
+  @media (max-width:800px){ .filters{grid-template-columns:1fr 1fr} .stats{grid-template-columns:1fr 1fr} th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Triangle Apartment Jobs</h1>
+  <p>Open roles at apartment communities across Raleigh, Durham, Chapel Hill and the surrounding area, all in one place.</p>
+</header>
+<div class="proto">Prototype for the TAA Community Outreach Committee. Listings are pulled automatically from employer career sites.</div>
+<main>
+  <div class="filters">
+    <input id="q" placeholder="Search job title or company">
+    <select id="employer"><option value="">All companies</option></select>
+    <select id="city"><option value="">All cities</option></select>
+    <select id="cat"><option value="">All role types</option></select>
+    <select id="area">
+      <option value="triangle">Triangle only</option>
+      <option value="nc">All of NC</option>
+    </select>
+  </div>
+  <div class="toggles">
+    <label><input type="checkbox" id="newOnly" style="width:auto"> New this week only</label>
+    <label><input type="checkbox" id="payOnly" style="width:auto"> Shows pay</label>
+    <button id="csv">Download CSV</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sJobs">–</b><span>Open jobs</span></div>
+    <div class="stat"><b id="sNew">–</b><span>New this week</span></div>
+    <div class="stat"><b id="sEmp">–</b><span>Companies</span></div>
+    <div class="stat"><b id="sPay">–</b><span>With pay listed</span></div>
+  </div>
+  <table>
+    <thead><tr>
+      <th data-k="title">Job</th><th data-k="employer">Company</th><th data-k="city">City</th>
+      <th data-k="pay_range">Pay</th><th data-k="first_seen">Posted</th>
+    </tr></thead>
+    <tbody id="rows"><tr><td colspan="5" class="empty">Loading jobs…</td></tr></tbody>
+  </table>
+  <footer id="updated"></footer>
+</main>
+<script>
+let JOBS = [], sortK = "first_seen", sortDir = -1;
+const $ = id => document.getElementById(id);
+const weekAgo = new Date(Date.now() - 7*864e5).toISOString().slice(0,10);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function fill(sel, vals){ [...new Set(vals)].filter(Boolean).sort().forEach(v => sel.add(new Option(v[0].toUpperCase()+v.slice(1), v))); }
+
+function filtered(){
+  const q = $("q").value.toLowerCase();
+  return JOBS.filter(j =>
+    ($("area").value === "nc" || j.triangle) &&
+    (!$("employer").value || j.employer === $("employer").value) &&
+    (!$("city").value || j.city === $("city").value) &&
+    (!$("cat").value || j.role_category === $("cat").value) &&
+    (!$("newOnly").checked || j.first_seen >= weekAgo) &&
+    (!$("payOnly").checked || j.pay_range) &&
+    (!q || (j.title + " " + j.employer).toLowerCase().includes(q))
+  ).sort((a,b) => String(a[sortK] ?? "").localeCompare(String(b[sortK] ?? "")) * sortDir);
+}
+
+function render(){
+  const list = filtered();
+  $("sJobs").textContent = list.length.toLocaleString();
+  $("sNew").textContent = list.filter(j => j.first_seen >= weekAgo).length;
+  $("sEmp").textContent = new Set(list.map(j => j.employer)).size;
+  $("sPay").textContent = list.filter(j => j.pay_range).length;
+  $("rows").innerHTML = list.length ? list.slice(0, 1000).map(j => `
+    <tr>
+      <td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${j.first_seen >= weekAgo ? '<span class="new">NEW</span>' : ""}
+        <div class="cat">${esc(j.role_category)}</div></td>
+      <td>${esc(j.employer)}</td><td>${esc(j.city)}</td>
+      <td>${esc(j.pay_range || "")}</td><td>${esc(j.first_seen)}</td>
+    </tr>`).join("") : '<tr><td colspan="5" class="empty">No jobs match these filters.</td></tr>';
+}
+
+function downloadCSV(){
+  const cols = ["title","employer","city","state","pay_range","role_category","first_seen","url"];
+  const out = [cols.join(",")].concat(filtered().map(j => cols.map(c => `"${String(j[c] ?? "").replace(/"/g,'""')}"`).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([out.join("\n")], {type:"text/csv"}));
+  a.download = "triangle-apartment-jobs.csv"; a.click();
+}
+
+fetch("data/jobs.json").then(r => r.json()).then(d => {
+  JOBS = d.jobs;
+  fill($("employer"), JOBS.map(j => j.employer));
+  fill($("city"), JOBS.map(j => j.city));
+  fill($("cat"), JOBS.map(j => j.role_category));
+  $("updated").textContent = "Last updated " + new Date(d.generated_at).toLocaleString() + ". Updated daily.";
+  render();
+}).catch(() => $("rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load jobs.</td></tr>');
+
+["q","employer","city","cat","area","newOnly","payOnly"].forEach(id => $(id).addEventListener("input", render));
+document.querySelectorAll("th").forEach(th => th.onclick = () => { sortDir = sortK === th.dataset.k ? -sortDir : 1; sortK = th.dataset.k; render(); });
+$("csv").onclick = downloadCSV;
+</script>
+</body>
+</html>
