@@ -1,0 +1,157 @@
+[
+ {
+  "employer": "Allegiant-Carter Property Management",
+  "status": "ok",
+  "jobs": 0
+ },
+ {
+  "employer": "Bainbridge",
+  "status": "ok",
+  "jobs": 1
+ },
+ {
+  "employer": "Birge & Held",
+  "status": "ok",
+  "jobs": 0
+ },
+ {
+  "employer": "BlueCore Residential",
+  "status": "ok",
+  "jobs": 0
+ },
+ {
+  "employer": "CWS Apartments",
+  "status": "error: 429 Client Error: Too Many Requests for url: https://cwsapartments.wd5.myworkdayjobs.com/wday/cxs/cwsapartments/External-CWS/jobs",
+  "jobs": 0
+ },
+ {
+  "employer": "Cardinal Group",
+  "status": "ok",
+  "jobs": 8
+ },
+ {
+  "employer": "Carter Haston",
+  "status": "ok",
+  "jobs": 4
+ },
+ {
+  "employer": "Comstock",
+  "status": "ok",
+  "jobs": 11
+ },
+ {
+  "employer": "Continental Realty Corporation",
+  "status": "ok",
+  "jobs": 1
+ },
+ {
+  "employer": "Cortland Partners",
+  "status": "ok",
+  "jobs": 8
+ },
+ {
+  "employer": "Dasmin REsidential",
+  "status": "ok",
+  "jobs": 3
+ },
+ {
+  "employer": "Dominium",
+  "status": "ok",
+  "jobs": 3
+ },
+ {
+  "employer": "Embrey",
+  "status": "ok",
+  "jobs": 0
+ },
+ {
+  "employer": "Equity Residential",
+  "status": "error: 429 Client Error: Too Many Requests for url: https://equitylifestyleproperties.wd5.myworkdayjobs.com/wday/cxs/equitylifestyleproperties/ELS/jobs",
+  "jobs": 0
+ },
+ {
+  "employer": "HHHunt Communities",
+  "status": "ok",
+  "jobs": 6
+ },
+ {
+  "employer": "Hawthorne Residential Partners",
+  "status": "ok",
+  "jobs": 30
+ },
+ {
+  "employer": "Middleburg Communities",
+  "status": "ok",
+  "jobs": 13
+ },
+ {
+  "employer": "Mission Rock Residential",
+  "status": "ok",
+  "jobs": 2
+ },
+ {
+  "employer": "Monument Real Estate Services",
+  "status": "ok",
+  "jobs": 1
+ },
+ {
+  "employer": "NHE",
+  "status": "ok",
+  "jobs": 0
+ },
+ {
+  "employer": "Olympus Property Group",
+  "status": "ok",
+  "jobs": 3
+ },
+ {
+  "employer": "PRG Real Estate",
+  "status": "ok",
+  "jobs": 1
+ },
+ {
+  "employer": "Pedcor Homes Corporation",
+  "status": "ok",
+  "jobs": 0
+ },
+ {
+  "employer": "Pedcor Management Corp.",
+  "status": "ok",
+  "jobs": 2
+ },
+ {
+  "employer": "Pegasus Residential",
+  "status": "ok",
+  "jobs": 17
+ },
+ {
+  "employer": "RangeWater Real Estate",
+  "status": "error: 429 Client Error: Too Many Requests for url: https://liverangewater.wd1.myworkdayjobs.com/wday/cxs/liverangewater/RangeWaterRealEstate/jobs",
+  "jobs": 0
+ },
+ {
+  "employer": "Sentral",
+  "status": "ok",
+  "jobs": 0
+ },
+ {
+  "employer": "TRG Management Company",
+  "status": "error: 429 Client Error: Too Many Requests for url: https://relatedgroup.wd503.myworkdayjobs.com/wday/cxs/relatedgroup/trgcareers/jobs",
+  "jobs": 0
+ },
+ {
+  "employer": "Tribridge Residential",
+  "status": "ok",
+  "jobs": 3
+ },
+ {
+  "employer": "Waterton Residential",
+  "status": "ok",
+  "jobs": 2
+ },
+ {
+  "employer": "Weinstein Properties",
+  "status": "ok",
+  "jobs": 10
+ }
+]
