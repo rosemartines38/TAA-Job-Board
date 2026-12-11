@@ -180,7 +180,8 @@ def greenhouse(url):
     for j in r.json()["jobs"]:
         loc = (j.get("location") or {}).get("name", "")
         city, _, st = loc.partition(",")
-        yield job(j["title"], j["absolute_url"], city, st.strip(), j.get("updated_at"))
+        # updated_at changes whenever a posting is edited, so only trust first_published
+        yield job(j["title"], j["absolute_url"], city, st.strip(), j.get("first_published"))
 
 
 def workday(url):
@@ -339,10 +340,13 @@ ADAPTERS = {
 # ---------- main ----------
 
 def main():
-    old = {}
+    old, tracking_since = {}, TODAY
     if OUT.exists():
         prev = json.loads(OUT.read_text())
         old = {j["url"] + "|" + j["title"]: j for j in prev.get("jobs", [])}
+        # The first day we ran, every job looked "new". Remember that day so the
+        # site doesn't label those older jobs NEW.
+        tracking_since = prev.get("tracking_since") or prev.get("generated_at", TODAY)[:10]
 
     jobs, report, unknown_cities = [], [], {}
     for e in csv.DictReader(EMPLOYERS.open(encoding="utf-8")):
@@ -382,6 +386,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "tracking_since": tracking_since,
         "counts": {"jobs": len(unique), "triangle": sum(j["triangle"] for j in unique),
                    "employers": len({j["employer"] for j in unique})},
         "jobs": unique,
