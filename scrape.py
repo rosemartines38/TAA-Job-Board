@@ -88,9 +88,33 @@ KNOWN_CITIES = TRIANGLE | {
     "hickory", "statesville", "mooresville", "huntersville", "cornelius", "davidson",
     "concord", "kannapolis", "gastonia", "belmont", "matthews", "mint hill", "pineville",
     "indian trail", "monroe", "waxhaw", "salisbury", "lexington", "thomasville", "kernersville",
-    "clemmons", "elon", "graham", "gibsonville", "henderson", "oxford", "roxboro", "lumberton",
+    "clemmons", "elon", "graham", "mocksville", "asheboro", "reidsville", "eden", "jamestown",
+    "oak ridge", "summerfield", "lewisville", "gibsonville", "henderson", "oxford", "roxboro", "lumberton",
     "southern pines", "aberdeen", "pinehurst", "harrisburg", "fort mill", "huntersville",
 }
+
+# Regions job seekers recognize, used to group the city menu for "All of NC".
+REGIONS = {
+    "triangle": TRIANGLE,
+    "charlotte": {"charlotte", "huntersville", "cornelius", "davidson", "mooresville", "concord",
+                  "kannapolis", "harrisburg", "gastonia", "belmont", "mount holly", "matthews",
+                  "mint hill", "pineville", "indian trail", "monroe", "waxhaw", "statesville",
+                  "salisbury", "fort mill"},
+    "triad": {"greensboro", "winston-salem", "high point", "burlington", "graham", "elon",
+              "gibsonville", "kernersville", "clemmons", "lexington", "thomasville", "mocksville",
+              "asheboro", "reidsville", "eden", "jamestown", "oak ridge", "summerfield", "lewisville"},
+    "coast": {"wilmington", "leland", "belville", "bolivia", "supply", "calabash", "hampstead",
+              "jacksonville", "morehead city", "new bern"},
+    "sandhills": {"fayetteville", "spring lake", "southern pines", "aberdeen", "pinehurst", "lumberton"},
+    "east": {"greenville", "rocky mount", "wilson", "goldsboro", "henderson", "oxford", "roxboro"},
+    "mountains": {"asheville", "arden", "weaverville", "hendersonville", "boone", "hickory"},
+}
+
+
+def region_of(city):
+    c = (city or "").lower()
+    return next((r for r, towns in REGIONS.items() if c in towns), "other")
+
 
 # Neighborhoods / alternate spellings -> the city people would search for.
 CITY_ALIASES = {
@@ -363,6 +387,7 @@ def main():
                 j["employer"] = e["employer"]
                 j["role_category"] = categorize(j["title"])
                 j["triangle"] = j["city"].lower() in TRIANGLE
+                j["region"] = region_of(j["city"])
                 if j["city"] and j["city"].lower() not in KNOWN_CITIES:
                     unknown_cities[j["city"]] = e["employer"]
                 j["first_seen"] = old.get(key, {}).get("first_seen", TODAY)

@@ -145,6 +145,12 @@ const T = {
     updated: d => `Last updated ${d}.`,
     moreJobs: "Looking for more?", taaCareer: "Triangle Apartment Association Career Center",
     loadErr: "Jobs couldn't load. Please refresh the page.",
+    regions: { triangle: "Triangle (Raleigh, Durham, Chapel Hill)", charlotte: "Charlotte area", triad: "Triad (Greensboro, Winston-Salem, High Point)",
+               coast: "Coast (Wilmington area)", sandhills: "Fayetteville & Sandhills", east: "Eastern NC",
+               mountains: "Mountains (Asheville area)", other: "Other NC" },
+    regionShort: { triangle: "Triangle", charlotte: "Charlotte area", triad: "Triad", coast: "Coast",
+                   sandhills: "Fayetteville & Sandhills", east: "Eastern NC", mountains: "Mountains", other: "Other NC" },
+    allRegion: r => `All ${r}`,
     cats: { maintenance: "Maintenance & repairs", leasing: "Leasing & sales", groundskeeping: "Grounds & cleaning",
             management: "Management", office: "Office & admin", other: "Other" },
     guide: `
@@ -188,6 +194,12 @@ const T = {
     updated: d => `Última actualización: ${d}.`,
     moreJobs: "¿Buscas más?", taaCareer: "Centro de Empleo de la Triangle Apartment Association (en inglés)",
     loadErr: "No se pudieron cargar los empleos. Por favor, actualiza la página.",
+    regions: { triangle: "Triángulo (Raleigh, Durham, Chapel Hill)", charlotte: "Área de Charlotte", triad: "Triad (Greensboro, Winston-Salem, High Point)",
+               coast: "Costa (área de Wilmington)", sandhills: "Fayetteville y Sandhills", east: "Este de Carolina del Norte",
+               mountains: "Montañas (área de Asheville)", other: "Otras zonas de NC" },
+    regionShort: { triangle: "el Triángulo", charlotte: "el área de Charlotte", triad: "el Triad", coast: "la Costa",
+                   sandhills: "Fayetteville y Sandhills", east: "el Este de NC", mountains: "las Montañas", other: "otras zonas" },
+    allRegion: r => `Todo ${r}`,
     cats: { maintenance: "Mantenimiento y reparaciones", leasing: "Alquileres y ventas", groundskeeping: "Jardinería y limpieza",
             management: "Gerencia", office: "Oficina y administración", other: "Otros" },
     guide: `
@@ -256,7 +268,23 @@ function buildMenus() {
   const count = key => pool.reduce((m, j) => (j[key] && (m[j[key]] = (m[j[key]] || 0) + 1), m), {});
   setOptions($("area"), [["triangle", t("triangle")], ["nc", t("nc")]], $("area").value || "triangle");
   const cities = count("city");
-  setOptions($("city"), [["", t("anyCity")], ...Object.keys(cities).sort().map(c => [c, `${c} (${cities[c]})`])], $("city").value);
+  if ($("area").value === "nc") {
+    // All of NC: group towns under regions people recognize, each with an "All of <region>" choice.
+    const keep = $("city").value, sel = $("city");
+    const byRegion = {};
+    pool.forEach(j => { if (j.city) (byRegion[j.region || "other"] ||= new Set()).add(j.city); });
+    const regionCount = r => pool.filter(j => (j.region || "other") === r).length;
+    const order = ["triangle", "charlotte", "triad", "coast", "sandhills", "east", "mountains", "other"];
+    sel.innerHTML = `<option value="">${esc(t("anyCity"))}</option>` + order.filter(r => byRegion[r]).map(r => {
+      const name = t("regions")[r];
+      const towns = [...byRegion[r]].sort().map(c => `<option value="${esc(c)}">${esc(c)} (${cities[c]})</option>`).join("");
+      const all = byRegion[r].size > 1 ? `<option value="r:${r}">${esc(t("allRegion")(t("regionShort")[r]))} (${regionCount(r)})</option>` : "";
+      return `<optgroup label="${esc(name)}">${all}${towns}</optgroup>`;
+    }).join("");
+    sel.value = [...sel.options].some(o => o.value === keep) ? keep : "";
+  } else {
+    setOptions($("city"), [["", t("anyCity")], ...Object.keys(cities).sort().map(c => [c, `${c} (${cities[c]})`])], $("city").value);
+  }
   const cats = count("role_category");
   const catOrder = ["maintenance", "leasing", "groundskeeping", "management", "office", "other"];
   setOptions($("cat"), [["", t("anyType")], ...catOrder.filter(c => cats[c]).map(c => [c, `${t("cats")[c]} (${cats[c]})`])], $("cat").value);
@@ -269,7 +297,9 @@ function filtered() {
   const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
   const list = JOBS.filter(j => {
     if (!inArea(j)) return false;
-    if ($("city").value && j.city !== $("city").value) return false;
+    const place = $("city").value;
+    if (place.startsWith("r:")) { if ((j.region || "other") !== place.slice(2)) return false; }
+    else if (place && j.city !== place) return false;
     if ($("cat").value && j.role_category !== $("cat").value) return false;
     if ($("employer").value && j.employer !== $("employer").value) return false;
     if ($("entryOnly").checked && !isEntry(j)) return false;
