@@ -4,129 +4,355 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Triangle Apartment Jobs</title>
+<meta name="description" content="Open jobs at apartment communities in Raleigh, Durham, Chapel Hill and nearby: leasing, maintenance, grounds and more. Updated every day.">
+<meta property="og:title" content="Triangle Apartment Jobs">
+<meta property="og:description" content="Open jobs at apartment communities across the Triangle, updated every day.">
 <style>
-  :root { --navy:#123049; --teal:#1f7a8c; --bg:#f6f7f9; --line:#e3e6ea; --muted:#5b6670; }
+  :root { --navy:#123049; --teal:#17707f; --bg:#f5f6f8; --line:#dfe3e8; --muted:#56626d; --green:#1d6b3a; --greenbg:#e3f4e9; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:#1b2228; }
-  header { background:var(--navy); color:#fff; padding:28px 24px 22px; }
-  header h1 { margin:0 0 6px; font-size:26px; }
-  header p { margin:0; opacity:.85; font-size:15px; }
-  .proto { background:#fff4d6; color:#6b4e00; padding:8px 24px; font-size:14px; border-bottom:1px solid #f0dc9c; }
-  main { max-width:1200px; margin:0 auto; padding:20px 24px 60px; }
-  .filters { display:grid; grid-template-columns:2fr repeat(4,1fr); gap:10px; margin-bottom:12px; }
-  input, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; background:#fff; }
-  .toggles { display:flex; gap:18px; align-items:center; flex-wrap:wrap; font-size:14px; margin-bottom:16px; }
-  .toggles button { margin-left:auto; padding:8px 14px; border:1px solid var(--teal); color:var(--teal); background:#fff; border-radius:8px; cursor:pointer; }
-  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
-  .stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
-  .stat b { display:block; font-size:22px; }
-  .stat span { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
-  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); }
-  th { background:#eef1f4; cursor:pointer; user-select:none; white-space:nowrap; }
-  tr:hover td { background:#f9fbfc; }
-  a { color:var(--teal); font-weight:600; text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  .new { background:#e3f4e9; color:#1d6b3a; font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px; margin-left:6px; }
-  .cat { font-size:12px; color:var(--muted); text-transform:capitalize; }
-  .empty { padding:40px; text-align:center; color:var(--muted); }
-  footer { color:var(--muted); font-size:13px; margin-top:18px; }
-  @media (max-width:800px){ .filters{grid-template-columns:1fr 1fr} .stats{grid-template-columns:1fr 1fr} th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none} }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:#1b2228; font-size:16px; line-height:1.45; }
+  a { color:var(--teal); }
+  .wrap { max-width:860px; margin:0 auto; padding:0 16px; }
+  header { background:var(--navy); color:#fff; padding:22px 0 20px; }
+  header .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  header h1 { margin:0 0 4px; font-size:26px; line-height:1.2; }
+  header p { margin:0; opacity:.9; }
+  .lang { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:999px; padding:6px 12px; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .filters { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin:16px 0 12px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  input[type=search], select { width:100%; padding:11px 12px; border:1px solid #c9cfd6; border-radius:10px; font-size:16px; background:#fff; color:inherit; }
+  .checks { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; border:1px solid #c9cfd6; border-radius:999px; padding:7px 12px; font-size:15px; cursor:pointer; background:#fff; user-select:none; }
+  .chip input { margin:0; width:16px; height:16px; accent-color:var(--teal); }
+  .chip:has(input:checked) { border-color:var(--teal); background:#e8f4f6; }
+  details.more { margin-top:10px; }
+  details.more summary { cursor:pointer; color:var(--teal); font-size:15px; }
+  details.more select { margin-top:8px; }
+  .count { margin:4px 2px 10px; color:var(--muted); font-size:15px; }
+  .count b { color:#1b2228; }
+  .job { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .job h2 { font-size:18px; margin:0 0 2px; line-height:1.3; }
+  .job h2 a { color:#1b2228; text-decoration:none; }
+  .job h2 a:hover { text-decoration:underline; }
+  .co { color:#2d3740; }
+  .meta { color:var(--muted); font-size:15px; margin-top:2px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { font-size:13px; font-weight:600; padding:3px 8px; border-radius:6px; background:#eef1f4; color:#3b4650; }
+  .tag.new { background:#fff1cc; color:#6b4e00; }
+  .tag.entry { background:#e8f4f6; color:#0f5561; }
+  .tag.pay { background:var(--greenbg); color:var(--green); }
+  .bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .apply { display:inline-block; background:var(--teal); color:#fff; text-decoration:none; font-weight:600; padding:10px 16px; border-radius:10px; }
+  .apply:hover { background:#125c68; }
+  .posted { color:var(--muted); font-size:14px; }
+  .empty { background:#fff; border:1px dashed #c9cfd6; border-radius:12px; padding:28px 16px; text-align:center; color:var(--muted); }
+  .empty button, .showmore { margin-top:10px; padding:10px 16px; border-radius:10px; border:1px solid var(--teal); background:#fff; color:var(--teal); font-size:16px; cursor:pointer; }
+  .showmore { display:block; width:100%; margin:4px 0 16px; }
+  .guide { background:#fff; border:1px solid var(--line); border-radius:12px; padding:2px 16px; margin:16px 0; }
+  .guide summary { cursor:pointer; font-weight:600; padding:12px 0; }
+  .guide h3 { font-size:16px; margin:14px 0 2px; }
+  .guide p, .guide li { margin:0 0 6px; color:#2d3740; }
+  .guide ul { padding-left:20px; margin:6px 0 14px; }
+  footer { color:var(--muted); font-size:14px; padding:8px 0 40px; }
+  footer p { margin:0 0 8px; }
+  .row .full { grid-column:1 / -1; }
+  details.more .row { margin-top:8px; }
+  @media (max-width:560px) {
+    header { padding:16px 0 14px; } header h1 { font-size:21px; } header p { font-size:14px; }
+    .filters { padding:12px; margin-top:12px; }
+    .row { gap:8px; margin-top:8px; }
+    input[type=search], select { padding:9px 10px; }
+    .checks { gap:6px; margin-top:10px; } .chip { padding:5px 10px; font-size:14px; }
+    details.more .row { grid-template-columns:1fr; }
+    .guide { margin:12px 0; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Triangle Apartment Jobs</h1>
-  <p>Open roles at apartment communities across Raleigh, Durham, Chapel Hill and the surrounding area, all in one place.</p>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 data-t="title"></h1>
+        <p data-t="tagline"></p>
+      </div>
+      <button class="lang" id="lang" type="button"></button>
+    </div>
+  </div>
 </header>
-<div class="proto">Prototype for the TAA Community Outreach Committee. Listings are pulled automatically from employer career sites.</div>
-<main>
-  <div class="filters">
-    <input id="q" placeholder="Search job title or company">
-    <select id="employer"><option value="">All companies</option></select>
-    <select id="city"><option value="">All cities</option></select>
-    <select id="cat"><option value="">All role types</option></select>
-    <select id="area">
-      <option value="triangle">Triangle only</option>
-      <option value="nc">All of NC</option>
-    </select>
-  </div>
-  <div class="toggles">
-    <label><input type="checkbox" id="newOnly" style="width:auto"> New this week only</label>
-    <label><input type="checkbox" id="payOnly" style="width:auto"> Shows pay</label>
-    <button id="csv">Download CSV</button>
-  </div>
-  <div class="stats">
-    <div class="stat"><b id="sJobs">–</b><span>Open jobs</span></div>
-    <div class="stat"><b id="sNew">–</b><span>New this week</span></div>
-    <div class="stat"><b id="sEmp">–</b><span>Companies</span></div>
-    <div class="stat"><b id="sPay">–</b><span>With pay listed</span></div>
-  </div>
-  <table>
-    <thead><tr>
-      <th data-k="title">Job</th><th data-k="employer">Company</th><th data-k="city">City</th>
-      <th data-k="pay_range">Pay</th><th data-k="first_seen">Posted</th>
-    </tr></thead>
-    <tbody id="rows"><tr><td colspan="5" class="empty">Loading jobs…</td></tr></tbody>
-  </table>
-  <footer id="updated"></footer>
+
+<main class="wrap">
+  <details class="guide" id="guide">
+    <summary data-t="guideTitle"></summary>
+    <div id="guideBody"></div>
+  </details>
+
+  <section class="filters" aria-label="Filters">
+    <label class="sr" for="q" data-t="searchLabel"></label>
+    <input type="search" id="q" autocomplete="off">
+    <div class="row">
+      <div><label class="sr" for="area" data-t="areaLabel"></label><select id="area"></select></div>
+      <div><label class="sr" for="city" data-t="cityLabel"></label><select id="city"></select></div>
+      <div class="full"><label class="sr" for="cat" data-t="typeLabel"></label><select id="cat"></select></div>
+    </div>
+    <div class="checks">
+      <label class="chip"><input type="checkbox" id="entryOnly"><span data-t="entryOnly"></span></label>
+      <label class="chip"><input type="checkbox" id="payOnly"><span data-t="payOnly"></span></label>
+      <label class="chip"><input type="checkbox" id="newOnly"><span data-t="newOnly"></span></label>
+    </div>
+    <details class="more">
+      <summary data-t="moreFilters"></summary>
+      <div class="row">
+        <div><label class="sr" for="employer" data-t="companyLabel"></label><select id="employer"></select></div>
+        <div><label class="sr" for="sort" data-t="sortLabel"></label><select id="sort"></select></div>
+      </div>
+    </details>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+  <button class="showmore" id="showmore" type="button" hidden></button>
+
+  <footer>
+    <p data-t="footer1"></p>
+    <p id="updated"></p>
+    <p><span data-t="moreJobs"></span> <a href="https://careers.triangleaptassn.org/" target="_blank" rel="noopener" data-t="taaCareer"></a></p>
+  </footer>
 </main>
+
 <script>
-let JOBS = [], sortK = "first_seen", sortDir = -1;
+const T = {
+  en: {
+    title: "Triangle Apartment Jobs",
+    tagline: "Apartment community jobs in Raleigh, Durham, Chapel Hill and nearby. Updated daily.",
+    langBtn: "Español",
+    guideTitle: "New to apartment jobs? Start here",
+    searchLabel: "Search", searchPh: "Search jobs or companies",
+    areaLabel: "Area", triangle: "Triangle area", nc: "All of North Carolina",
+    cityLabel: "City", anyCity: "Any city",
+    typeLabel: "Job type", anyType: "Any job type",
+    sortLabel: "Sort", newest: "Newest first", payFirst: "Jobs with pay first", az: "Job title A–Z",
+    entryOnly: "Good first job", payOnly: "Shows pay", newOnly: "New this week",
+    moreFilters: "More filters", companyLabel: "Company", anyCompany: "Any company",
+    jobsCount: n => `<b>${n.toLocaleString()}</b> ${n === 1 ? "job" : "jobs"} open`,
+    multi: "Multiple locations",
+    apply: "View & apply", newTag: "New", entryTag: "Good first job",
+    today: "Posted today", yesterday: "Posted yesterday", daysAgo: n => `Posted ${n} days ago`, onDate: d => `Posted ${d}`,
+    empty: "No jobs match these filters right now.", clear: "Clear filters", widen: "Show all of NC",
+    showMore: n => `Show ${n} more jobs`,
+    footer1: "Jobs are collected every day from apartment companies' own career pages. Always check the details on the company's page before you apply.",
+    updated: d => `Last updated ${d}.`,
+    moreJobs: "Looking for more?", taaCareer: "Triangle Apartment Association Career Center",
+    loadErr: "Jobs couldn't load. Please refresh the page.",
+    cats: { maintenance: "Maintenance & repairs", leasing: "Leasing & sales", groundskeeping: "Grounds & cleaning",
+            management: "Management", office: "Office & admin", other: "Other" },
+    guide: `
+      <p>Apartment communities hire for many kinds of jobs, and lots of them don't need a degree. Here are the most common:</p>
+      <h3>Leasing consultant / leasing agent</h3>
+      <p>Shows apartments, helps people apply, and answers residents' questions. A good fit if you like talking with people. Customer service, retail or sales experience helps.</p>
+      <h3>Maintenance technician</h3>
+      <p>Fixes things in apartments: plumbing, appliances, heating and air, electrical. Many people start as a make-ready or assistant technician and learn on the job.</p>
+      <h3>Make-ready</h3>
+      <p>Gets empty apartments ready for new residents: cleaning, painting and small repairs. A common first step into maintenance.</p>
+      <h3>Porter / groundskeeper</h3>
+      <p>Keeps the community clean and looking good: trash pickup, common areas and landscaping. Often open to people without experience.</p>
+      <h3>Tips</h3>
+      <ul>
+        <li>Tap <b>View & apply</b> to apply on the company's own website.</li>
+        <li>Jobs close when they're filled, so apply soon.</li>
+        <li>Read each posting for requirements like a driver's license, weekend shifts or being on call.</li>
+        <li>Many apartment companies offer employees a discount on rent. Ask about it.</li>
+        <li><b>Good first job</b> is our best guess from the job title. Always check the posting.</li>
+      </ul>`
+  },
+  es: {
+    title: "Empleos en apartamentos del Triángulo",
+    tagline: "Empleos en comunidades de apartamentos en Raleigh, Durham, Chapel Hill y alrededores. Se actualiza a diario.",
+    langBtn: "English",
+    guideTitle: "¿Nuevo en trabajos de apartamentos? Empieza aquí",
+    searchLabel: "Buscar", searchPh: "Buscar empleos o empresas",
+    areaLabel: "Zona", triangle: "Zona del Triángulo", nc: "Todo Carolina del Norte",
+    cityLabel: "Ciudad", anyCity: "Cualquier ciudad",
+    typeLabel: "Tipo de empleo", anyType: "Cualquier tipo de empleo",
+    sortLabel: "Ordenar", newest: "Más recientes primero", payFirst: "Con salario primero", az: "Puesto A–Z",
+    entryOnly: "Buen primer empleo", payOnly: "Muestra salario", newOnly: "Nuevos esta semana",
+    moreFilters: "Más filtros", companyLabel: "Empresa", anyCompany: "Cualquier empresa",
+    jobsCount: n => `<b>${n.toLocaleString("es")}</b> ${n === 1 ? "empleo disponible" : "empleos disponibles"}`,
+    multi: "Varias ubicaciones",
+    apply: "Ver y aplicar", newTag: "Nuevo", entryTag: "Buen primer empleo",
+    today: "Publicado hoy", yesterday: "Publicado ayer", daysAgo: n => `Publicado hace ${n} días`, onDate: d => `Publicado el ${d}`,
+    empty: "No hay empleos con estos filtros en este momento.", clear: "Borrar filtros", widen: "Ver todo Carolina del Norte",
+    showMore: n => `Ver ${n} empleos más`,
+    footer1: "Los empleos se recopilan todos los días de las páginas de empleo de cada empresa de apartamentos. Siempre revisa los detalles en la página de la empresa antes de aplicar.",
+    updated: d => `Última actualización: ${d}.`,
+    moreJobs: "¿Buscas más?", taaCareer: "Centro de Empleo de la Triangle Apartment Association (en inglés)",
+    loadErr: "No se pudieron cargar los empleos. Por favor, actualiza la página.",
+    cats: { maintenance: "Mantenimiento y reparaciones", leasing: "Alquileres y ventas", groundskeeping: "Jardinería y limpieza",
+            management: "Gerencia", office: "Oficina y administración", other: "Otros" },
+    guide: `
+      <p>Las comunidades de apartamentos contratan para muchos tipos de empleo, y muchos no requieren título universitario. Estos son los más comunes. Los anuncios de empleo están en inglés, así que incluimos el nombre del puesto en inglés:</p>
+      <h3>Agente de alquileres (Leasing Consultant / Leasing Agent)</h3>
+      <p>Muestra apartamentos, ayuda a las personas a solicitar y responde preguntas de los residentes. Ideal si te gusta tratar con la gente. Ayuda tener experiencia en servicio al cliente, tiendas o ventas.</p>
+      <h3>Técnico de mantenimiento (Maintenance Technician)</h3>
+      <p>Repara cosas en los apartamentos: plomería, electrodomésticos, calefacción y aire acondicionado, electricidad. Muchas personas empiezan como make-ready o técnico asistente y aprenden en el trabajo.</p>
+      <h3>Preparación de apartamentos (Make-Ready)</h3>
+      <p>Prepara los apartamentos vacíos para nuevos residentes: limpieza, pintura y reparaciones pequeñas. Es un primer paso común hacia mantenimiento.</p>
+      <h3>Limpieza y jardinería (Porter / Groundskeeper)</h3>
+      <p>Mantiene la comunidad limpia y en buen estado: recoger basura, áreas comunes y jardines. Muchas veces no requiere experiencia.</p>
+      <h3>Consejos</h3>
+      <ul>
+        <li>Toca <b>Ver y aplicar</b> para aplicar en el sitio web de la empresa.</li>
+        <li>Los empleos se cierran cuando se llenan, así que aplica pronto.</li>
+        <li>Lee cada anuncio para ver requisitos como licencia de conducir, turnos de fin de semana o estar de guardia.</li>
+        <li>Muchas empresas de apartamentos ofrecen a sus empleados un descuento en la renta. Pregunta por él.</li>
+        <li><b>Buen primer empleo</b> es nuestra mejor estimación según el nombre del puesto. Siempre revisa el anuncio.</li>
+      </ul>`
+  }
+};
+
+const PAGE = 40;
+let JOBS = [], META = {}, shown = PAGE;
+let lang = "en";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "").startsWith("es") ? "es" : "en"); } catch (e) {}
 const $ = id => document.getElementById(id);
-const weekAgo = new Date(Date.now() - 7*864e5).toISOString().slice(0,10);
+const t = k => T[lang][k];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const todayISO = new Date().toLocaleDateString("en-CA");
+const daysBetween = iso => Math.round((new Date(todayISO) - new Date(iso)) / 864e5);
 
-function fill(sel, vals){ [...new Set(vals)].filter(Boolean).sort().forEach(v => sel.add(new Option(v[0].toUpperCase()+v.slice(1), v))); }
+// Roles people can usually get without industry experience (a guess from the title).
+const ENTRY = /porter|groundskeep|grounds keeper|housekeep|custodi|janitor|cleaner|make.?ready|apprentice|trainee|helper|leasing (consultant|agent|associate|professional|specialist)|(maintenance|service) (assistant|helper|tech(nician)? i)\b|assistant (maintenance|service)|concierge|front desk|receptionist|painter/i;
+const NOT_ENTRY = /manager|supervisor|director|lead|senior|\bsr\b|\bii\b|\biii\b|regional|chief|specialist ii/i;
+const isEntry = j => ENTRY.test(j.title) && !NOT_ENTRY.test(j.title);
 
-function filtered(){
-  const q = $("q").value.toLowerCase();
-  return JOBS.filter(j =>
-    ($("area").value === "nc" || j.triangle) &&
-    (!$("employer").value || j.employer === $("employer").value) &&
-    (!$("city").value || j.city === $("city").value) &&
-    (!$("cat").value || j.role_category === $("cat").value) &&
-    (!$("newOnly").checked || j.first_seen >= weekAgo) &&
-    (!$("payOnly").checked || j.pay_range) &&
-    (!q || (j.title + " " + j.employer).toLowerCase().includes(q))
-  ).sort((a,b) => String(a[sortK] ?? "").localeCompare(String(b[sortK] ?? "")) * sortDir);
+// "New" = posted in the last 7 days. If the site gave no post date, use the day we first
+// saw it, but not for jobs that were already open on the first day we started tracking.
+function postedDate(j) {
+  if (j.posted_at) return j.posted_at;
+  if (META.tracking_since && j.first_seen <= META.tracking_since) return null;
+  return j.first_seen;
+}
+const isNew = j => { const d = postedDate(j); return d && daysBetween(d) <= 7; };
+function postedText(j) {
+  const d = postedDate(j);
+  if (!d) return "";
+  const n = daysBetween(d);
+  if (n <= 0) return t("today");
+  if (n === 1) return t("yesterday");
+  if (n < 31) return t("daysAgo")(n);
+  return t("onDate")(new Date(d + "T12:00").toLocaleDateString(lang, { month: "short", day: "numeric" }));
 }
 
-function render(){
+function setOptions(sel, items, keep) {
+  sel.innerHTML = items.map(([v, label]) => `<option value="${esc(v)}">${esc(label)}</option>`).join("");
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+}
+
+function inArea(j) { return $("area").value === "nc" || j.triangle; }
+
+function buildMenus() {
+  const pool = JOBS.filter(inArea);
+  const count = key => pool.reduce((m, j) => (j[key] && (m[j[key]] = (m[j[key]] || 0) + 1), m), {});
+  setOptions($("area"), [["triangle", t("triangle")], ["nc", t("nc")]], $("area").value || "triangle");
+  const cities = count("city");
+  setOptions($("city"), [["", t("anyCity")], ...Object.keys(cities).sort().map(c => [c, `${c} (${cities[c]})`])], $("city").value);
+  const cats = count("role_category");
+  const catOrder = ["maintenance", "leasing", "groundskeeping", "management", "office", "other"];
+  setOptions($("cat"), [["", t("anyType")], ...catOrder.filter(c => cats[c]).map(c => [c, `${t("cats")[c]} (${cats[c]})`])], $("cat").value);
+  const emps = count("employer");
+  setOptions($("employer"), [["", t("anyCompany")], ...Object.keys(emps).sort().map(e => [e, `${e} (${emps[e]})`])], $("employer").value);
+  setOptions($("sort"), [["newest", t("newest")], ["pay", t("payFirst")], ["az", t("az")]], $("sort").value || "newest");
+}
+
+function filtered() {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = JOBS.filter(j => {
+    if (!inArea(j)) return false;
+    if ($("city").value && j.city !== $("city").value) return false;
+    if ($("cat").value && j.role_category !== $("cat").value) return false;
+    if ($("employer").value && j.employer !== $("employer").value) return false;
+    if ($("entryOnly").checked && !isEntry(j)) return false;
+    if ($("payOnly").checked && !j.pay_range) return false;
+    if ($("newOnly").checked && !isNew(j)) return false;
+    const hay = `${j.title} ${j.employer} ${j.property || ""} ${j.city} ${t("cats")[j.role_category] || ""}`.toLowerCase();
+    return words.every(w => hay.includes(w));
+  });
+  const by = $("sort").value;
+  const newestKey = j => postedDate(j) || "0000";
+  list.sort((a, b) =>
+    by === "az" ? a.title.localeCompare(b.title) :
+    by === "pay" ? (!!b.pay_range - !!a.pay_range) || newestKey(b).localeCompare(newestKey(a)) :
+    newestKey(b).localeCompare(newestKey(a)) || a.title.localeCompare(b.title));
+  return list;
+}
+
+function card(j) {
+  const where = [j.property, j.city || t("multi")].filter(Boolean).join(" · ");
+  const tags = [
+    isNew(j) && `<span class="tag new">${t("newTag")}</span>`,
+    isEntry(j) && `<span class="tag entry">${t("entryTag")}</span>`,
+    j.pay_range && `<span class="tag pay">${esc(j.pay_range)}</span>`,
+    `<span class="tag">${esc(t("cats")[j.role_category] || "")}</span>`,
+  ].filter(Boolean).join("");
+  return `<article class="job">
+    <h2><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h2>
+    <div class="co">${esc(j.employer)}</div>
+    <div class="meta">${esc(where)}</div>
+    <div class="tags">${tags}</div>
+    <div class="bottom">
+      <span class="posted">${esc(postedText(j))}</span>
+      <a class="apply" href="${esc(j.url)}" target="_blank" rel="noopener">${t("apply")} →</a>
+    </div>
+  </article>`;
+}
+
+function render() {
   const list = filtered();
-  $("sJobs").textContent = list.length.toLocaleString();
-  $("sNew").textContent = list.filter(j => j.first_seen >= weekAgo).length;
-  $("sEmp").textContent = new Set(list.map(j => j.employer)).size;
-  $("sPay").textContent = list.filter(j => j.pay_range).length;
-  $("rows").innerHTML = list.length ? list.slice(0, 1000).map(j => `
-    <tr>
-      <td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>${j.first_seen >= weekAgo ? '<span class="new">NEW</span>' : ""}
-        <div class="cat">${esc(j.role_category)}</div></td>
-      <td>${esc(j.employer)}</td><td>${esc(j.city)}</td>
-      <td>${esc(j.pay_range || "")}</td><td>${esc(j.first_seen)}</td>
-    </tr>`).join("") : '<tr><td colspan="5" class="empty">No jobs match these filters.</td></tr>';
+  $("count").innerHTML = t("jobsCount")(list.length);
+  if (!list.length) {
+    const widen = $("area").value === "triangle" ? `<button type="button" id="widen">${t("widen")}</button> ` : "";
+    $("list").innerHTML = `<div class="empty">${t("empty")}<br>${widen}<button type="button" id="clear">${t("clear")}</button></div>`;
+    $("clear").onclick = clearFilters;
+    if ($("widen")) $("widen").onclick = () => { $("area").value = "nc"; buildMenus(); render(); };
+  } else {
+    $("list").innerHTML = list.slice(0, shown).map(card).join("");
+  }
+  const left = list.length - shown;
+  $("showmore").hidden = left <= 0;
+  $("showmore").textContent = t("showMore")(Math.min(left, PAGE));
 }
 
-function downloadCSV(){
-  const cols = ["title","employer","city","state","pay_range","role_category","first_seen","url"];
-  const out = [cols.join(",")].concat(filtered().map(j => cols.map(c => `"${String(j[c] ?? "").replace(/"/g,'""')}"`).join(",")));
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([out.join("\n")], {type:"text/csv"}));
-  a.download = "triangle-apartment-jobs.csv"; a.click();
+function clearFilters() {
+  ["q"].forEach(id => $(id).value = "");
+  ["city", "cat", "employer"].forEach(id => $(id).value = "");
+  ["entryOnly", "payOnly", "newOnly"].forEach(id => $(id).checked = false);
+  shown = PAGE; buildMenus(); render();
 }
 
-fetch("data/jobs.json").then(r => r.json()).then(d => {
-  JOBS = d.jobs;
-  fill($("employer"), JOBS.map(j => j.employer));
-  fill($("city"), JOBS.map(j => j.city));
-  fill($("cat"), JOBS.map(j => j.role_category));
-  $("updated").textContent = "Last updated " + new Date(d.generated_at).toLocaleString() + ". Updated daily.";
-  render();
-}).catch(() => $("rows").innerHTML = '<tr><td colspan="5" class="empty">Couldn\'t load jobs.</td></tr>');
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  $("guideBody").innerHTML = t("guide");
+  $("q").placeholder = t("searchPh");
+  $("lang").textContent = t("langBtn");
+  $("lang").lang = lang === "en" ? "es" : "en";
+  if (META.generated_at) $("updated").textContent = t("updated")(new Date(META.generated_at).toLocaleString(lang, { dateStyle: "medium", timeStyle: "short" }));
+  buildMenus(); render();
+}
 
-["q","employer","city","cat","area","newOnly","payOnly"].forEach(id => $(id).addEventListener("input", render));
-document.querySelectorAll("th").forEach(th => th.onclick = () => { sortDir = sortK === th.dataset.k ? -sortDir : 1; sortK = th.dataset.k; render(); });
-$("csv").onclick = downloadCSV;
+$("lang").onclick = () => { lang = lang === "en" ? "es" : "en"; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang(); };
+$("area").addEventListener("change", () => { shown = PAGE; buildMenus(); render(); });
+["city", "cat", "employer", "sort", "entryOnly", "payOnly", "newOnly"].forEach(id => $(id).addEventListener("change", () => { shown = PAGE; buildMenus(); render(); }));
+$("q").addEventListener("input", () => { shown = PAGE; render(); });
+$("showmore").onclick = () => { shown += PAGE; render(); };
+
+applyLang();
+fetch("data/jobs.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+  JOBS = d.jobs || []; META = d;
+  applyLang();
+}).catch(() => { $("list").innerHTML = `<div class="empty">${t("loadErr")}</div>`; });
 </script>
 </body>
 </html>
