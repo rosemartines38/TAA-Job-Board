@@ -23,10 +23,23 @@ TODAY = date.today().isoformat()
 
 S = requests.Session()
 S.headers.update({
-    "User-Agent": "Mozilla/5.0 (TAA Job Board; contact via triangleaptassn.org)",
+    "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
     "Accept": "application/json, text/html;q=0.9",
+    "Accept-Language": "en-US,en;q=0.9",
 })
 TIMEOUT = 30
+
+
+def call(method, url, tries=4, **kw):
+    """GET/POST with polite retries when a site says 'too many requests'."""
+    for i in range(tries):
+        r = S.request(method, url, timeout=TIMEOUT, **kw)
+        if r.status_code not in (429, 503) or i == tries - 1:
+            r.raise_for_status()
+            return r
+        wait = int(r.headers.get("Retry-After", 0) or 0) or 10 * (i + 1)
+        time.sleep(min(wait, 60))
 
 # Cities counted as "Triangle" (Wake, Durham, Orange, Johnston, Chatham + nearby).
 TRIANGLE = {
@@ -54,12 +67,23 @@ def categorize(title):
     return "other"
 
 
+STATE_NAMES = {"north carolina": "NC", "south carolina": "SC", "georgia": "GA", "tennessee": "TN",
+               "virginia": "VA", "florida": "FL", "texas": "TX", "arizona": "AZ", "ohio": "OH",
+               "colorado": "CO", "maryland": "MD", "alabama": "AL"}
+
+
+def norm_state(s):
+    s = (s or "").strip()
+    s = re.sub(r"\s*(,|\(|-).*$", "", s) if len(s) > 2 else s
+    return STATE_NAMES.get(s.lower(), s.upper()[:2])
+
+
 def job(title, url, city, state, posted=None, pay=None):
     return {
         "title": (title or "").strip(),
         "url": url,
         "city": (city or "").strip().title() if city else "",
-        "state": (state or "").strip().upper()[:2],
+        "state": norm_state(state),
         "posted_at": (posted or "")[:10] or None,
         "pay_range": pay,
     }
@@ -91,10 +115,13 @@ def workday(url):
     parts = [p for p in u.path.split("/") if p and not re.fullmatch(r"[a-z]{2}-[A-Z]{2}", p)]
     site = parts[0]
     api = f"https://{u.netloc}/wday/cxs/{tenant}/{site}/jobs"
-    offset = 0
+    page = f"https://{u.netloc}/{site}"
+    S.get(page, timeout=TIMEOUT)  # load the careers page first, like a browser would
+    headers = {"Content-Type": "application/json", "Origin": f"https://{u.netloc}", "Referer": page}
+    offset, total = 0, None
     while True:
-        r = S.post(api, json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}, timeout=TIMEOUT)
-        r.raise_for_status()
+        r = call("POST", api, headers=headers,
+                 json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""})
         d = r.json()
         posts = d.get("jobPostings", [])
         for j in posts:
@@ -103,9 +130,10 @@ def workday(url):
             city, st = (m.group(1), m.group(2)) if m else (loc, "")
             yield job(j["title"], f"https://{u.netloc}/{site}{j['externalPath']}", city, st)
         offset += 20
-        if not posts or offset >= d.get("total", 0) or offset > 2000:
+        total = total or d.get("total", 0)  # Workday only reports the total on page 1
+        if not posts or offset >= total or offset > 2000:
             break
-        time.sleep(0.5)
+        time.sleep(2)
 
 
 def ultipro(url):
