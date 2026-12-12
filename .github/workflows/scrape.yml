@@ -23,7 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests zipcodes
+      - run: pip install requests zipcodes playwright
+      - run: python -m playwright install --with-deps chromium
       - run: python scrape.py
       - name: Save updated jobs
         run: |

@@ -570,13 +570,160 @@ def duda_gallery(url):
         yield job(strip_html(title).strip(), link, f"{prop} - {city}" if prop else city, st, extra=loc)
 
 
+def oracle(url):
+    """Oracle Recruiting Cloud (Candidate Experience) sites, e.g. Camden."""
+    u = urlparse(url)
+    site = re.search(r"/sites/([^/]+)", u.path).group(1)
+    offset = 0
+    while offset < 2000:
+        d = call("GET", f"https://{u.netloc}/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
+                 params={"onlyData": "true", "expand": "requisitionList.secondaryLocations",
+                         "finder": f"findReqs;siteNumber={site},limit=200,offset={offset}"}).json()
+        item = (d.get("items") or [{}])[0]
+        reqs = item.get("requisitionList") or []
+        for r in reqs:
+            title = r.get("Title") or ""
+            prop = title.split("|", 1)[1].strip() if "|" in title else ""
+            link = f"https://{u.netloc}/hcmUI/CandidateExperience/en/sites/{site}/job/{r.get('Id')}"
+            locs = [r.get("PrimaryLocation") or ""] + [s.get("Name") or "" for s in r.get("secondaryLocations") or []]
+            for loc in [l for l in locs if l]:
+                parts = [p.strip() for p in loc.split(",")]  # "Raleigh, NC, United States"
+                city, st = (parts[0], parts[1]) if len(parts) >= 2 else (loc, "")
+                yield job(title.split("|")[0].strip(), link, f"{prop} - {city}" if prop else city, st,
+                          r.get("PostedDate"))
+        offset += 200
+        if len(reqs) < 200:
+            break
+
+
+# ---------- sites that only show jobs after their page runs JavaScript ----------
+# These open the page in a headless browser (Playwright), the same as a person would.
+
+DEBUG = {}
+
+
+def _browser_page(p):
+    b = p.chromium.launch()
+    pg = b.new_page(user_agent=S.headers["User-Agent"], viewport={"width": 1280, "height": 900})
+    return b, pg
+
+
+def paycom(url):
+    """Paycom career pages (www.paycomonline.net/v4/ats/web.php/portal/<key>/career-page)."""
+    from playwright.sync_api import sync_playwright
+    cards = {}
+    with sync_playwright() as p:
+        b, pg = _browser_page(p)
+        try:
+            pg.goto(url, wait_until="networkidle", timeout=90000)
+            pg.wait_for_selector('a[href*="/jobs/"]', timeout=30000)
+            n = 1
+            while n <= 60:
+                for href, text in pg.eval_on_selector_all(
+                        'a[href*="/jobs/"]', "els => els.map(a => [a.href, a.innerText])"):
+                    cards.setdefault(href, text)
+                nxt = pg.get_by_role("button", name=str(n + 1), exact=True)
+                if nxt.count() == 0:
+                    break
+                first = pg.eval_on_selector('a[href*="/jobs/"]', "a => a.href")
+                nxt.first.click()
+                try:
+                    pg.wait_for_function(
+                        "f => { const a = document.querySelector('a[href*=\"/jobs/\"]'); return a && a.href !== f; }",
+                        arg=first, timeout=20000)
+                except Exception:
+                    pg.wait_for_timeout(2500)
+                n += 1
+        finally:
+            b.close()
+    for href, text in cards.items():
+        lines = [l.strip() for l in text.split("\n") if l.strip()]
+        if not lines:
+            continue
+        title = re.sub(r"\s*\(\d+\)\s*$", "", lines[0])
+        loc = next((l for l in lines[1:] if re.search(r",\s*[A-Z]{2}\b", l)), "")
+        m = re.search(r"^(.*?)\s+-\s+([^,]+),\s*([A-Z]{2})\b", loc)  # "Nova Lake Norman - Mooresville, NC 28117"
+        if m:
+            yield job(title, href, f"{m.group(1)} - {m.group(2)}", m.group(3), extra=loc)
+        else:
+            m = re.search(r"([^,]+),\s*([A-Z]{2})\b", loc)
+            yield job(title, href, m.group(1) if m else loc, m.group(2) if m else "", extra=loc)
+
+
+def _job_lists(obj, out):
+    """Find lists of job-like dicts anywhere in some JSON."""
+    if isinstance(obj, list):
+        if obj and all(isinstance(x, dict) for x in obj[:5]):
+            out.append(obj)
+        for x in obj:
+            _job_lists(x, out)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            _job_lists(v, out)
+
+
+def _pick(d, *names):
+    low = {k.lower(): v for k, v in d.items()}
+    for n in names:
+        if low.get(n) not in (None, ""):
+            return low[n]
+    return None
+
+
+def asset_living(url):
+    """Asset Living's careers page, which loads its job list (Paradox links) with JavaScript."""
+    from playwright.sync_api import sync_playwright
+    bodies = []
+    with sync_playwright() as p:
+        b, pg = _browser_page(p)
+
+        def grab(r):
+            if "jobs" in r.url and "json" in (r.headers.get("content-type") or ""):
+                try:
+                    bodies.append(r.json())
+                except Exception:
+                    pass
+        pg.on("response", grab)
+        try:
+            pg.goto(url, wait_until="networkidle", timeout=90000)
+            pg.wait_for_timeout(4000)
+        finally:
+            b.close()
+    lists = []
+    for body in bodies:
+        _job_lists(body, lists)
+    items = max(lists, key=len) if lists else []
+    DEBUG["asset_living_keys"] = sorted(items[0].keys()) if items else [f"{len(bodies)} json responses, no job list"]
+    for it in items:
+        flat = {}
+        for k, v in it.items():
+            if isinstance(v, dict):
+                for k2, v2 in v.items():
+                    flat[f"{k2}"] = v2
+            flat[k] = v
+        title = _pick(flat, "title", "jobtitle", "job_title", "name", "position", "positiontitle")
+        city = _pick(flat, "city", "jobcity", "locationcity", "location_city")
+        st = _pick(flat, "state", "statecode", "state_code", "jobstate", "region", "locationstate")
+        link = _pick(flat, "url", "applyurl", "apply_url", "joburl", "job_url", "link", "applylink")
+        if not link:
+            jid = _pick(flat, "job_id", "jobid", "id", "requisitionid")
+            link = f"https://olivia.paradox.ai/co/AssetLiving4/Job?job_id={jid}&posting_type=1" if jid else url
+        loc = _pick(flat, "location", "locationname", "address", "fulladdress") or ""
+        if isinstance(loc, (dict, list)):
+            loc = json.dumps(loc)
+        if title:
+            yield job(str(title), str(link), str(city or loc), str(st or ""),
+                      extra=" ".join(str(v) for v in flat.values() if isinstance(v, (str, int)))[:1500])
+
+
 ADAPTERS = {
     "greenhouse": greenhouse, "workday": workday, "ultipro": ultipro, "adp": adp,
     "ukgready": ukgready, "paylocity": paylocity, "workable": workable,
     "bamboohr": bamboohr, "breezy": breezy, "radancy": radancy, "icims": icims,
     "dayforce": dayforce, "hirebridge": hirebridge, "jibe": jibe, "isolvedhire": isolvedhire,
     "jobvite": jobvite, "mimg": mimg, "paycor": paycor, "jazzhr": jazzhr, "rippling": rippling,
-    "oasis": oasis, "duda_gallery": duda_gallery,
+    "oasis": oasis, "duda_gallery": duda_gallery, "oracle": oracle, "paycom": paycom,
+    "asset_living": asset_living,
 }
 
 
@@ -627,6 +774,7 @@ def write(unique, tracking_since, report, placer):
         "no_state_not_placed": placer.unplaced,    # no state and nothing pointed to NC
         "nc_city_unknown": [{"employer": j["employer"], "title": j["title"], "url": j["url"]}
                             for j in out if not j["city"]],
+        "debug": DEBUG,
     }, indent=1))
     placer.save()
     print(f"\nWrote {len(out)} NC jobs ({sum(j['triangle'] for j in out)} in the Triangle) "
