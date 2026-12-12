@@ -359,9 +359,11 @@ def icims(url):
             found += 1
             link = re.sub(r"[?&]in_iframe=1", "", m.group(1).replace("&amp;", "&"))
             title = strip_html(m.group(2)).strip()
-            locs = strip_html((re.search(r'Job Locations</span>(.*?)</div>', row, re.S) or [None, ""])[1])
-            prop = strip_html((re.search(r'Property</span>\s*</dt>\s*<dd[^>]*>(.*?)</dd>', row, re.S) or [None, ""])[1]).strip()
-            for loc in [l.strip() for l in locs.split("|") if l.strip()] or [""]:
+            header = strip_html((re.search(r'class="col-xs-6 header left">(.*?)</div>', row, re.S) or [None, ""])[1])
+            locs = re.findall(r"[A-Z]{2}-[A-Z]{2}-[^|]+", header) or [header.split(":")[-1]]
+            prop = strip_html((re.search(r'(?:Property|Property Name|Community|Community Name)</span>\s*</dt>\s*<dd[^>]*>(.*?)</dd>',
+                                         row, re.S) or [None, ""])[1]).strip()
+            for loc in [l.strip() for l in locs if l.strip()] or [""]:
                 parts = loc.split("-", 2)  # US-NC-Charlotte
                 st, city = (parts[1], parts[2]) if len(parts) == 3 else ("NC", loc)
                 yield job(title, link, f"{prop} - {city}" if prop and city else city, st, extra=prop)
@@ -465,6 +467,8 @@ def jobvite(url):
     while p < 30:
         html = call("GET", f"https://jobs.jobvite.com/{company}/jobs", headers=HTML, params={"p": p} if p else None).text
         rows = re.findall(r'<a href="(/%s/job/[^"]+)">(.*?)</a>\s*</td>\s*<td class="jv-job-list-location">(.*?)</td>' % re.escape(company), html, re.S)
+        rows += re.findall(r'<a href="(/%s/job/[^"]+)">\s*<div class="jv-featured-job-title">(.*?)</div>\s*'
+                           r'<div class="jv-featured-job-location">(.*?)</div>' % re.escape(company), html, re.S)
         new = [r for r in rows if r[0] not in seen]
         for href, title, loc in new:
             seen.add(href)
@@ -683,12 +687,19 @@ def asset_living(url):
                     bodies.append(r.json())
                 except Exception:
                     pass
+        seen_urls = []
         pg.on("response", grab)
+        pg.on("request", lambda r: seen_urls.append(r.url) if r.resource_type in ("xhr", "fetch") else None)
         try:
-            pg.goto(url, wait_until="networkidle", timeout=90000)
-            pg.wait_for_timeout(4000)
+            pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+            for _ in range(60):  # its job server can take a minute to wake up
+                if bodies:
+                    break
+                pg.wait_for_timeout(2000)
+            pg.wait_for_timeout(2000)
         finally:
             b.close()
+        DEBUG["asset_living_requests"] = [u for u in seen_urls if "google" not in u][:15]
     lists = []
     for body in bodies:
         _job_lists(body, lists)
