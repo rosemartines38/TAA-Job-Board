@@ -1,1 +1,985 @@
-{}
+{
+ "3420 rickey avenue": [
+  {
+   "city": "Temple Hills",
+   "name": "",
+   "state": "MD"
+  }
+ ],
+ "346 south whiting street": [
+  {
+   "city": "Alexandria",
+   "name": "",
+   "state": "VA"
+  },
+  {
+   "city": "Baytown",
+   "name": "",
+   "state": "TX"
+  }
+ ],
+ "4000 margaret": [
+  {
+   "city": "Beaufort",
+   "name": "4000 Margaret",
+   "state": "SC"
+  }
+ ],
+ "43848 dodge terrace": [
+  {
+   "city": "Ashburn",
+   "name": "Acclaim at Ashburn",
+   "state": "VA"
+  }
+ ],
+ "46910 shady point square": [
+  {
+   "city": "Sterling",
+   "name": "",
+   "state": "VA"
+  },
+  {
+   "city": "Sterling",
+   "name": "",
+   "state": "VA"
+  },
+  {
+   "city": "Sterling",
+   "name": "",
+   "state": "VA"
+  }
+ ],
+ "500 harry s truman drive": [
+  {
+   "city": "Largo",
+   "name": "Harry S Truman Drive",
+   "state": "MD"
+  },
+  {
+   "city": "Jackson",
+   "name": "Harry S Truman Drive",
+   "state": "MS"
+  },
+  {
+   "city": "Manor",
+   "name": "Harry S Truman Drive",
+   "state": "TX"
+  }
+ ],
+ "700 egret landing place": [
+  {
+   "city": "Union Park",
+   "name": "",
+   "state": "FL"
+  }
+ ],
+ "8413 valencia village ln": [
+  {
+   "city": "Azalea Park",
+   "name": "",
+   "state": "FL"
+  }
+ ],
+ "87 stewart drive": [
+  {
+   "city": "Scarborough",
+   "name": "",
+   "state": ""
+  },
+  {
+   "city": "Edgewater",
+   "name": "",
+   "state": "MD"
+  },
+  {
+   "city": "New Hope",
+   "name": "",
+   "state": "GA"
+  },
+  {
+   "city": "East Norriton Township",
+   "name": "",
+   "state": "PA"
+  },
+  {
+   "city": "Town of Lake Luzerne",
+   "name": "",
+   "state": "NY"
+  },
+  {
+   "city": "Morris Township",
+   "name": "",
+   "state": "NJ"
+  },
+  {
+   "city": "Village of Depew",
+   "name": "",
+   "state": "NY"
+  },
+  {
+   "city": "San Rafael",
+   "name": "",
+   "state": "CA"
+  }
+ ],
+ "abrazo at waterway hills": [],
+ "asher": [
+  {
+   "city": "Asher",
+   "name": "Asher",
+   "state": "OK"
+  },
+  {
+   "city": "Asher",
+   "name": "Asher",
+   "state": "KY"
+  },
+  {
+   "city": "Asher",
+   "name": "Asher",
+   "state": "AZ"
+  },
+  {
+   "city": "Asher",
+   "name": "Asher",
+   "state": "AR"
+  }
+ ],
+ "atlantic at grand oaks": [],
+ "avanath corporate headquarters": [],
+ "avery landing": [
+  {
+   "city": "Avery Landing",
+   "name": "Avery Landing",
+   "state": "GA"
+  },
+  {
+   "city": "Avery Landing",
+   "name": "Avery Landing",
+   "state": "GA"
+  },
+  {
+   "city": "",
+   "name": "Avery Landing",
+   "state": "OK"
+  }
+ ],
+ "bethany meadows": [
+  {
+   "city": "Glendale",
+   "name": "Bethany Meadows",
+   "state": "AZ"
+  },
+  {
+   "city": "",
+   "name": "Bethany Meadows",
+   "state": "DE"
+  }
+ ],
+ "bluffton": [
+  {
+   "city": "Bluffton",
+   "name": "Bluffton",
+   "state": "MN"
+  },
+  {
+   "city": "Bluffton",
+   "name": "Bluffton",
+   "state": "IN"
+  },
+  {
+   "city": "Bluffton",
+   "name": "Bluffton",
+   "state": "OH"
+  },
+  {
+   "city": "Bluffton",
+   "name": "Bluffton",
+   "state": "SC"
+  },
+  {
+   "city": "Bluffton",
+   "name": "Bluffton",
+   "state": "GA"
+  },
+  {
+   "city": "Bluffton Township",
+   "name": "Bluffton Township",
+   "state": "IA"
+  }
+ ],
+ "central square at watermark": [
+  {
+   "city": "Mount Pleasant",
+   "name": "Central Square at Watermark",
+   "state": "SC"
+  }
+ ],
+ "central square at watermark apartments": [],
+ "charleston": [
+  {
+   "city": "Charleston",
+   "name": "Charleston",
+   "state": "SC"
+  },
+  {
+   "city": "Charleston",
+   "name": "Charleston",
+   "state": "SC"
+  },
+  {
+   "city": "Charleston",
+   "name": "Charleston",
+   "state": "WV"
+  },
+  {
+   "city": "Charleston",
+   "name": "Charleston",
+   "state": "IL"
+  },
+  {
+   "city": "",
+   "name": "Charleston County",
+   "state": "SC"
+  },
+  {
+   "city": "Charleston",
+   "name": "Charleston",
+   "state": "MO"
+  },
+  {
+   "city": "Charleston",
+   "name": "Charleston",
+   "state": "AR"
+  },
+  {
+   "city": "Charleston",
+   "name": "Charleston",
+   "state": ""
+  }
+ ],
+ "city office atlanta": [
+  {
+   "city": "Atlanta",
+   "name": "Atlanta Central City Post Office",
+   "state": "GA"
+  },
+  {
+   "city": "Atlanta",
+   "name": "City of Atlanta Office of the Inspector General",
+   "state": "GA"
+  }
+ ],
+ "city office charleston": [
+  {
+   "city": "Charleston",
+   "name": "Charleston Town Center Management Office",
+   "state": "WV"
+  },
+  {
+   "city": "Charleston",
+   "name": "Charleston City Marina Dock Office",
+   "state": "SC"
+  },
+  {
+   "city": "Charleston",
+   "name": "The Housing Authority of the City of Charleston Westside Management Office",
+   "state": "SC"
+  },
+  {
+   "city": "Charleston",
+   "name": "City National Bank Office",
+   "state": "WV"
+  },
+  {
+   "city": "Charleston",
+   "name": "Kanawha City Post Office",
+   "state": "WV"
+  }
+ ],
+ "colorado": [
+  {
+   "city": "",
+   "name": "Colorado",
+   "state": "CO"
+  },
+  {
+   "city": "",
+   "name": "Colorado County",
+   "state": "TX"
+  },
+  {
+   "city": "",
+   "name": "Colorado River",
+   "state": ""
+  }
+ ],
+ "dickinson": [
+  {
+   "city": "",
+   "name": "Dickinson County",
+   "state": "IA"
+  },
+  {
+   "city": "",
+   "name": "Dickinson County",
+   "state": "MI"
+  },
+  {
+   "city": "",
+   "name": "Dickinson County",
+   "state": "KS"
+  },
+  {
+   "city": "Dickinson",
+   "name": "Dickinson",
+   "state": ""
+  },
+  {
+   "city": "Dickinson",
+   "name": "Dickinson",
+   "state": "TX"
+  },
+  {
+   "city": "Town of Dickinson",
+   "name": "Town of Dickinson",
+   "state": "NY"
+  },
+  {
+   "city": "",
+   "name": "Town of Dickinson",
+   "state": "NY"
+  },
+  {
+   "city": "Chelyan",
+   "name": "Dickinson",
+   "state": "WV"
+  }
+ ],
+ "dulles town center": [
+  {
+   "city": "Dulles Town Center",
+   "name": "Dulles Town Center",
+   "state": "VA"
+  },
+  {
+   "city": "Dulles Town Center",
+   "name": "Dulles Town Center",
+   "state": "VA"
+  },
+  {
+   "city": "Dulles Town Center",
+   "name": "Dulles Town Center",
+   "state": "VA"
+  },
+  {
+   "city": "Dulles Town Center",
+   "name": "Dulles Town Center",
+   "state": "VA"
+  }
+ ],
+ "ellison on broad": [
+  {
+   "city": "Greenville",
+   "name": "Ellison on Broad",
+   "state": "SC"
+  }
+ ],
+ "eventide": [
+  {
+   "city": "Fargo",
+   "name": "Eventide",
+   "state": ""
+  },
+  {
+   "city": "Moorhead",
+   "name": "Eventide",
+   "state": "MN"
+  },
+  {
+   "city": "Village of Mill Neck",
+   "name": "Eventide",
+   "state": "NY"
+  },
+  {
+   "city": "Boothbay Harbor",
+   "name": "Eventide",
+   "state": ""
+  },
+  {
+   "city": "Campbell Addition",
+   "name": "Eventide Cemetery",
+   "state": "WV"
+  },
+  {
+   "city": "",
+   "name": "Eventide Park",
+   "state": "CA"
+  },
+  {
+   "city": "",
+   "name": "Eventide Cemetery",
+   "state": "MO"
+  },
+  {
+   "city": "Marvell",
+   "name": "Eventide Cemetery",
+   "state": "AR"
+  }
+ ],
+ "fountain inn": [
+  {
+   "city": "Fountain Inn",
+   "name": "Fountain Inn",
+   "state": "SC"
+  }
+ ],
+ "goose creek": [
+  {
+   "city": "Goose Creek",
+   "name": "Goose Creek",
+   "state": "SC"
+  },
+  {
+   "city": "Goose Creek",
+   "name": "Goose Creek",
+   "state": "KY"
+  },
+  {
+   "city": "Louisville",
+   "name": "Goose Creek",
+   "state": "KY"
+  },
+  {
+   "city": "",
+   "name": "Goose Creek",
+   "state": "KY"
+  },
+  {
+   "city": "",
+   "name": "Goose Creek",
+   "state": "TX"
+  },
+  {
+   "city": "",
+   "name": "Goose Creek",
+   "state": "NV"
+  },
+  {
+   "city": "",
+   "name": "Goose Creek",
+   "state": "IL"
+  },
+  {
+   "city": "Davenport",
+   "name": "Goose Creek",
+   "state": "IA"
+  }
+ ],
+ "gramercy woods": [
+  {
+   "city": "Jacksonville",
+   "name": "Gramercy Woods",
+   "state": "FL"
+  },
+  {
+   "city": "Fountain Inn",
+   "name": "Gramercy Woods",
+   "state": "SC"
+  }
+ ],
+ "greater orlando area": [
+  {
+   "city": "",
+   "name": "Greater Orlando",
+   "state": "FL"
+  }
+ ],
+ "greer": [
+  {
+   "city": "",
+   "name": "Greer County",
+   "state": "OK"
+  },
+  {
+   "city": "Greer",
+   "name": "Greer",
+   "state": "SC"
+  },
+  {
+   "city": "Greer",
+   "name": "Greer",
+   "state": "AZ"
+  },
+  {
+   "city": "Greer",
+   "name": "Greer",
+   "state": "OH"
+  },
+  {
+   "city": "Greer",
+   "name": "Greer",
+   "state": "WV"
+  },
+  {
+   "city": "Greer",
+   "name": "Greer",
+   "state": "WV"
+  }
+ ],
+ "human resources": [
+  {
+   "city": "Omaha",
+   "name": "Human Resources",
+   "state": "NE"
+  },
+  {
+   "city": "Houston",
+   "name": "Human Resources",
+   "state": "TX"
+  },
+  {
+   "city": "Baltimore",
+   "name": "Human Resources",
+   "state": "MD"
+  },
+  {
+   "city": "Cleveland",
+   "name": "Human Resources",
+   "state": "OH"
+  },
+  {
+   "city": "Columbus",
+   "name": "Human Resources",
+   "state": "OH"
+  },
+  {
+   "city": "Louisville",
+   "name": "Human Resources",
+   "state": "KY"
+  },
+  {
+   "city": "Tampa",
+   "name": "Human Resources",
+   "state": "FL"
+  },
+  {
+   "city": "Charlotte",
+   "name": "Human Resources",
+   "state": "NC"
+  }
+ ],
+ "hybrid or remote considered": [],
+ "johns island": [
+  {
+   "city": "Johns Island",
+   "name": "Johns Island",
+   "state": "SC"
+  },
+  {
+   "city": "",
+   "name": "Johns Island",
+   "state": "WA"
+  },
+  {
+   "city": "Indian River Shores",
+   "name": "Johns Island",
+   "state": "FL"
+  },
+  {
+   "city": "Ellsworth",
+   "name": "Johns Island",
+   "state": ""
+  },
+  {
+   "city": "",
+   "name": "Johns Island",
+   "state": "FL"
+  },
+  {
+   "city": "",
+   "name": "Johns Island",
+   "state": "FL"
+  },
+  {
+   "city": "Mount Desert",
+   "name": "Johns Island",
+   "state": ""
+  },
+  {
+   "city": "Swan's Island",
+   "name": "Johns Island",
+   "state": ""
+  }
+ ],
+ "jw marriott": [
+  {
+   "city": "New York",
+   "name": "JW Marriott Essex House",
+   "state": "NY"
+  },
+  {
+   "city": "Miami",
+   "name": "JW Marriott Marquis Miami",
+   "state": "FL"
+  },
+  {
+   "city": "Grand Rapids",
+   "name": "JW Marriott Grand Rapids",
+   "state": "MI"
+  },
+  {
+   "city": "New Orleans",
+   "name": "JW Marriott Hotel New Orleans",
+   "state": "LA"
+  },
+  {
+   "city": "Aventura",
+   "name": "JW Marriott Miami Turnberry Resort & Spa",
+   "state": "FL"
+  },
+  {
+   "city": "Orlando",
+   "name": "JW Marriott",
+   "state": "FL"
+  }
+ ],
+ "kalispell": [
+  {
+   "city": "Kalispell",
+   "name": "Kalispell",
+   "state": ""
+  }
+ ],
+ "ladson": [
+  {
+   "city": "Ladson",
+   "name": "Ladson",
+   "state": "SC"
+  }
+ ],
+ "longs": [
+  {
+   "city": "Longs",
+   "name": "Longs",
+   "state": "SC"
+  }
+ ],
+ "myrtle beach": [
+  {
+   "city": "Myrtle Beach",
+   "name": "Myrtle Beach",
+   "state": "SC"
+  }
+ ],
+ "north charleston": [
+  {
+   "city": "North Charleston",
+   "name": "North Charleston",
+   "state": "SC"
+  }
+ ],
+ "northern virginia": [
+  {
+   "city": "Alexandria",
+   "name": "Northern Virginia Community College - Alexandria Campus",
+   "state": "VA"
+  },
+  {
+   "city": "Wheeling",
+   "name": "West Virginia Northern Community College",
+   "state": "WV"
+  },
+  {
+   "city": "Ashburn",
+   "name": "Northern Virginia Criminal Justice Training Academy",
+   "state": "VA"
+  },
+  {
+   "city": "Manassas",
+   "name": "Northern Virginia Electric Co-Op",
+   "state": "VA"
+  },
+  {
+   "city": "Kingwood",
+   "name": "West Virginia Northern Rail-Trail",
+   "state": "WV"
+  },
+  {
+   "city": "Tunnelton",
+   "name": "West Virginia Northern Rail-Trail",
+   "state": "WV"
+  }
+ ],
+ "one hampton lake": [
+  {
+   "city": "Hampton",
+   "name": "Lake One Drive",
+   "state": "VA"
+  },
+  {
+   "city": "Bluffton",
+   "name": "Hampton Lake",
+   "state": "SC"
+  }
+ ],
+ "overture greenville": [
+  {
+   "city": "Greenville",
+   "name": "Overture Greenville",
+   "state": "SC"
+  }
+ ],
+ "remote": [
+  {
+   "city": "Remote",
+   "name": "Remote",
+   "state": "OR"
+  }
+ ],
+ "remote georgia": [
+  {
+   "city": "Savannah",
+   "name": "Remote Technology Security Services LLC",
+   "state": "GA"
+  },
+  {
+   "city": "Grovetown",
+   "name": "Remote Renal Care",
+   "state": "GA"
+  },
+  {
+   "city": "Blue Spring",
+   "name": "Chickamauga Telephone Corp Long Hollow Remote",
+   "state": "GA"
+  }
+ ],
+ "remote illinois": [
+  {
+   "city": "Chicago",
+   "name": "Remote Parking ATS Station (Closed)",
+   "state": "IL"
+  },
+  {
+   "city": "Arlington Heights",
+   "name": "Arlington Park Remote Parking",
+   "state": "IL"
+  }
+ ],
+ "remote michigan": [
+  {
+   "city": "Salem Township",
+   "name": "Remote Car Track",
+   "state": "MI"
+  },
+  {
+   "city": "Raisin Township",
+   "name": "Remote Controlled Airplane Field",
+   "state": "MI"
+  }
+ ],
+ "remote north carolina": [],
+ "remote south carolina": [],
+ "remote texas": [
+  {
+   "city": "Grapevine",
+   "name": "South Remote Employee Loop",
+   "state": "TX"
+  },
+  {
+   "city": "Euless",
+   "name": "South Remote Employee Loop",
+   "state": "TX"
+  },
+  {
+   "city": "Euless",
+   "name": "Remote South Parking",
+   "state": "TX"
+  },
+  {
+   "city": "Euless",
+   "name": "Remote South",
+   "state": "TX"
+  },
+  {
+   "city": "Brackettville",
+   "name": "West Remote Alley",
+   "state": "TX"
+  },
+  {
+   "city": "Brackettville",
+   "name": "East Remote Alley",
+   "state": "TX"
+  },
+  {
+   "city": "Grapevine",
+   "name": "Remote North",
+   "state": "TX"
+  },
+  {
+   "city": "Euless",
+   "name": "DFW Airport Remote South Parking",
+   "state": "TX"
+  }
+ ],
+ "rivers edge": [
+  {
+   "city": "Rivers Edge",
+   "name": "Rivers Edge",
+   "state": "MD"
+  },
+  {
+   "city": "Rivers Edge",
+   "name": "Rivers Edge",
+   "state": "SC"
+  },
+  {
+   "city": "Rivers Edge",
+   "name": "Rivers Edge",
+   "state": "VA"
+  },
+  {
+   "city": "Portland",
+   "name": "Rivers Edge",
+   "state": "OR"
+  },
+  {
+   "city": "Fort Worth",
+   "name": "Rivers Edge",
+   "state": "TX"
+  },
+  {
+   "city": "Saint Paul",
+   "name": "Rivers Edge",
+   "state": "MN"
+  },
+  {
+   "city": "Green Bay",
+   "name": "Rivers Edge",
+   "state": "WI"
+  },
+  {
+   "city": "Murfreesboro",
+   "name": "RIVERS EDGE",
+   "state": "TN"
+  }
+ ],
+ "satori west ashley": [],
+ "selene at sayebrook": [],
+ "the isley at windsor hill": [
+  {
+   "city": "Stratton Capers",
+   "name": "The Isley at Windsor Hill",
+   "state": "SC"
+  }
+ ],
+ "the scottie": [
+  {
+   "city": "Memphis",
+   "name": "Scottie Drive",
+   "state": "TN"
+  },
+  {
+   "city": "Charlotte",
+   "name": "Scottie Place",
+   "state": "NC"
+  },
+  {
+   "city": "Knoxville",
+   "name": "Scottie Lane",
+   "state": "TN"
+  },
+  {
+   "city": "Cedar Hills",
+   "name": "Scottie Circle",
+   "state": "TN"
+  },
+  {
+   "city": "Soddy-Daisy",
+   "name": "Scottie's Diner",
+   "state": "TN"
+  }
+ ],
+ "the shoals": [
+  {
+   "city": "",
+   "name": "The Shoals",
+   "state": "NC"
+  },
+  {
+   "city": "The Shoals",
+   "name": "The Shoals",
+   "state": "SC"
+  },
+  {
+   "city": "Okemos",
+   "name": "The Shoals",
+   "state": "MI"
+  },
+  {
+   "city": "",
+   "name": "The Shoals",
+   "state": "DE"
+  }
+ ],
+ "the standard at pinestone": [],
+ "the willow": [
+  {
+   "city": "Plymouth",
+   "name": "The Willow",
+   "state": "MN"
+  },
+  {
+   "city": "Dallas",
+   "name": "The Willow",
+   "state": "TX"
+  },
+  {
+   "city": "Salt Lake City",
+   "name": "The Willow",
+   "state": "UT"
+  },
+  {
+   "city": "Durham",
+   "name": "The Willow",
+   "state": "NC"
+  },
+  {
+   "city": "Macungie",
+   "name": "The Willow",
+   "state": "PA"
+  },
+  {
+   "city": "Exeter",
+   "name": "The Willow",
+   "state": ""
+  },
+  {
+   "city": "Richland Township",
+   "name": "The Willow",
+   "state": "PA"
+  },
+  {
+   "city": "",
+   "name": "The Willow",
+   "state": "CO"
+  }
+ ],
+ "travelers rest": [
+  {
+   "city": "Travelers Rest",
+   "name": "Travelers Rest",
+   "state": "SC"
+  },
+  {
+   "city": "Travelers Rest",
+   "name": "Travelers Rest",
+   "state": "GA"
+  },
+  {
+   "city": "Travelers Rest",
+   "name": "Travelers Rest",
+   "state": "AL"
+  }
+ ]
+}
