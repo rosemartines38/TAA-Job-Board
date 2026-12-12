@@ -603,7 +603,8 @@ def write(unique, tracking_since, report, placer):
                             for j in out if not j["city"]],
     }, indent=1))
     placer.save()
-    print(f"\nWrote {len(out)} NC jobs ({sum(j['triangle'] for j in out)} in the Triangle).")
+    print(f"\nWrote {len(out)} NC jobs ({sum(j['triangle'] for j in out)} in the Triangle) "
+          f"from {len({j['employer'] for j in out})} companies.")
 
 
 def manual_jobs(old, placer):
