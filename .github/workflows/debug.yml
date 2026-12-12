@@ -1,0 +1,29 @@
+name: Debug career site fetches
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [entryway-job-board]
+    paths: ["tools/debug_urls.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests zipcodes
+      - run: python tools/debug_fetch.py
+      - name: Save debug output
+        run: |
+          git config user.name "job-board-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/debug.txt
+          git diff --cached --quiet || git commit -m "Debug fetch $(date -u +%FT%H%M)"
+          git pull --rebase -q || true
+          git push

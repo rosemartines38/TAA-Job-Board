@@ -226,6 +226,10 @@ class Placer:
         if st and st not in ("NC", "SC"):
             return False
         city_txt, prop = split_location(raw_loc)
+        if st == "SC":  # only the Charlotte-area SC towns count
+            k = ALIASES.get(key(city_txt), key(city_txt))
+            if ("SC", k) in CITY_COUNTY and CITY_COUNTY[("SC", k)] not in SC_CHARLOTTE_COUNTIES:
+                return False
         if not prop and city_txt and not _nc_place("", key(city_txt)) and not re.search(r"\d", city_txt) \
                 and key(city_txt) not in ("corporate", "corporate office", "headquarters", "remote"):
             prop = city_txt  # the "city" is really a property name
@@ -316,7 +320,7 @@ class Placer:
         want = set(k.split()) - {"apartments", "apartment", "homes", "the", "at", "of", "and"}
         good = [h for h in hits if want and len(want & set(key(h["name"]).split())) >= max(1, round(len(want) * .7))]
         places = {(h["state"], h["city"]) for h in good if h.get("city")}
-        nc = [p for p in places if p[0] in ("NC", "SC")]
+        nc = [p for p in places if p[0] in ("NC", "SC") and (not st or p[0] == st)]
         if not nc:
             return None
         if not st and len(places) != len(nc):
@@ -324,6 +328,8 @@ class Placer:
         if len({c for _, c in nc}) > 1:
             return None  # two NC towns with this name: don't guess
         s, c = nc[0]
+        if st and s != st:
+            return None
         return _nc_place(s, key(c))
 
 

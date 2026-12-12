@@ -37,7 +37,7 @@ S.headers.update({
 TIMEOUT = 30
 
 
-def call(method, url, tries=4, **kw):
+def call(method, url, tries=5, **kw):
     """GET/POST with polite retries when a site says 'too many requests'."""
     for i in range(tries):
         r = S.request(method, url, timeout=TIMEOUT, **kw)
@@ -94,8 +94,9 @@ def strip_html(h, limit=4000):
 def fmt_pay(lo, hi, per=None):
     if not lo and not hi:
         return None
-    f = lambda v: f"${float(v):,.2f}".replace(".00", "")
-    s = f"{f(lo)} - {f(hi)}" if lo and hi and float(lo) != float(hi) else f(lo or hi)
+    f = lambda v: f"${float(str(v).replace(',', '').replace('$', '')):,.2f}".replace(".00", "")
+    num = lambda v: float(str(v).replace(",", "").replace("$", ""))
+    s = f"{f(lo)} - {f(hi)}" if lo and hi and num(lo) != num(hi) else f(lo or hi)
     return f"{s}/{per.lower()}" if per else s
 
 
@@ -123,10 +124,31 @@ def workday(url):
     page = f"https://{u.netloc}/{site}"
     S.get(page, timeout=TIMEOUT)  # load the careers page first, like a browser would
     headers = {"Content-Type": "application/json", "Origin": f"https://{u.netloc}", "Referer": page}
+    # If the board has a state/region filter, use it so we only look at NC (and SC) jobs.
+    first = call("POST", api, headers=headers,
+                 json={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""}).json()
+    applied = {}
+
+    def scan(facets):
+        for f in facets or []:
+            vals = f.get("values") or []
+            if vals and vals[0].get("facetParameter"):  # nested group of facets
+                scan(vals)
+                continue
+            ids = [v["id"] for v in vals if re.search(
+                r"north carolina|south carolina|^(us-)?(nc|sc)\b|\b(nc|sc)$|united states of america - (north|south) carolina",
+                (v.get("descriptor") or ""), re.I)]
+            if ids and re.search(r"state|region|province|location", f.get("facetParameter", ""), re.I):
+                applied.setdefault(f["facetParameter"], []).extend(ids)
+
+    scan(first.get("facets"))
+    if applied:
+        k = sorted(applied, key=lambda p: ("state" not in p.lower() and "region" not in p.lower(), p))[0]
+        applied = {k: applied[k]}
     offset, total = 0, None
     while True:
         r = call("POST", api, headers=headers,
-                 json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""})
+                 json={"appliedFacets": applied, "limit": 20, "offset": offset, "searchText": ""})
         d = r.json()
         posts = d.get("jobPostings", [])
         for j in posts:
