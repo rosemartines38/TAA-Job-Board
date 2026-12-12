@@ -126,9 +126,12 @@ def workday(url):
     S.get(page, timeout=TIMEOUT)  # load the careers page first, like a browser would
     headers = {"Content-Type": "application/json", "Origin": f"https://{u.netloc}", "Referer": page}
     # If the board has a state/region filter, use it so we only look at NC (and SC) jobs.
-    first = call("POST", api, headers=headers,
-                 json={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""}).json()
     applied = {}
+    try:
+        first = call("POST", api, headers=headers,
+                     json={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""}).json()
+    except Exception:
+        first = {}  # no filter: fall back to reading every posting
 
     def scan(facets):
         for f in facets or []:
