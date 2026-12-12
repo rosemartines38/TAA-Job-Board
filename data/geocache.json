@@ -164,6 +164,7 @@
    "state": "CA"
   }
  ],
+ "abode at wendell falls": [],
  "abrazo at waterway hills": [],
  "anchorage": [
   {
@@ -560,6 +561,7 @@
    "state": "CA"
   }
  ],
+ "dallas fort worth metroplex": [],
  "dickinson": [
   {
    "city": "",
@@ -827,6 +829,7 @@
    "state": "SC"
   }
  ],
+ "greater los angeles area": [],
  "greater orlando area": [
   {
    "city": "",
@@ -1267,6 +1270,33 @@
    "state": "WV"
   }
  ],
+ "ocean isle": [
+  {
+   "city": "Point Pleasant",
+   "name": "Bay Isle Drive",
+   "state": "NJ"
+  },
+  {
+   "city": "Little Egg Harbor Township",
+   "name": "Flax Isle Drive",
+   "state": "NJ"
+  },
+  {
+   "city": "Little Egg Harbor Township",
+   "name": "Sea Isle Drive",
+   "state": "NJ"
+  },
+  {
+   "city": "Ocean Pines",
+   "name": "Isle Of Wight Wildlife Management Area",
+   "state": "MD"
+  },
+  {
+   "city": "Ocean City",
+   "name": "Isle of Wight Bay",
+   "state": "MD"
+  }
+ ],
  "one hampton lake": [
   {
    "city": "Hampton",
@@ -1324,6 +1354,28 @@
    "city": "Portland",
    "name": "Portsmouth",
    "state": "OR"
+  }
+ ],
+ "preston ridge": [
+  {
+   "city": "Tyler",
+   "name": "Preston Ridge",
+   "state": "TX"
+  },
+  {
+   "city": "Cary",
+   "name": "Preston Ridge",
+   "state": "NC"
+  },
+  {
+   "city": "Shelby Charter Township",
+   "name": "Preston Ridge (Future Development)",
+   "state": "MI"
+  },
+  {
+   "city": "Alpharetta",
+   "name": "Preston Ridge",
+   "state": "GA"
   }
  ],
  "rapid city": [
@@ -1738,6 +1790,48 @@
    "city": "Wainwright",
    "name": "Wainwright",
    "state": "AL"
+  }
+ ],
+ "wells": [
+  {
+   "city": "",
+   "name": "Wells County",
+   "state": "IN"
+  },
+  {
+   "city": "",
+   "name": "Wells County",
+   "state": ""
+  },
+  {
+   "city": "Wells",
+   "name": "Wells",
+   "state": ""
+  },
+  {
+   "city": "Wells",
+   "name": "Wells",
+   "state": ""
+  },
+  {
+   "city": "Wells",
+   "name": "Wells",
+   "state": "NV"
+  },
+  {
+   "city": "Wells",
+   "name": "Wells",
+   "state": ""
+  },
+  {
+   "city": "Wells",
+   "name": "Wells",
+   "state": "MN"
+  },
+  {
+   "city": "Town of Wells",
+   "name": "Town of Wells",
+   "state": "NY"
   }
  ],
  "woodland falls": [
