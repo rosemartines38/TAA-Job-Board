@@ -682,7 +682,7 @@ def asset_living(url):
         b, pg = _browser_page(p)
 
         def grab(r):
-            if "jobs" in r.url and "json" in (r.headers.get("content-type") or ""):
+            if "asset-jobs-api" in r.url or ("jobs" in r.url and "json" in (r.headers.get("content-type") or "")):
                 try:
                     bodies.append(r.json())
                 except Exception:
