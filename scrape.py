@@ -665,18 +665,26 @@ def main():
         if not fn:
             report.append({"employer": e["employer"], "status": "no adapter", "jobs": 0})
             continue
+        started = time.time()
         try:
-            raw = list(fn(e["careers_url"]))
+            raw = []
+            for item in fn(e["careers_url"]):  # stop a slow site after 6 minutes, keep what we have
+                raw.append(item)
+                if time.time() - started > 360:
+                    print(f"SLOW  {e['employer']}: stopped after 6 minutes", file=sys.stderr)
+                    break
             # Which states does this company clearly work in? Used to tell
             # Charlotte, NC from Charlotte, MI when a posting has no state.
             from places import norm_state
             states = {norm_state(j["_st"]) for j in raw} - {""}
             found = [j for j in raw if finish(j, e, old, placer, states)]
             jobs.extend(found)
-            report.append({"employer": e["employer"], "status": "ok", "jobs": len(found), "all_jobs_seen": len(raw)})
+            report.append({"employer": e["employer"], "status": "ok", "jobs": len(found), "all_jobs_seen": len(raw),
+                           "seconds": round(time.time() - started)})
             print(f"OK    {e['employer']}: {len(found)} NC jobs (of {len(raw)})")
         except Exception as ex:  # one broken site shouldn't stop the run
-            report.append({"employer": e["employer"], "status": f"error: {ex}"[:200], "jobs": 0})
+            report.append({"employer": e["employer"], "status": f"error: {ex}"[:200], "jobs": 0,
+                           "seconds": round(time.time() - started)})
             print(f"FAIL  {e['employer']}: {ex}", file=sys.stderr)
         time.sleep(1)
     extra = manual_jobs(old, placer)
