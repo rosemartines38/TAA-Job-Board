@@ -14,13 +14,14 @@ for line in (root / "tools" / "debug_urls.txt").read_text().splitlines():
     if not url or url.startswith("#"):
         continue
     try:
-        r = S.get(url, timeout=TIMEOUT)
+        r = S.get(url, timeout=TIMEOUT, headers={"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"})
         body = r.text
         out.append(f"=== {url}\nstatus {r.status_code} final {r.url} len {len(body)} type {r.headers.get('content-type')}\n")
         for pat in (r"jv-job-list|list-group-item|iCIMS_JobsTable|caption-title|job-location|mobile-apply-link|row\"", ):
             out.append(f"markers: {len(re.findall(pat, body))}\n")
-        i = max(0, max(body.find("list-group-item"), body.find("iCIMS_JobsTable"), body.find("caption-title"), body.find("mobile-apply-link")) - 300)
-        out.append(body[:1500] + "\n...\n" + body[i:i + 2500] + "\n\n")
+        m = re.search(r'/jobs/\d+/|/apply/[A-Za-z0-9]{10}/|caption-title|/job/\d+/', body)
+        i = max(0, (m.start() if m else 0) - 1200)
+        out.append(body[i:i + 3000] + "\n\n")
     except Exception as e:
         out.append(f"=== {url}\nERROR {e}\n\n")
 (root / "data" / "debug.txt").write_text("".join(out))
