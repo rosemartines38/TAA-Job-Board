@@ -283,10 +283,274 @@ def breezy(url):
         yield job(j["name"], j["url"], loc.get("city"), st, j.get("published_date"))
 
 
+def radancy(url):
+    """Radancy/TMP career sites, e.g. jobs.greystar.com. Pulls the NC and SC state facets."""
+    u = urlparse(url)
+    base = f"https://{u.netloc}"
+    page = S.get(f"{base}/search-jobs", timeout=TIMEOUT).text
+    org = re.search(r"/job/[^\"]+?/(\d+)/\d+\"", page).group(1)
+    for region, name in (("6252001-4482348", "North Carolina"), ("6252001-4597040", "South Carolina")):
+        cur, pages = 1, 1
+        while cur <= pages and cur <= 30:
+            params = {"ActiveFacetID": region, "CurrentPage": cur, "RecordsPerPage": 100, "Distance": 50,
+                      "RadiusUnitType": 0, "Keywords": "", "Location": "", "ShowRadius": "False",
+                      "IsPagination": "True" if cur > 1 else "False", "CustomFacetName": "", "FacetTerm": "",
+                      "FacetType": 0, "FacetFilters[0].ID": region, "FacetFilters[0].FacetType": 3,
+                      "FacetFilters[0].Count": 0, "FacetFilters[0].Display": name,
+                      "FacetFilters[0].IsApplied": "true", "FacetFilters[0].FieldName": "",
+                      "SearchResultsModuleName": "Search Results", "SearchFiltersModuleName": "Search Filters",
+                      "SortCriteria": 0, "SortDirection": 0, "SearchType": 5, "OrganizationIds": org}
+            html = call("GET", f"{base}/search-jobs/results", params=params,
+                        headers={"X-Requested-With": "XMLHttpRequest"}).json().get("results", "")
+            m = re.search(r'data-total-pages="(\d+)"', html)
+            pages = int(m.group(1)) if m else 1
+            for li in re.findall(r"<li[^>]*>\s*<a[^>]+href=\"(/job/[^\"]+)\"(.*?)</a>", html, re.S):
+                href, body = li
+                title = strip_html((re.search(r'<h2[^>]*>(.*?)</h2>', body, re.S) or [None, ""])[1])
+                prop = strip_html((re.search(r'location-name property">(.*?)</span>', body, re.S) or [None, ""])[1]).strip()
+                locs = strip_html((re.search(r'location-name">(.*?)</span>', body, re.S) or [None, ""])[1])
+                for loc in [l.strip() for l in locs.split("|") if l.strip()]:
+                    city, _, st = loc.rpartition(",")
+                    raw = f"{prop} - {city}" if prop and city else (city or loc)
+                    yield job(title, base + href, raw, st.strip())
+            cur += 1
+            time.sleep(1)
+
+
+def icims(url):
+    """iCIMS job boards (careers-xxx.icims.com). Uses the NC location filter."""
+    u = urlparse(url)
+    base = f"https://{u.netloc}"
+    pr = 0
+    while pr < 40:
+        r = call("GET", f"{base}/jobs/search", params={"ss": 1, "searchLocation": "12781-12817-", "pr": pr, "in_iframe": 1})
+        rows = re.split(r'<div class="row"', r.text)[1:]
+        found = 0
+        for row in rows:
+            m = re.search(r'<a href="([^"]+/jobs/\d+/[^"]*)"[^>]*>.*?<h3>(.*?)</h3>', row, re.S)
+            if not m:
+                continue
+            found += 1
+            link = re.sub(r"[?&]in_iframe=1", "", m.group(1).replace("&amp;", "&"))
+            title = strip_html(m.group(2)).strip()
+            locs = strip_html((re.search(r'Job Locations</span>(.*?)</div>', row, re.S) or [None, ""])[1])
+            prop = strip_html((re.search(r'Property</span>\s*</dt>\s*<dd[^>]*>(.*?)</dd>', row, re.S) or [None, ""])[1]).strip()
+            for loc in [l.strip() for l in locs.split("|") if l.strip()] or [""]:
+                parts = loc.split("-", 2)  # US-NC-Charlotte
+                st, city = (parts[1], parts[2]) if len(parts) == 3 else ("NC", loc)
+                yield job(title, link, f"{prop} - {city}" if prop and city else city, st, extra=prop)
+        if not found or "Next page of results" not in r.text:
+            break
+        pr += 1
+        time.sleep(1)
+
+
+def dayforce(url):
+    """Dayforce job boards: jobs.dayforcehcm.com/en-US/<client>/<board>."""
+    parts = [p for p in urlparse(url).path.split("/") if p]
+    if re.fullmatch(r"[a-z]{2}-[A-Z]{2}", parts[0]):
+        parts = parts[1:]
+    ns, board = parts[0], parts[1]
+    base = "https://jobs.dayforcehcm.com"
+    S.get(f"{base}/en-US/{ns}/{board}", timeout=TIMEOUT)
+    token = S.get(f"{base}/api/auth/csrf", timeout=TIMEOUT).json()["csrfToken"]
+    start, total = 0, None
+    while total is None or start < total:
+        d = call("POST", f"{base}/api/geo/{ns}/jobposting/search",
+                 headers={"Content-Type": "application/json", "x-csrf-token": token},
+                 json={"clientNamespace": ns, "jobBoardCode": board, "cultureCode": "en-US",
+                       "distanceUnit": 0, "paginationStart": start}).json()
+        posts = d.get("jobPostings") or []
+        total = d.get("maxCount", 0)
+        for j in posts:
+            link = f"{base}/en-US/{ns}/{board}/jobs/{j['jobPostingId']}"
+            for loc in j.get("postingLocations") or [{}]:
+                addr = loc.get("formattedAddress") or ""
+                prop = addr.split(",")[0] if addr.count(",") >= 3 else ""
+                city = loc.get("cityName") or ""
+                yield job(j["jobTitle"], link, f"{prop} - {city}" if prop and city else city,
+                          loc.get("stateCode"), j.get("postingStartTimestampUTC"), extra=addr)
+        if not posts:
+            break
+        start += len(posts)
+        time.sleep(1)
+
+
+def hirebridge(url):
+    """Hirebridge career centers: recruit.hirebridge.com/v3/CareerCenter/v2?cid=1234."""
+    cid = parse_qs(urlparse(url).query)["cid"][0]
+    r = call("GET", "https://hbapi.hirebridge.com/careercenter/v2/GetJobListings",
+             params={"cid": cid, "language": "en", "nodesc": 1, "startrow": 1, "endrow": 5000})
+    data = r.json()
+    if isinstance(data, str):
+        data = json.loads(data)
+    for j in data:
+        posted = j.get("publicdate") or ""
+        m = re.match(r"(\d+)/(\d+)/(\d{4})", posted)
+        posted = f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else None
+        loc = j.get("location") or {}
+        extra = json.dumps(loc) if isinstance(loc, dict) else str(loc)
+        yield job(j.get("jobtitle"), j.get("url"), j.get("jobloccity") or j.get("joblocname"),
+                  j.get("joblocstate"), posted, extra=extra)
+
+
+def jibe(url):
+    """iCIMS Jibe career sites (e.g. careers.willowbridgepc.com) with /api/jobs."""
+    u = urlparse(url)
+    base = f"https://{u.netloc}"
+    for where in ("North Carolina", "Rock Hill, South Carolina"):
+        page = 1
+        while page <= 30:
+            d = call("GET", f"{base}/api/jobs", params={"page": page, "limit": 100, "location": where,
+                                                         "woe": 8 if "," not in where else 7,
+                                                         "stretchUnit": "MILES", "stretch": 25}).json()
+            jobs_ = d.get("jobs") or []
+            for item in jobs_:
+                j = item.get("data") or item
+                link = f"{base}/jobs/{j.get('slug') or j.get('req_id')}"
+                for loc in [j] + list(j.get("additional_locations") or []):
+                    yield job(j.get("title"), link, loc.get("city") or loc.get("location_name"),
+                              loc.get("state"), j.get("posted_date"), extra=loc.get("postal_code") or "")
+            if len(jobs_) < 100:
+                break
+            page += 1
+            time.sleep(1)
+
+
+def isolvedhire(url):
+    """isolved Hire boards: <company>.isolvedhire.com/jobs/."""
+    host = urlparse(url).netloc
+    page = call("GET", f"https://{host}/jobs/").text
+    m = re.search(r'domain_id["\s:=]+(\d+)|/core/jobs/(\d+)|domainId=(\d+)', page)
+    dom = next(g for g in m.groups() if g)
+    d = call("GET", f"https://{host}/core/jobs/{dom}", params={"getParams": json.dumps({"isInternal": 0})}).json()
+    for j in (d.get("data") or {}).get("jobs") or []:
+        pay = fmt_pay(j.get("minSalary"), j.get("maxSalary"), "hour" if "hour" in (j.get("payTypeFrame") or "") else None)
+        prop = j.get("classification") or ""
+        city = j.get("city") or ""
+        yield job(j.get("title"), j.get("jobUrl"), f"{prop} - {city}" if prop and city else city,
+                  j.get("abbreviation"), None, pay, extra=j.get("jobLocation") or "")
+
+
+def jobvite(url):
+    """Jobvite boards: jobs.jobvite.com/<company>/jobs."""
+    company = [p for p in urlparse(url).path.split("/") if p][0]
+    seen, p = set(), 0
+    while p < 30:
+        html = call("GET", f"https://jobs.jobvite.com/{company}/jobs", params={"p": p} if p else None).text
+        rows = re.findall(r'<a href="(/%s/job/[^"]+)">(.*?)</a>\s*</td>\s*<td class="jv-job-list-location">(.*?)</td>' % re.escape(company), html, re.S)
+        new = [r for r in rows if r[0] not in seen]
+        for href, title, loc in new:
+            seen.add(href)
+            loc = strip_html(loc).strip()
+            city, _, st = loc.rpartition(",")
+            yield job(strip_html(title).strip(), f"https://jobs.jobvite.com{href}", city or loc, st.strip())
+        if not new or "jv-pagination-next" not in html:
+            break
+        p += 1
+        time.sleep(1)
+
+
+def mimg(url):
+    """Monarch (MIMG) site, which lists its Jobvite jobs as JSON."""
+    host = urlparse(url).netloc
+    for j in call("GET", f"https://{host}/api/job/getAllJobs").json():
+        yield job(j.get("title"), f"https://{host}/jobs?eid={j.get('eId')}", j.get("locationCity"),
+                  j.get("locationState"), None, extra=j.get("locationPostalCode") or "")
+
+
+def paycor(url):
+    """Paycor Recruiting (Newton) boards: recruitingbypaycor.com/career/CareerHome.action?clientId=..."""
+    html = call("GET", url.split("&parentUrl")[0]).text
+    for href, title, desc in re.findall(
+            r'gnewtonCareerGroupJobTitleClass">\s*<a href="([^"]+)"[^>]*>(.*?)</a>\s*</div>\s*'
+            r'<div class="gnewtonCareerGroupJobDescriptionClass">(.*?)</div>', html, re.S):
+        desc = strip_html(desc).strip()  # "Argento on the Broad, 14 Argento Way, Arden, NC"
+        parts = [p.strip() for p in desc.split(",")]
+        st = parts[-1] if parts and re.fullmatch(r"[A-Z]{2}", parts[-1]) else ""
+        city = parts[-2] if st and len(parts) >= 2 else ""
+        prop = parts[0] if len(parts) >= 4 else ""
+        yield job(strip_html(title).strip(), href.replace("&amp;", "&"),
+                  f"{prop} - {city}" if prop and city else (city or desc), st, extra=desc)
+
+
+def jazzhr(url):
+    """JazzHR boards: <company>.applytojob.com/apply."""
+    host = urlparse(url).netloc
+    html = call("GET", f"https://{host}/apply").text
+    for href, title, loc in re.findall(
+            r'<h3 class="list-group-item-heading">\s*<a href="([^"]+)">(.*?)</a>.*?fa-map-marker"></i>(.*?)</li>', html, re.S):
+        loc = strip_html(loc).strip()
+        city, _, st = loc.rpartition(",")
+        yield job(strip_html(title).strip(), href, city or loc, st.strip())
+
+
+def rippling(url):
+    """Rippling ATS boards: ats.rippling.com/<board>/jobs (data is in the page's __NEXT_DATA__)."""
+    slug = [p for p in urlparse(url).path.split("/") if p][0]
+    page, pages = 0, 1
+    while page < pages and page < 30:
+        html = call("GET", f"https://ats.rippling.com/{slug}/jobs", params={"page": page} if page else None).text
+        m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', html, re.S)
+        if not m:
+            break
+        nd = json.loads(m.group(1))
+        data = None
+        for q in nd.get("props", {}).get("pageProps", {}).get("dehydratedState", {}).get("queries", []):
+            dd = (q.get("state") or {}).get("data")
+            if isinstance(dd, dict) and "items" in dd:
+                data = dd
+                break
+        if not data:
+            break
+        pages = data.get("totalPages") or 1
+        for j in data["items"]:
+            for loc in j.get("locations") or [{}]:
+                yield job(j.get("name"), j.get("url"), loc.get("city") or loc.get("name"), loc.get("stateCode"))
+        page += 1
+
+
+def oasis(url):
+    """Oasis Recruit boards: <company>.oasisrecruit.com."""
+    host = urlparse(url).netloc
+    html = call("GET", f"https://{host}/").text
+    seen = set()
+    for href, title, loc in re.findall(
+            r'<a class="mobile-apply-link" href="(/job/\d+/[^"]*)">\s*<h2>(.*?)</h2>.*?<div class="job-location">(.*?)</div>', html, re.S):
+        if href in seen:
+            continue
+        seen.add(href)
+        loc = strip_html(loc).strip()
+        city, _, st = loc.rpartition(",")
+        yield job(strip_html(title).strip(), f"https://{host}{href}", city or loc, st.strip())
+
+
+def duda_gallery(url):
+    """Job lists built as a photo gallery on Duda sites (e.g. Capital Square Living)."""
+    u = urlparse(url)
+    html = call("GET", url).text
+    seen = set()
+    for title, loc, href in re.findall(
+            r'<h3[^>]*class="caption-title[^"]*"[^>]*>(.*?)</h3>\s*<div[^>]*class="caption-text[^"]*"[^>]*>(.*?)</div>\s*'
+            r'<a[^>]*href="([^"]+)"', html, re.S):
+        if href in seen:
+            continue
+        seen.add(href)
+        loc = strip_html(loc).strip()  # "Abbington Place - Greensboro, NC 27407"
+        m = re.search(r"([^,-]+),\s*([A-Z]{2})\b", loc)
+        prop = loc.split(" - ")[0].strip() if " - " in loc else ""
+        city, st = (m.group(1).strip(), m.group(2)) if m else (loc, "")
+        link = href if href.startswith("http") else f"https://{u.netloc}{href.replace(' ', '%20')}"
+        yield job(strip_html(title).strip(), link, f"{prop} - {city}" if prop else city, st, extra=loc)
+
+
 ADAPTERS = {
     "greenhouse": greenhouse, "workday": workday, "ultipro": ultipro, "adp": adp,
     "ukgready": ukgready, "paylocity": paylocity, "workable": workable,
-    "bamboohr": bamboohr, "breezy": breezy,
+    "bamboohr": bamboohr, "breezy": breezy, "radancy": radancy, "icims": icims,
+    "dayforce": dayforce, "hirebridge": hirebridge, "jibe": jibe, "isolvedhire": isolvedhire,
+    "jobvite": jobvite, "mimg": mimg, "paycor": paycor, "jazzhr": jazzhr, "rippling": rippling,
+    "oasis": oasis, "duda_gallery": duda_gallery,
 }
 
 
@@ -342,6 +606,28 @@ def write(unique, tracking_since, report, placer):
     print(f"\nWrote {len(out)} NC jobs ({sum(j['triangle'] for j in out)} in the Triangle).")
 
 
+def manual_jobs(old, placer):
+    """Jobs added by hand in manual_jobs.csv (for companies whose sites can't be read).
+    Rows past their 'expires' date (YYYY-MM-DD) are skipped."""
+    path = ROOT / "manual_jobs.csv"
+    if not path.exists():
+        return []
+    out = []
+    for r in csv.DictReader(path.open(encoding="utf-8")):
+        if not (r.get("title") or "").strip() or not (r.get("url") or "").strip():
+            continue
+        if (r.get("expires") or "").strip() and r["expires"].strip() < TODAY:
+            continue
+        prop, city = (r.get("property") or "").strip(), (r.get("city") or "").strip()
+        j = job(r["title"], r["url"].strip(), f"{prop} - {city}" if prop and city else (city or prop),
+                r.get("state") or "NC", (r.get("posted") or "").strip() or None)
+        e = {"employer": (r.get("employer") or "").strip(), "industry": "apartment"}
+        if finish(j, e, old, placer, {"NC"}):
+            j["source"] = "manual"
+            out.append(j)
+    return out
+
+
 def employers():
     return [e for e in csv.DictReader(EMPLOYERS.open(encoding="utf-8")) if e["enabled"].strip().lower() == "yes"]
 
@@ -369,6 +655,9 @@ def main():
             report.append({"employer": e["employer"], "status": f"error: {ex}"[:200], "jobs": 0})
             print(f"FAIL  {e['employer']}: {ex}", file=sys.stderr)
         time.sleep(1)
+    extra = manual_jobs(old, placer)
+    jobs.extend(extra)
+    report.append({"employer": "(added by hand in manual_jobs.csv)", "status": "ok", "jobs": len(extra)})
     write(jobs, tracking_since, report, placer)
 
 

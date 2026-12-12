@@ -25,8 +25,15 @@ Some hiring sites list a property name ("Ascent Apartment Homes", "Cielo") inste
 To fix one, add a row to `property_cities.csv` (`property,city`).
 
 ## Hiring systems supported now
-Greenhouse, Workday, UKG/UltiPro, ADP Workforce Now, UKG Ready, Paylocity, Workable, BambooHR, Breezy.
+Greenhouse, Workday, UKG/UltiPro, ADP Workforce Now, UKG Ready, Paylocity, Workable, BambooHR, Breezy,
+Radancy (Greystar), iCIMS, iCIMS Jibe, Dayforce, Hirebridge, isolved Hire, Jobvite, Paycor, JazzHR, Rippling,
+Oasis Recruit, plus a couple of one-off company sites (Monarch, Capital Square Living).
 Companies on other systems are in `employers.csv` with `enabled = no` until an extractor is written.
+
+## Jobs from companies we can't read automatically
+Add them to `manual_jobs.csv` (employer, title, link, city, state, property, posted date, expires date).
+They show on the board like any other job until the `expires` date. Use this for partners on Paycom
+(IRT Living, RR Living, Community Housing Partners), Asset Living, Banner, Marsh and Easlan.
 
 ## Weekly check (about 10 minutes)
 Open `data/report.json`. Any company showing `error` or a sudden drop to 0 jobs probably changed its career site.
