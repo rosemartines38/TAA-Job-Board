@@ -265,9 +265,13 @@ def paylocity(url):
         raise ValueError("pageData not found")
     for j in json.loads(m.group(1)).get("Jobs", []):
         loc = j.get("JobLocation") or {}
-        extra = " ".join(str(v) for v in [j.get("LocationName"), loc.get("Address"), loc.get("City"), loc.get("State"), loc.get("Zip")] if v)
+        extra = " ".join(str(v) for v in [j.get("LocationName"), loc.get("Name"), loc.get("Address"), loc.get("City"),
+                                          loc.get("State"), loc.get("Zip")] if v)
+        name = loc.get("Name") or j.get("LocationName") or ""
+        m = re.match(r"(.+?)[ ,]+([A-Z]{2})$", name.strip())  # "Phoenix AZ"
         yield job(j["JobTitle"], f"https://recruiting.paylocity.com/Recruiting/Jobs/Details/{j['JobId']}",
-                  loc.get("City") or j.get("LocationName"), loc.get("State"), j.get("PublishedDate"), extra=extra)
+                  loc.get("City") or (m.group(1) if m else name), loc.get("State") or (m.group(2) if m else ""),
+                  j.get("PublishedDate"), extra=extra)
 
 
 def workable(url):
@@ -578,11 +582,22 @@ def oracle(url):
     """Oracle Recruiting Cloud (Candidate Experience) sites, e.g. Camden."""
     u = urlparse(url)
     site = re.search(r"/sites/([^/]+)", u.path).group(1)
+    api = f"https://{u.netloc}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
+    # Big employers (Sherwin-Williams) have thousands of jobs: use the NC location filter when there is one.
+    nc_filter = ""
+    try:
+        facets = call("GET", api, params={"onlyData": "true", "expand": "locationsFacet",
+                                          "finder": f"findReqs;siteNumber={site},facetsList=LOCATIONS,limit=1,offset=0"}).json()
+        for f in (facets.get("items") or [{}])[0].get("locationsFacet") or []:
+            if re.match(r"(NC|North Carolina),", f.get("Name") or ""):
+                nc_filter = f",selectedLocationsFacet={f['Id']}"
+    except Exception:
+        pass
     offset = 0
     while offset < 2000:
-        d = call("GET", f"https://{u.netloc}/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
+        d = call("GET", api,
                  params={"onlyData": "true", "expand": "requisitionList.secondaryLocations",
-                         "finder": f"findReqs;siteNumber={site},limit=200,offset={offset}"}).json()
+                         "finder": f"findReqs;siteNumber={site}{nc_filter},limit=200,offset={offset}"}).json()
         item = (d.get("items") or [{}])[0]
         reqs = item.get("requisitionList") or []
         for r in reqs:
@@ -727,6 +742,27 @@ def asset_living(url):
                       extra=" ".join(str(v) for v in flat.values() if isinstance(v, (str, int)))[:1500])
 
 
+def bgsf(url):
+    """BGSF (property management staffing) job board: jobs.bgsf.com."""
+    seen = set()
+    for pg in range(1, 15):
+        html = call("GET", "https://jobs.bgsf.com/JobSearch", headers=HTML, params={"take": 100, "pg": pg}).text
+        cards = re.findall(r'<a href="(/JobBoard/JobDetails/\d+)">(.*?)</a>(.*?)(?=<a href="/JobBoard/JobDetails/|$)', html, re.S)
+        new = 0
+        for href, title, rest in cards:
+            if href in seen:
+                continue
+            seen.add(href)
+            new += 1
+            loc = strip_html((re.search(r"Location:</label>(.*?)</div>", rest, re.S) or [None, ""])[1]).strip()
+            pay = strip_html((re.search(r"Pay Range:</label>(.*?)</div>", rest, re.S) or [None, ""])[1]).strip() or None
+            city, _, st = loc.rpartition(",")
+            yield job(strip_html(title).strip(), f"https://jobs.bgsf.com{href}", city or loc, st.strip(), None, pay)
+        if not new:
+            break
+        time.sleep(1)
+
+
 ADAPTERS = {
     "greenhouse": greenhouse, "workday": workday, "ultipro": ultipro, "adp": adp,
     "ukgready": ukgready, "paylocity": paylocity, "workable": workable,
@@ -734,7 +770,7 @@ ADAPTERS = {
     "dayforce": dayforce, "hirebridge": hirebridge, "jibe": jibe, "isolvedhire": isolvedhire,
     "jobvite": jobvite, "mimg": mimg, "paycor": paycor, "jazzhr": jazzhr, "rippling": rippling,
     "oasis": oasis, "duda_gallery": duda_gallery, "oracle": oracle, "paycom": paycom,
-    "asset_living": asset_living,
+    "asset_living": asset_living, "bgsf": bgsf,
 }
 
 

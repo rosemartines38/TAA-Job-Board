@@ -90,6 +90,13 @@
   .tag.entry { background:#fff; color:var(--navy); border:1px solid var(--blue); }
   .tag.pay { background:#e5f3ea; color:#1d5e36; }
   .tag.similar { background:#fff4e0; color:#704600; }
+  .label-row { display:flex; align-items:center; gap:6px; }
+  .label-row .field-label { margin-bottom:4px; }
+  .info { width:20px; height:20px; margin-bottom:4px; border-radius:50%; border:1.5px solid var(--navy); background:#fff; color:var(--navy);
+          font:700 12px/1 Georgia, serif; font-style:italic; cursor:pointer; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+  .info[aria-expanded="true"] { background:var(--navy); color:#fff; }
+  .infobox { background:var(--sky-bg); border:1px solid var(--sky); border-radius:10px; padding:12px 14px; font-size:15px; color:#24333f; }
+  .row .full { grid-column:1 / -1; }
   .bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
   .apply { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; padding:10px 16px; border-radius:10px; }
   .apply:hover { background:var(--navy-2); }
@@ -114,6 +121,31 @@
     .checks { gap:6px; margin-top:10px; } .chip { padding:5px 10px; font-size:14px; }
     .guide { margin:12px 0; }
   }
+
+  /* tabs + temp jobs */
+  .tabs { display:flex; gap:8px; margin:16px 0 0; flex-wrap:wrap; }
+  .tab { flex:1 1 220px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--navy);
+         font-size:16px; font-weight:700; cursor:pointer; text-align:left; }
+  .tab[aria-selected="true"] { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .tab-temp { border-color:var(--green); }
+  .tab-temp[aria-selected="false"] { background:var(--green-bg); }
+  .temp-hero { background:#fff; border:1px solid var(--line); border-left:6px solid var(--green); border-radius:12px; padding:16px 18px; margin:16px 0 8px; }
+  .temp-hero h2 { margin:0 0 6px; font-size:22px; color:var(--navy); }
+  .temp-hero p { margin:0; }
+  .temp-h { font-size:17px; margin:18px 2px 8px; color:var(--navy); }
+  .temp-steps { margin:0; padding-left:22px; }
+  .temp-steps li { margin:0 0 6px; }
+  .agencies { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:10px; }
+  .agency { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
+  .agency h4 { margin:0; font-size:17px; }
+  .agency p { margin:0; color:var(--muted); font-size:15px; }
+  .agency .badge { align-self:flex-start; font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; background:var(--green); color:var(--navy); }
+  .agency .badge.light { background:#edf1f4; color:#33424e; }
+  .agency .apply { margin-top:auto; align-self:flex-start; }
+  .temp-contact { background:var(--sky-bg); border:1px solid var(--sky); border-radius:12px; padding:16px 18px; margin:16px 0; }
+  .temp-contact h3 { margin:0 0 6px; font-size:17px; color:var(--navy); }
+  .temp-contact p { margin:0 0 8px; }
+  .temp-contact ul { margin:0 0 10px; padding-left:20px; }
 </style>
 </head>
 <body>
@@ -140,6 +172,24 @@
 <div class="stripe" aria-hidden="true"></div>
 
 <main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Job board sections">
+    <button type="button" role="tab" class="tab" id="tabBoard" aria-controls="boardPanel" aria-selected="true" data-t="tabBoard"></button>
+    <button type="button" role="tab" class="tab tab-temp" id="tabTemp" aria-controls="tempPanel" aria-selected="false" data-t="tabTemp"></button>
+  </nav>
+
+  <section id="tempPanel" role="tabpanel" aria-labelledby="tabTemp" hidden>
+    <div class="temp-hero">
+      <h2 data-t="tempTitle"></h2>
+      <p data-t="tempIntro"></p>
+    </div>
+    <h3 class="temp-h" data-t="tempStepsTitle"></h3>
+    <ol class="temp-steps" id="tempSteps"></ol>
+    <h3 class="temp-h" data-t="tempAgenciesTitle"></h3>
+    <div class="agencies" id="agencies"></div>
+    <div class="temp-contact" id="tempContact"></div>
+  </section>
+
+  <div id="boardPanel" role="tabpanel" aria-labelledby="tabBoard">
   <details class="guide" id="guide">
     <summary data-t="guideTitle"></summary>
     <div id="guideBody"></div>
@@ -152,7 +202,12 @@
       <div><label class="field-label" for="area" data-t="areaLabel"></label><select id="area"></select></div>
       <div><span class="field-label" id="cityLbl" data-t="cityLabel"></span><div class="ms" id="cityMs"></div></div>
       <div><span class="field-label" id="typeLbl" data-t="typeLabel"></span><div class="ms" id="typeMs"></div></div>
-      <div><label class="field-label" for="industry" data-t="industryLabel"></label><select id="industry"></select></div>
+      <div>
+        <div class="label-row"><label class="field-label" for="industry" data-t="industryLabel"></label>
+          <button type="button" class="info" id="industryInfoBtn" aria-expanded="false" aria-controls="industryInfo"><span aria-hidden="true">i</span><span class="sr" data-t="infoBtn"></span></button></div>
+        <select id="industry"></select>
+      </div>
+      <div class="infobox full" id="industryInfo" hidden></div>
     </div>
     <div class="checks">
       <label class="chip partner"><input type="checkbox" id="partnerOnly"><span data-t="partnerOnly"></span></label>
@@ -177,6 +232,8 @@
   <div id="list"></div>
   <button class="showmore" id="showmore" type="button" hidden></button>
 
+  </div>
+
   <footer>
     <p data-t="footer1"></p>
     <p data-t="partnerNote"></p>
@@ -194,20 +251,22 @@ const T = {
     linkEntryway: "entrywaytalent.org", linkPartners: "See Which Companies are Partners",
     guideTitle: "New to apartment jobs? Start here",
     searchLabel: "Search", searchPh: "Search jobs, companies or communities",
-    areaLabel: "Area", cityLabel: "City", typeLabel: "Job type", industryLabel: "Industry",
+    areaLabel: "Area", cityLabel: "City", typeLabel: "Job type", industryLabel: "Which jobs",
     areas: { nc: "All of NC", gclt: "Greater Charlotte", clt: "Charlotte", triad: "Greensboro / Winston-Salem", rdu: "Greater Raleigh (Triangle)" },
     anyCity: "Any city", anyType: "Any job type", noCity: "City not listed",
     citiesInArea: "In this area", citiesOther: "Other cities",
     clear: "Clear", done: "Done", more: n => `+${n} more`,
     types: { leasing: "Leasing", pm: "Property Management", grounds: "Grounds", porter: "Porter",
              maint: "Maintenance", srmaint: "Sr. Maintenance", other: "Other" },
-    industry: { apartment: "Apartment industry only", all: "Include similar industries" },
+    industry: { apartment: "Apartment community jobs only", all: "Also show vendor & related jobs" },
+    infoBtn: "What are vendor & related jobs?",
+    industryInfo: `<b>Vendor &amp; related jobs</b> are with companies that work for apartment communities: flooring, restoration, painting, supply, furniture rental and staffing companies.<br><br>These jobs <b>don't come with Entryway's housing benefits</b>, like rent discounts or help getting approved for a lease. They're a good fit if you can stay where you live now and mainly need a job.`,
     sortLabel: "Sort", newest: "Newest first", payFirst: "Jobs with pay first", az: "Job title A–Z",
     partnerOnly: "Entryway Partners only", entryOnly: "Good first job", payOnly: "Shows pay", newOnly: "New this week",
     moreFilters: "More filters", companyLabel: "Company", anyCompany: "Any company",
     jobsCount: n => `<b>${n.toLocaleString()}</b> ${n === 1 ? "job" : "jobs"} open`,
     partnerTag: "Entryway Partner*", partnerNote: "*Entryway Partner benefits subject to availability.",
-    similarTag: "Similar industry",
+    similarTag: "Vendor job · no housing benefit",
     csv: "Download CSV",
     apply: "View & apply", newTag: "New", entryTag: "Good first job",
     today: "Posted today", yesterday: "Posted yesterday", daysAgo: n => `Posted ${n} days ago`, onDate: d => `Posted ${d}`,
@@ -215,6 +274,22 @@ const T = {
     showMore: n => `Show ${n} more jobs`,
     footer1: "Jobs are collected every day from apartment companies' own career pages. Always check the details on the company's page before you apply.",
     updated: d => `Last updated ${d}.`,
+    tabBoard: "Apartment jobs",
+    tabTemp: "Need work now? Explore temp jobs →",
+    tempTitle: "Need work now? Try a temp agency",
+    tempIntro: "Temp agencies place people at apartment communities for a few days, weeks or months while the community fills a spot. The agency is your employer and pays you, often weekly. Many temp jobs turn into permanent jobs (\"temp-to-hire\"), and it's one of the fastest ways to start earning and build apartment experience.",
+    tempStepsTitle: "How it works",
+    tempSteps: ["Apply or send your resume to one or more of the agencies below.",
+                "Email us which agencies you applied with (see below).",
+                "We'll reach out to the agency and connect you with them personally."],
+    tempAgenciesTitle: "Temp agencies we work with",
+    closeTie: "Entryway connection", lighterTie: "Also hiring",
+    tempContact: `<h3>Tell us after you apply</h3>
+      <p>Email us which agencies you applied with, so we can connect you more personally. Include your name and the agencies' names.</p>
+      <ul>
+        <li><a href="mailto:nc@entrywaytalent.org?subject=I%20applied%20with%20a%20temp%20agency&body=Hi%20Entryway%20NC%2C%0A%0AMy%20name%20is%3A%20%0AI%20applied%20with%20these%20temp%20agencies%3A%20%0AThe%20jobs%20I'm%20interested%20in%3A%20%0ABest%20phone%20number%3A%20%0A%0AThank%20you!">nc@entrywaytalent.org</a> (Entryway North Carolina)</li>
+        <li>Or your case manager: Corey, <a href="mailto:chutcherson@entrywaytalent.org">chutcherson@entrywaytalent.org</a>, or Rose, <a href="mailto:rmartines@entrywaytalent.org">rmartines@entrywaytalent.org</a></li>
+      </ul>`,
     questions: "Questions about the Entryway program? Email",
     loadErr: "Jobs couldn't load. Please refresh the page.",
     guide: `
@@ -245,20 +320,22 @@ const T = {
     linkEntryway: "entrywaytalent.org", linkPartners: "Ver qué empresas son socias",
     guideTitle: "¿Nuevo en trabajos de apartamentos? Empieza aquí",
     searchLabel: "Buscar", searchPh: "Buscar empleos, empresas o comunidades",
-    areaLabel: "Zona", cityLabel: "Ciudad", typeLabel: "Tipo de empleo", industryLabel: "Industria",
+    areaLabel: "Zona", cityLabel: "Ciudad", typeLabel: "Tipo de empleo", industryLabel: "Qué empleos",
     areas: { nc: "Todo Carolina del Norte", gclt: "Área de Charlotte", clt: "Charlotte", triad: "Greensboro / Winston-Salem", rdu: "Área de Raleigh (Triángulo)" },
     anyCity: "Cualquier ciudad", anyType: "Cualquier tipo de empleo", noCity: "Ciudad no indicada",
     citiesInArea: "En esta zona", citiesOther: "Otras ciudades",
     clear: "Borrar", done: "Listo", more: n => `+${n} más`,
     types: { leasing: "Alquileres (Leasing)", pm: "Administración de propiedades", grounds: "Jardinería (Grounds)", porter: "Limpieza (Porter)",
              maint: "Mantenimiento", srmaint: "Mantenimiento sénior", other: "Otros" },
-    industry: { apartment: "Solo industria de apartamentos", all: "Incluir industrias similares" },
+    industry: { apartment: "Solo empleos en comunidades de apartamentos", all: "Incluir empleos con proveedores y relacionados" },
+    infoBtn: "¿Qué son los empleos con proveedores?",
+    industryInfo: `<b>Los empleos con proveedores y relacionados</b> son con empresas que trabajan para comunidades de apartamentos: pisos, restauración, pintura, suministros, alquiler de muebles y agencias de empleo.<br><br>Estos empleos <b>no incluyen los beneficios de vivienda de Entryway</b>, como descuentos en la renta o ayuda para que aprueben un contrato de alquiler. Son una buena opción si puedes quedarte donde vives ahora y lo que más necesitas es un empleo.`,
     sortLabel: "Ordenar", newest: "Más recientes primero", payFirst: "Con salario primero", az: "Puesto A–Z",
     partnerOnly: "Solo socios de Entryway", entryOnly: "Buen primer empleo", payOnly: "Muestra salario", newOnly: "Nuevos esta semana",
     moreFilters: "Más filtros", companyLabel: "Empresa", anyCompany: "Cualquier empresa",
     jobsCount: n => `<b>${n.toLocaleString("es")}</b> ${n === 1 ? "empleo disponible" : "empleos disponibles"}`,
     partnerTag: "Socio de Entryway*", partnerNote: "*Los beneficios de los socios de Entryway están sujetos a disponibilidad.",
-    similarTag: "Industria similar",
+    similarTag: "Empleo con proveedor · sin beneficio de vivienda",
     csv: "Descargar CSV",
     apply: "Ver y aplicar", newTag: "Nuevo", entryTag: "Buen primer empleo",
     today: "Publicado hoy", yesterday: "Publicado ayer", daysAgo: n => `Publicado hace ${n} días`, onDate: d => `Publicado el ${d}`,
@@ -266,6 +343,22 @@ const T = {
     showMore: n => `Ver ${n} empleos más`,
     footer1: "Los empleos se recopilan todos los días de las páginas de empleo de cada empresa de apartamentos. Siempre revisa los detalles en la página de la empresa antes de aplicar.",
     updated: d => `Última actualización: ${d}.`,
+    tabBoard: "Empleos en apartamentos",
+    tabTemp: "¿Necesitas trabajo ya? Empleos temporales →",
+    tempTitle: "¿Necesitas trabajo ya? Prueba una agencia temporal",
+    tempIntro: "Las agencias temporales colocan a personas en comunidades de apartamentos por días, semanas o meses mientras la comunidad llena un puesto. La agencia es tu empleador y te paga, muchas veces cada semana. Muchos empleos temporales se convierten en permanentes (\"temp-to-hire\"), y es una de las formas más rápidas de empezar a ganar dinero y tener experiencia en apartamentos.",
+    tempStepsTitle: "Cómo funciona",
+    tempSteps: ["Aplica o envía tu currículum a una o más de las agencias de abajo.",
+                "Escríbenos para decirnos con qué agencias aplicaste (ver abajo).",
+                "Nos comunicaremos con la agencia para conectarte con ellos personalmente."],
+    tempAgenciesTitle: "Agencias temporales con las que trabajamos",
+    closeTie: "Conexión con Entryway", lighterTie: "También contratan",
+    tempContact: `<h3>Avísanos después de aplicar</h3>
+      <p>Escríbenos con qué agencias aplicaste para que podamos conectarte de forma más personal. Incluye tu nombre y los nombres de las agencias.</p>
+      <ul>
+        <li><a href="mailto:nc@entrywaytalent.org?subject=Apliqu%C3%A9%20con%20una%20agencia%20temporal&body=Hola%20Entryway%20NC%2C%0A%0AMi%20nombre%20es%3A%20%0AApliqu%C3%A9%20con%20estas%20agencias%3A%20%0AEmpleos%20que%20me%20interesan%3A%20%0AMi%20tel%C3%A9fono%3A%20%0A%0AGracias!">nc@entrywaytalent.org</a> (Entryway Carolina del Norte)</li>
+        <li>O tu administrador de caso: Corey, <a href="mailto:chutcherson@entrywaytalent.org">chutcherson@entrywaytalent.org</a>, o Rose, <a href="mailto:rmartines@entrywaytalent.org">rmartines@entrywaytalent.org</a></li>
+      </ul>`,
     questions: "¿Preguntas sobre el programa de Entryway? Escribe a",
     loadErr: "No se pudieron cargar los empleos. Por favor, actualiza la página.",
     guide: `
@@ -514,7 +607,7 @@ function downloadCSV() {
                 "Pay", "Posted", "Good first job", "Industry", "Link"];
   const rows = filtered().map(j => [j.title, j.employer, j._partner ? "Yes" : "", T.en.types[j._type], j.property || "",
     j.city || "", j.state || "NC", areaName(j), j.pay_range || "", postedDate(j) || "", isEntry(j) ? "Yes" : "",
-    (j.industry || "apartment") === "apartment" ? "Apartment" : "Similar", j.url]);
+    (j.industry || "apartment") === "apartment" ? "Apartment community" : "Vendor / related (no housing benefit)", j.url]);
   const cell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const csv = "\ufeff" + [head, ...rows].map(r => r.map(cell).join(",")).join("\r\n");
   const a = document.createElement("a");
@@ -536,6 +629,8 @@ function applyLang() {
   document.title = `${t("title")} | Entryway NC`;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   $("guideBody").innerHTML = t("guide");
+  $("industryInfo").innerHTML = t("industryInfo");
+  renderTemp();
   $("q").placeholder = t("searchPh");
   $("lang").textContent = t("langBtn");
   $("lang").lang = lang === "en" ? "es" : "en";
@@ -543,6 +638,41 @@ function applyLang() {
   buildMenus(); render();
 }
 
+
+// ---------- temp agencies ----------
+const AGENCIES = [
+  { name: "InterSolutions", close: true, url: "https://jobs.intersolutions.com/",
+    en: ["Staffing only for apartment communities: leasing, maintenance, porter and office.", "Search jobs & apply"],
+    es: ["Agencia solo para comunidades de apartamentos: alquileres, mantenimiento, limpieza y oficina.", "Buscar empleos y aplicar"] },
+  { name: "The Liberty Group", close: true, url: "https://thelibertygroup.com/submit-your-resume/",
+    en: ["Apartment staffing since 1977. Send your resume and they'll match you with jobs.", "Submit your resume"],
+    es: ["Agencia para apartamentos desde 1977. Envía tu currículum y te buscarán empleos.", "Enviar currículum"] },
+  { name: "Career Strategies", close: true, url: "https://www.csi4jobs.com/submit-resume",
+    en: ["Property management staffing with an office in Charlotte.", "Submit your resume"],
+    es: ["Agencia de administración de propiedades con oficina en Charlotte.", "Enviar currículum"] },
+  { name: "Full House Marketing", close: true, url: "https://fullhousemarketing.com/find-work/",
+    en: ["North Carolina-based apartment staffing, with offices in the Triangle and Charlotte.", "Find work"],
+    es: ["Agencia de Carolina del Norte para apartamentos, con oficinas en el Triángulo y Charlotte.", "Buscar trabajo"] },
+  { name: "BGSF", close: false, url: "https://jobs.bgsf.com/JobSearch?l=Charlotte%2C%20NC",
+    en: ["Large property management staffing firm with Charlotte-area jobs. Apply to a job to get into their system.", "Search jobs & apply"],
+    es: ["Agencia grande de administración de propiedades con empleos en el área de Charlotte. Aplica a un empleo para entrar en su sistema.", "Buscar empleos y aplicar"] },
+];
+function renderTemp() {
+  $("tempSteps").innerHTML = t("tempSteps").map(x => `<li>${esc(x)}</li>`).join("");
+  $("agencies").innerHTML = AGENCIES.map(a => `<div class="agency">
+      <span class="badge${a.close ? "" : " light"}">${a.close ? t("closeTie") : t("lighterTie")}</span>
+      <h4>${esc(a.name)}</h4><p>${esc(a[lang][0])}</p>
+      <a class="apply" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a[lang][1])} →</a></div>`).join("");
+  $("tempContact").innerHTML = t("tempContact");
+}
+function showTab(which) {
+  const temp = which === "temp";
+  $("tempPanel").hidden = !temp; $("boardPanel").hidden = temp;
+  $("tabTemp").setAttribute("aria-selected", temp); $("tabBoard").setAttribute("aria-selected", !temp);
+  try { history.replaceState(null, "", temp ? "#temp" : location.pathname + location.search); } catch (e) {}
+}
+$("tabBoard").onclick = () => showTab("board");
+$("tabTemp").onclick = () => showTab("temp");
 makeMS("cityMs", "cityLbl", "anyCity");
 makeMS("typeMs", "typeLbl", "anyType");
 $("lang").onclick = () => { lang = lang === "en" ? "es" : "en"; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang(); };
@@ -554,8 +684,13 @@ $("area").addEventListener("change", () => { // keep only picked cities that are
 $("q").addEventListener("input", () => { shown = PAGE; render(); });
 $("showmore").onclick = () => { shown += PAGE; render(); };
 $("csv").onclick = downloadCSV;
+$("industryInfoBtn").onclick = () => {
+  const box = $("industryInfo"), open = box.hidden;
+  box.hidden = !open; $("industryInfoBtn").setAttribute("aria-expanded", open);
+};
 
 applyLang();
+if (location.hash === "#temp") showTab("temp");
 Promise.all([
   fetch("../data/jobs.json", { cache: "no-cache" }).then(r => r.json()),
   fetch("partners.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ partners: [] })),
