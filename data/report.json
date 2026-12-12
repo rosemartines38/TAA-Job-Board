@@ -4,375 +4,441 @@
    "employer": "Allegiant-Carter Property Management",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 19
+   "all_jobs_seen": 19,
+   "seconds": 0
   },
   {
    "employer": "Avanath",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 87
+   "all_jobs_seen": 87,
+   "seconds": 1
   },
   {
    "employer": "Avenue5 Residential",
    "status": "ok",
    "jobs": 8,
-   "all_jobs_seen": 282
+   "all_jobs_seen": 282,
+   "seconds": 2
   },
   {
    "employer": "Bainbridge",
    "status": "ok",
    "jobs": 1,
-   "all_jobs_seen": 30
+   "all_jobs_seen": 30,
+   "seconds": 0
   },
   {
    "employer": "Bell Partners",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://bellpartnersinc.wd5.myworkdayjobs.com/wday/cxs/bellpartnersinc/Careers/jobs",
-   "jobs": 0
+   "status": "error: Expecting value: line 1 column 1 (char 0)",
+   "jobs": 0,
+   "seconds": 61
   },
   {
    "employer": "Birge & Held",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 50
+   "all_jobs_seen": 50,
+   "seconds": 1
   },
   {
    "employer": "BlueCore Residential",
    "status": "ok",
    "jobs": 4,
-   "all_jobs_seen": 5
+   "all_jobs_seen": 5,
+   "seconds": 0
   },
   {
    "employer": "Bridge Property Management",
-   "status": "error: 404 Client Error: Not Found for url: https://bridge-property-management.oasisrecruit.com/",
-   "jobs": 0
+   "status": "ok",
+   "jobs": 14,
+   "all_jobs_seen": 117,
+   "seconds": 2
   },
   {
    "employer": "Cardinal Group",
    "status": "ok",
    "jobs": 8,
-   "all_jobs_seen": 264
+   "all_jobs_seen": 264,
+   "seconds": 1
   },
   {
    "employer": "Carter Haston",
    "status": "ok",
    "jobs": 4,
-   "all_jobs_seen": 18
+   "all_jobs_seen": 18,
+   "seconds": 0
   },
   {
    "employer": "Coastal Ridge Real Estate",
    "status": "ok",
    "jobs": 2,
-   "all_jobs_seen": 98
+   "all_jobs_seen": 98,
+   "seconds": 1
   },
   {
    "employer": "Comstock",
    "status": "ok",
    "jobs": 27,
-   "all_jobs_seen": 74
+   "all_jobs_seen": 74,
+   "seconds": 0
   },
   {
    "employer": "Continental Properties",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 45
+   "all_jobs_seen": 45,
+   "seconds": 0
   },
   {
    "employer": "Continental Realty Corporation",
    "status": "ok",
    "jobs": 1,
-   "all_jobs_seen": 11
+   "all_jobs_seen": 11,
+   "seconds": 0
   },
   {
    "employer": "Cortland Partners",
    "status": "ok",
    "jobs": 8,
-   "all_jobs_seen": 91
+   "all_jobs_seen": 91,
+   "seconds": 0
   },
   {
    "employer": "Crescent Communities",
    "status": "ok",
    "jobs": 1,
-   "all_jobs_seen": 2
+   "all_jobs_seen": 2,
+   "seconds": 0
   },
   {
    "employer": "CS Living",
    "status": "ok",
-   "jobs": 0,
-   "all_jobs_seen": 0
+   "jobs": 2,
+   "all_jobs_seen": 14,
+   "seconds": 0
   },
   {
    "employer": "CWS Apartments",
    "status": "error: Expecting value: line 1 column 1 (char 0)",
-   "jobs": 0
+   "jobs": 0,
+   "seconds": 101
   },
   {
    "employer": "Dasmin REsidential",
    "status": "ok",
    "jobs": 3,
-   "all_jobs_seen": 28
+   "all_jobs_seen": 28,
+   "seconds": 0
   },
   {
    "employer": "Dominium",
    "status": "ok",
    "jobs": 3,
-   "all_jobs_seen": 161
+   "all_jobs_seen": 161,
+   "seconds": 1
   },
   {
    "employer": "Embrey",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 19
+   "all_jobs_seen": 19,
+   "seconds": 0
   },
   {
    "employer": "Equity Residential",
-   "status": "error: Expecting value: line 1 column 1 (char 0)",
-   "jobs": 0
+   "status": "error: 429 Client Error: Too Many Requests for url: https://equitylifestyleproperties.wd5.myworkdayjobs.com/wday/cxs/equitylifestyleproperties/ELS/jobs",
+   "jobs": 0,
+   "seconds": 100
   },
   {
    "employer": "Fortis Property Management",
    "status": "ok",
    "jobs": 2,
-   "all_jobs_seen": 20
+   "all_jobs_seen": 20,
+   "seconds": 0
   },
   {
    "employer": "Gables Residential",
    "status": "error: 429 Client Error: Too Many Requests for url: https://gables.wd5.myworkdayjobs.com/wday/cxs/gables/Gables_Careers/jobs",
-   "jobs": 0
+   "jobs": 0,
+   "seconds": 100
   },
   {
    "employer": "Gallery Residential",
    "status": "ok",
-   "jobs": 0,
-   "all_jobs_seen": 0
+   "jobs": 8,
+   "all_jobs_seen": 78,
+   "seconds": 0
   },
   {
    "employer": "Greystar Real Estate Partners",
    "status": "ok",
-   "jobs": 99,
-   "all_jobs_seen": 197
+   "jobs": 97,
+   "all_jobs_seen": 197,
+   "seconds": 6
   },
   {
    "employer": "Griffis Residential",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 17
+   "all_jobs_seen": 17,
+   "seconds": 0
   },
   {
    "employer": "Hawthorne Residential Partners",
    "status": "ok",
    "jobs": 35,
-   "all_jobs_seen": 75
+   "all_jobs_seen": 75,
+   "seconds": 3
   },
   {
    "employer": "HHHunt Communities",
    "status": "ok",
    "jobs": 6,
-   "all_jobs_seen": 14
+   "all_jobs_seen": 14,
+   "seconds": 0
   },
   {
    "employer": "IMT Residential",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 0
+   "all_jobs_seen": 0,
+   "seconds": 0
   },
   {
    "employer": "JPI",
    "status": "error: 429 Client Error: Too Many Requests for url: https://jpi.wd1.myworkdayjobs.com/wday/cxs/jpi/JPIcareers/jobs",
-   "jobs": 0
+   "jobs": 0,
+   "seconds": 100
   },
   {
    "employer": "Kettler",
    "status": "ok",
-   "jobs": 0,
-   "all_jobs_seen": 0
+   "jobs": 3,
+   "all_jobs_seen": 3,
+   "seconds": 0
   },
   {
    "employer": "Lifestyle Communities",
    "status": "error: 429 Client Error: Too Many Requests for url: https://lifestylecommunities.wd1.myworkdayjobs.com/wday/cxs/lifestylecommunities/Lifestyle_Communities_Careers/jobs",
-   "jobs": 0
+   "jobs": 0,
+   "seconds": 100
   },
   {
    "employer": "Lion Real Estate Group",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 15
+   "all_jobs_seen": 15,
+   "seconds": 0
   },
   {
    "employer": "MAXX Properties",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 4
+   "all_jobs_seen": 4,
+   "seconds": 0
   },
   {
    "employer": "Middleburg Communities",
    "status": "ok",
    "jobs": 13,
-   "all_jobs_seen": 50
+   "all_jobs_seen": 50,
+   "seconds": 0
   },
   {
    "employer": "Mission Rock Residential",
    "status": "ok",
    "jobs": 2,
-   "all_jobs_seen": 62
+   "all_jobs_seen": 62,
+   "seconds": 0
   },
   {
    "employer": "ML Property Group",
-   "status": "error: could not convert string to float: '70,000'",
-   "jobs": 0
+   "status": "ok",
+   "jobs": 10,
+   "all_jobs_seen": 12,
+   "seconds": 0
   },
   {
    "employer": "Monarch Investment & Management Group",
    "status": "ok",
    "jobs": 3,
-   "all_jobs_seen": 98
+   "all_jobs_seen": 98,
+   "seconds": 1
   },
   {
    "employer": "Monument Real Estate Services",
    "status": "ok",
    "jobs": 1,
-   "all_jobs_seen": 12
+   "all_jobs_seen": 12,
+   "seconds": 0
   },
   {
    "employer": "Morgan Properties",
    "status": "ok",
    "jobs": 15,
-   "all_jobs_seen": 152
+   "all_jobs_seen": 152,
+   "seconds": 8
   },
   {
    "employer": "NHE",
    "status": "ok",
    "jobs": 10,
-   "all_jobs_seen": 32
+   "all_jobs_seen": 32,
+   "seconds": 0
   },
   {
    "employer": "Olympus Property Group",
    "status": "ok",
    "jobs": 4,
-   "all_jobs_seen": 68
+   "all_jobs_seen": 68,
+   "seconds": 0
   },
   {
    "employer": "Pedcor Homes Corporation",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 7
+   "all_jobs_seen": 7,
+   "seconds": 0
   },
   {
    "employer": "Pedcor Management Corp.",
    "status": "ok",
    "jobs": 2,
-   "all_jobs_seen": 19
+   "all_jobs_seen": 19,
+   "seconds": 0
   },
   {
    "employer": "Pegasus Residential",
    "status": "ok",
    "jobs": 18,
-   "all_jobs_seen": 114
+   "all_jobs_seen": 114,
+   "seconds": 0
   },
   {
    "employer": "PRG Real Estate",
    "status": "ok",
    "jobs": 1,
-   "all_jobs_seen": 8
+   "all_jobs_seen": 8,
+   "seconds": 0
   },
   {
    "employer": "RADCO",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 11
+   "all_jobs_seen": 11,
+   "seconds": 9
   },
   {
    "employer": "RangeWater Real Estate",
    "status": "error: 429 Client Error: Too Many Requests for url: https://liverangewater.wd1.myworkdayjobs.com/wday/cxs/liverangewater/RangeWaterRealEstate/jobs",
-   "jobs": 0
+   "jobs": 0,
+   "seconds": 100
   },
   {
    "employer": "Riverstone Communities LLC",
    "status": "ok",
    "jobs": 2,
-   "all_jobs_seen": 31
+   "all_jobs_seen": 31,
+   "seconds": 0
   },
   {
    "employer": "RPM Living",
    "status": "ok",
-   "jobs": 0,
-   "all_jobs_seen": 0
+   "jobs": 20,
+   "all_jobs_seen": 20,
+   "seconds": 0
   },
   {
    "employer": "Sentral",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 27
+   "all_jobs_seen": 27,
+   "seconds": 0
   },
   {
    "employer": "Simpson Housing (Simpson Property Group)",
    "status": "ok",
-   "jobs": 0,
-   "all_jobs_seen": 0
+   "jobs": 1,
+   "all_jobs_seen": 1,
+   "seconds": 0
   },
   {
    "employer": "Sterling Group",
    "status": "ok",
    "jobs": 5,
-   "all_jobs_seen": 26
+   "all_jobs_seen": 26,
+   "seconds": 0
   },
   {
    "employer": "The Michaels Organization",
    "status": "ok",
-   "jobs": 0,
-   "all_jobs_seen": 0
+   "jobs": 2,
+   "all_jobs_seen": 2,
+   "seconds": 0
   },
   {
    "employer": "TRG Management Company",
    "status": "ok",
    "jobs": 3,
-   "all_jobs_seen": 68
+   "all_jobs_seen": 3,
+   "seconds": 33
   },
   {
    "employer": "Tribridge Residential",
    "status": "ok",
    "jobs": 4,
-   "all_jobs_seen": 10
+   "all_jobs_seen": 10,
+   "seconds": 0
   },
   {
    "employer": "VEST Residential",
    "status": "ok",
    "jobs": 3,
-   "all_jobs_seen": 19
+   "all_jobs_seen": 19,
+   "seconds": 0
   },
   {
    "employer": "Walton Communities",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 7
+   "all_jobs_seen": 7,
+   "seconds": 1
   },
   {
    "employer": "Waterton Residential",
    "status": "ok",
    "jobs": 2,
-   "all_jobs_seen": 55
+   "all_jobs_seen": 55,
+   "seconds": 0
   },
   {
    "employer": "Weinstein Properties",
    "status": "ok",
    "jobs": 10,
-   "all_jobs_seen": 34
+   "all_jobs_seen": 34,
+   "seconds": 0
   },
   {
    "employer": "Willow Bridge",
    "status": "ok",
    "jobs": 43,
-   "all_jobs_seen": 45
+   "all_jobs_seen": 45,
+   "seconds": 2
   },
   {
    "employer": "WinnResidential",
    "status": "ok",
    "jobs": 8,
-   "all_jobs_seen": 296
+   "all_jobs_seen": 296,
+   "seconds": 21
   },
   {
    "employer": "ZRS Management",
    "status": "error: 429 Client Error: Too Many Requests for url: https://zrsmanagement.wd5.myworkdayjobs.com/wday/cxs/zrsmanagement/ZRS_Careers/jobs",
-   "jobs": 0
+   "jobs": 0,
+   "seconds": 100
   },
   {
    "employer": "(added by hand in manual_jobs.csv)",
@@ -380,22 +446,7 @@
    "jobs": 0
   }
  ],
- "placed_by_guess": [
-  {
-   "employer": "Greystar Real Estate Partners",
-   "title": "Assistant Community Manager - The Scottie",
-   "location": "The Scottie - North Charleston",
-   "placed_in": "Charlotte",
-   "how": "map lookup"
-  },
-  {
-   "employer": "Greystar Real Estate Partners",
-   "title": "Maintenance Technician - The Willow",
-   "location": "The Willow - North Charleston",
-   "placed_in": "Durham",
-   "how": "map lookup"
-  }
- ],
+ "placed_by_guess": [],
  "no_state_not_placed": [
   {
    "employer": "Avanath",
@@ -724,14 +775,14 @@
   {
    "employer": "Hawthorne Residential Partners",
    "title": "Maintenance Supervisor",
-   "location": "Montgomery AL; Pike Road AL",
-   "url": "https://job-boards.greenhouse.io/hrpliving/jobs/4544778009"
+   "location": "Montgomery AL",
+   "url": "https://job-boards.greenhouse.io/hrpliving/jobs/4544780009"
   },
   {
    "employer": "Hawthorne Residential Partners",
    "title": "Maintenance Supervisor",
-   "location": "Montgomery AL",
-   "url": "https://job-boards.greenhouse.io/hrpliving/jobs/4544780009"
+   "location": "Montgomery AL; Pike Road AL",
+   "url": "https://job-boards.greenhouse.io/hrpliving/jobs/4544778009"
   },
   {
    "employer": "Hawthorne Residential Partners",
@@ -866,372 +917,6 @@
    "url": "https://sentral.breezy.hr/p/2046d8ae3d71-director-of-community-accounting"
   },
   {
-   "employer": "TRG Management Company",
-   "title": "Property Manager- Town Westshore",
-   "location": "Tampa, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Tampa-Florida/Property-Manager_JR1280"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Property Manager - The Oria Boynton Beach",
-   "location": "The Oria Boynton Beach",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Oria-Boynton-Beach/Property-Manager_JR1271"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Manager - Manor Biscayne",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Leasing-Manager---Manor-Biscayne_JR1356"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant- Tampa, FL",
-   "location": "Manor West River",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Manor-West-River/Leasing-Consultant--Tampa--FL_JR1410"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant - Nomi Beach",
-   "location": "Aventura, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Aventura-Florida/Leasing-Consultant---Nomi-Beach_JR1408"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Porter - Mary Bethune",
-   "location": "Tampa, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Tampa-Florida/Porter---Mary-Bethune_JR1402"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Community Manager - Garden Vista",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Community-Manager---Garden-Vista_JR1398"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Leasing-Consultant_JR1396"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Porter - Robert King High",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Porter---Robert-King-High_JR1393"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Resident Services Coordinator - Magnus Brickell",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Resident-Services-Coordinator---Magnus-Brickell_JR1390"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Property Manager - The Belvedere - Lease Up Luxury Community in West Palm",
-   "location": "The Belvedere by Soleste",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Belvedere-by-Soleste/Property-Manager---The-Belvedere---Lease-Up-Luxury-Community-in-West-Palm_JR1053"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Assistant Community Manager - Three Round Towers",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Assistant-Community-Manager---Three-Round-Towers_JR1384"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Maintenance-Technician_JR1378"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Housekeeper",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Housekeeper_JR1377"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Assistant Community Manager -Residences East End",
-   "location": "Tampa, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Tampa-Florida/Assistant-Community-Manager--Residences-East-End_JR1365"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant - Lincoln Gardens",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Leasing-Consultant---Lincoln-Gardens_JR1373"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Assistant Community Manager - Lincoln Gardens",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Assistant-Community-Manager---Lincoln-Gardens_JR1376"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Property Manager",
-   "location": "Fort Myers, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Fort-Myers-Florida/Property-Manager_JR1367"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician",
-   "location": "Homestead, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Homestead-Florida/Maintenance-Technician_JR1364"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician- Tampa, FL",
-   "location": "Manor West River",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Manor-West-River/Maintenance-Technician--Tampa--FL_JR1354"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Business Development Associate",
-   "location": "Weston, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Weston-Florida/Business-Development-Associate_JR1347"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Community Manager - Meridian Apartments",
-   "location": "Hollywood, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Hollywood-Florida/Community-Manager---Meridian-Apartments_JR1299-1"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician",
-   "location": "The Oria Boynton Beach",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Oria-Boynton-Beach/Maintenance-Technician_JR1272-1"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant - Midtown South by Soleste",
-   "location": "Soleste Midtown South",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Soleste-Midtown-South/Leasing-Consultant---Midtown-South-by-Soleste_JR1117"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Manager - Midtown South by Soleste",
-   "location": "Soleste Midtown South",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Soleste-Midtown-South/Leasing-Manager---Midtown-South-by-Soleste_JR1116"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant",
-   "location": "Weston, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Weston-Florida/Leasing-Consultant_JR1341"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant - Walden Pond",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Leasing-Consultant---Walden-Pond_JR1338"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Property Manager - Midtown South by Soleste",
-   "location": "Soleste Midtown South",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Soleste-Midtown-South/Property-Manager---Midtown-South-by-Soleste_JR1115-1"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant - Soleste Seaside",
-   "location": "Dania Beach, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Dania-Beach-Florida/Leasing-Consultant---Soleste-Seaside_JR1333"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician - Emerald Villas",
-   "location": "Orlando, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Orlando-Florida/Maintenance-Technician---Emerald-Villas_JR1311"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Receptionist - Liberty Square",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Receptionist---Liberty-Square_JR1298"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician - The Holly",
-   "location": "The Holly by Soleste",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Holly-by-Soleste/Maintenance-Technician---The-Holly_JR1296"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Manager",
-   "location": "Tampa, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Tampa-Florida/Leasing-Manager_JR1282"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Manager",
-   "location": "The Oria Boynton Beach",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Oria-Boynton-Beach/Leasing-Manager_JR1273"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant",
-   "location": "The Oria Boynton Beach",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Oria-Boynton-Beach/Leasing-Consultant_JR1259"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician- Manor Hialeah",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Maintenance-Technician--Manor-Hialeah_JR1243"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Lease Up - Leasing Consultant",
-   "location": "Fort Myers, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Fort-Myers-Florida/Lease-Up---Leasing-Consultant_JR1085"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician - Town Westshore",
-   "location": "Tampa, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Tampa-Florida/Maintenance-Technician---Town-Westshore_JR1232"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Supervisor - Hidden Grove",
-   "location": "Miami, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Miami-Florida/Maintenance-Supervisor---Hidden-Grove_JR1223"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant",
-   "location": "Weston, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Weston-Florida/Leasing-Consultant_JR1222"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Assistant Community Manager - Winchester Garden",
-   "location": "Homestead, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Homestead-Florida/Assistant-Community-Manager---Winchester-Garden_JR1210"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Supervisor - Lakeview at Nomi",
-   "location": "Lakeview at Nomi",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Lakeview-at-Nomi/Maintenance-Supervisor---Lakeview-at-Nomi_JR1176"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Lease Up - Leasing Manager",
-   "location": "Hollywood, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Hollywood-Florida/Lease-Up---Leasing-Manager_JR1183"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Regional Manager",
-   "location": "Weston, Florida",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Weston-Florida/Regional-Manager_JR1082"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Manager- Manor Scottsdale",
-   "location": "Scottsdale, Arizona",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Scottsdale-Arizona/Leasing-Manager--Manor-Scottsdale_JR1004"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Supervisor - Lake View Nomi",
-   "location": "Lakeview at Nomi",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Lakeview-at-Nomi/Maintenance-Supervisor---Lake-View-Nomi_JR1156"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Community Manager - Liberty Square",
-   "location": "Liberty Square PH I",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Liberty-Square-PH-I/Community-Manager---Liberty-Square_JR1162"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Asst Property Manager - The Holly",
-   "location": "The Holly by Soleste",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Holly-by-Soleste/Asst-Property-Manager---The-Holly_JR1081-1"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant - The Shorebird by Soleste",
-   "location": "The Shorebird by Soleste",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Shorebird-by-Soleste/Leasing-Consultant---The-Shorebird-by-Soleste_JR1127"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Manager - The Shorebird by Soleste",
-   "location": "The Shorebird by Soleste",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Shorebird-by-Soleste/Leasing-Manager---The-Shorebird-by-Soleste_JR1126-1"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician",
-   "location": "The Highley House",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Highley-House/Maintenance-Technician_JR1161"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Property Manager - The Shorebird by Soleste",
-   "location": "The Shorebird by Soleste",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Shorebird-by-Soleste/Property-Manager---The-Shorebird-by-Soleste_JR1125"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Senior Regional Manager",
-   "location": "TRG Corporate",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/TRG-Corporate/Senior-Regional-Manager_JR1145"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician - Haley Sofge",
-   "location": "Haley Sofge",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Haley-Sofge/Maintenance-Technician---Haley-Sofge_JR1142"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Asst. Community Manager\u2013 East Point Phase Two",
-   "location": "East Pointe Phase Two",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/East-Pointe-Phase-Two-LL/Asst-Community-Manager--East-Point-Phase-Two_JR1065"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Leasing Consultant - Three Round Towers",
-   "location": "Three Round Tower B&C",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Three-Round-Tower-BC/Leasing-Consultant---Three-Round-Towers_JR1139-1"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Assistant Community Manager - Canopy at West River",
-   "location": "The Canopy West River 2",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/The-Canopy-West-River-2/Assistant-Community-Manager---Canopy-at-West-River_JR1106"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Porter - Icon Marina Village",
-   "location": "Icon Marina Village",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Icon-Marina-Village/Porter---Icon-Marina-Village_JR1090"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician - Robert King High",
-   "location": "Robert King High",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Robert-King-High/Maintenance-Technician---Robert-King-High_JR1073"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Supervisor - Town Treeline",
-   "location": "Town Treeline",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Town-Treeline/Maintenance-Supervisor---Town-Treeline_JR1070"
-  },
-  {
-   "employer": "TRG Management Company",
-   "title": "Maintenance Technician - Brisas del Sol",
-   "location": "Brisas Del Sol",
-   "url": "https://relatedgroup.wd503.myworkdayjobs.com/trgcareers/job/Brisas-Del-Sol/Maintenance-Technician---Brisas-del-Sol_JR1063"
-  },
-  {
    "employer": "VEST Residential",
    "title": "Maintenance Technician (Virginia Beach, VA)",
    "location": " US",
@@ -1347,6 +1032,11 @@
   }
  ],
  "nc_city_unknown": [
+  {
+   "employer": "Bridge Property Management",
+   "title": "Floating Leasing Agent",
+   "url": "https://bridge-property-management.oasisrecruit.com/job/968278/floating-leasing-agent"
+  },
   {
    "employer": "Greystar Real Estate Partners",
    "title": "Director of Corporate Compliance, Data Privacy & Cybersecurity",
