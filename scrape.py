@@ -35,6 +35,7 @@ S.headers.update({
     "Accept-Language": "en-US,en;q=0.9",
 })
 TIMEOUT = 30
+HTML = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8"}  # some sites send JSON unless asked for HTML
 
 
 def call(method, url, tries=5, **kw):
@@ -309,7 +310,7 @@ def radancy(url):
     """Radancy/TMP career sites, e.g. jobs.greystar.com. Pulls the NC and SC state facets."""
     u = urlparse(url)
     base = f"https://{u.netloc}"
-    page = S.get(f"{base}/search-jobs", timeout=TIMEOUT).text
+    page = S.get(f"{base}/search-jobs", headers=HTML, timeout=TIMEOUT).text
     org = re.search(r"/job/[^\"]+?/(\d+)/\d+\"", page).group(1)
     for region, name in (("6252001-4482348", "North Carolina"), ("6252001-4597040", "South Carolina")):
         cur, pages = 1, 1
@@ -345,11 +346,11 @@ def icims(url):
     base = f"https://{u.netloc}"
     pr = 0
     while pr < 40:
-        r = call("GET", f"{base}/jobs/search", params={"ss": 1, "searchLocation": "12781-12817-", "pr": pr, "in_iframe": 1})
+        r = call("GET", f"{base}/jobs/search", headers=HTML, params={"ss": 1, "searchLocation": "12781-12817-", "pr": pr, "in_iframe": 1})
         rows = re.split(r'<div class="row"', r.text)[1:]
         found = 0
         for row in rows:
-            m = re.search(r'<a href="([^"]+/jobs/\d+/[^"]*)"[^>]*>.*?<h3>(.*?)</h3>', row, re.S)
+            m = re.search(r'<a href="([^"]+/jobs/\d+/[^"]*)"[^>]*>.*?<h3[^>]*>(.*?)</h3>', row, re.S)
             if not m:
                 continue
             found += 1
@@ -442,7 +443,7 @@ def jibe(url):
 def isolvedhire(url):
     """isolved Hire boards: <company>.isolvedhire.com/jobs/."""
     host = urlparse(url).netloc
-    page = call("GET", f"https://{host}/jobs/").text
+    page = call("GET", f"https://{host}/jobs/", headers=HTML).text
     m = re.search(r'domain_id["\s:=]+(\d+)|/core/jobs/(\d+)|domainId=(\d+)', page)
     dom = next(g for g in m.groups() if g)
     d = call("GET", f"https://{host}/core/jobs/{dom}", params={"getParams": json.dumps({"isInternal": 0})}).json()
@@ -459,7 +460,7 @@ def jobvite(url):
     company = [p for p in urlparse(url).path.split("/") if p][0]
     seen, p = set(), 0
     while p < 30:
-        html = call("GET", f"https://jobs.jobvite.com/{company}/jobs", params={"p": p} if p else None).text
+        html = call("GET", f"https://jobs.jobvite.com/{company}/jobs", headers=HTML, params={"p": p} if p else None).text
         rows = re.findall(r'<a href="(/%s/job/[^"]+)">(.*?)</a>\s*</td>\s*<td class="jv-job-list-location">(.*?)</td>' % re.escape(company), html, re.S)
         new = [r for r in rows if r[0] not in seen]
         for href, title, loc in new:
@@ -483,7 +484,7 @@ def mimg(url):
 
 def paycor(url):
     """Paycor Recruiting (Newton) boards: recruitingbypaycor.com/career/CareerHome.action?clientId=..."""
-    html = call("GET", url.split("&parentUrl")[0]).text
+    html = call("GET", url.split("&parentUrl")[0], headers=HTML).text
     for href, title, desc in re.findall(
             r'gnewtonCareerGroupJobTitleClass">\s*<a href="([^"]+)"[^>]*>(.*?)</a>\s*</div>\s*'
             r'<div class="gnewtonCareerGroupJobDescriptionClass">(.*?)</div>', html, re.S):
@@ -499,9 +500,9 @@ def paycor(url):
 def jazzhr(url):
     """JazzHR boards: <company>.applytojob.com/apply."""
     host = urlparse(url).netloc
-    html = call("GET", f"https://{host}/apply").text
+    html = call("GET", f"https://{host}/apply", headers=HTML).text
     for href, title, loc in re.findall(
-            r'<h3 class="list-group-item-heading">\s*<a href="([^"]+)">(.*?)</a>.*?fa-map-marker"></i>(.*?)</li>', html, re.S):
+            r"""<h3 class=['"]list-group-item-heading['"]>\s*<a href=['"]([^'"]+)['"]>(.*?)</a>.*?fa-map-marker['"]></i>(.*?)</li>""", html, re.S):
         loc = strip_html(loc).strip()
         city, _, st = loc.rpartition(",")
         yield job(strip_html(title).strip(), href, city or loc, st.strip())
@@ -512,7 +513,7 @@ def rippling(url):
     slug = [p for p in urlparse(url).path.split("/") if p][0]
     page, pages = 0, 1
     while page < pages and page < 30:
-        html = call("GET", f"https://ats.rippling.com/{slug}/jobs", params={"page": page} if page else None).text
+        html = call("GET", f"https://ats.rippling.com/{slug}/jobs", headers=HTML, params={"page": page} if page else None).text
         m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', html, re.S)
         if not m:
             break
@@ -535,7 +536,7 @@ def rippling(url):
 def oasis(url):
     """Oasis Recruit boards: <company>.oasisrecruit.com."""
     host = urlparse(url).netloc
-    html = call("GET", f"https://{host}/").text
+    html = call("GET", f"https://{host}/", headers=HTML).text
     seen = set()
     for href, title, loc in re.findall(
             r'<a class="mobile-apply-link" href="(/job/\d+/[^"]*)">\s*<h2>(.*?)</h2>.*?<div class="job-location">(.*?)</div>', html, re.S):
@@ -550,7 +551,7 @@ def oasis(url):
 def duda_gallery(url):
     """Job lists built as a photo gallery on Duda sites (e.g. Capital Square Living)."""
     u = urlparse(url)
-    html = call("GET", url).text
+    html = call("GET", url, headers=HTML).text
     seen = set()
     for title, loc, href in re.findall(
             r'<h3[^>]*class="caption-title[^"]*"[^>]*>(.*?)</h3>\s*<div[^>]*class="caption-text[^"]*"[^>]*>(.*?)</div>\s*'
