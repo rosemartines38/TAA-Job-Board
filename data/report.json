@@ -19,14 +19,14 @@
    "status": "ok",
    "jobs": 4,
    "all_jobs_seen": 85,
-   "seconds": 6
+   "seconds": 8
   },
   {
    "employer": "Asset Living",
    "status": "ok",
    "jobs": 0,
    "all_jobs_seen": 0,
-   "seconds": 8
+   "seconds": 124
   },
   {
    "employer": "Avanath",
@@ -60,13 +60,13 @@
    "employer": "Bell Partners",
    "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 131
+   "seconds": 11
   },
   {
    "employer": "BH Management",
    "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 61
+   "seconds": 201
   },
   {
    "employer": "Birge & Held",
@@ -87,21 +87,21 @@
    "status": "ok",
    "jobs": 13,
    "all_jobs_seen": 136,
-   "seconds": 2
+   "seconds": 0
   },
   {
    "employer": "Bridge Property Management",
    "status": "ok",
    "jobs": 14,
    "all_jobs_seen": 117,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "Bryten Real Estate Partners",
    "status": "ok",
    "jobs": 1,
    "all_jobs_seen": 95,
-   "seconds": 6
+   "seconds": 7
   },
   {
    "employer": "Camden",
@@ -136,7 +136,7 @@
    "status": "ok",
    "jobs": 1,
    "all_jobs_seen": 16,
-   "seconds": 3
+   "seconds": 4
   },
   {
    "employer": "Comstock",
@@ -182,9 +182,10 @@
   },
   {
    "employer": "CWS Apartments",
-   "status": "error: Expecting value: line 1 column 1 (char 0)",
-   "jobs": 0,
-   "seconds": 1
+   "status": "ok",
+   "jobs": 3,
+   "all_jobs_seen": 3,
+   "seconds": 165
   },
   {
    "employer": "Dasmin REsidential",
@@ -212,14 +213,14 @@
    "status": "ok",
    "jobs": 5,
    "all_jobs_seen": 19,
-   "seconds": 3
+   "seconds": 0
   },
   {
    "employer": "Elmington",
    "status": "ok",
    "jobs": 2,
    "all_jobs_seen": 40,
-   "seconds": 6
+   "seconds": 0
   },
   {
    "employer": "Embrey",
@@ -230,16 +231,16 @@
   },
   {
    "employer": "Equity Residential",
-   "status": "error: Expecting value: line 1 column 1 (char 0)",
+   "status": "error: 429 Client Error: Too Many Requests for url: https://equitylifestyleproperties.wd5.myworkdayjobs.com/wday/cxs/equitylifestyleproperties/ELS/jobs",
    "jobs": 0,
-   "seconds": 0
+   "seconds": 200
   },
   {
    "employer": "Fogelman Properties",
    "status": "ok",
    "jobs": 1,
    "all_jobs_seen": 52,
-   "seconds": 3
+   "seconds": 2
   },
   {
    "employer": "Fortis Property Management",
@@ -250,8 +251,9 @@
   },
   {
    "employer": "Gables Residential",
-   "status": "error: Expecting value: line 1 column 1 (char 0)",
-   "jobs": 0,
+   "status": "ok",
+   "jobs": 4,
+   "all_jobs_seen": 4,
    "seconds": 101
   },
   {
@@ -273,7 +275,7 @@
    "status": "ok",
    "jobs": 97,
    "all_jobs_seen": 197,
-   "seconds": 3
+   "seconds": 2
   },
   {
    "employer": "Griffis Residential",
@@ -308,7 +310,7 @@
    "status": "ok",
    "jobs": 6,
    "all_jobs_seen": 14,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "Highmark Residential",
@@ -329,13 +331,13 @@
    "status": "ok",
    "jobs": 5,
    "all_jobs_seen": 57,
-   "seconds": 5
+   "seconds": 6
   },
   {
    "employer": "JPI",
-   "status": "error: Expecting value: line 1 column 1 (char 0)",
+   "status": "error: 429 Client Error: Too Many Requests for url: https://jpi.wd1.myworkdayjobs.com/wday/cxs/jpi/JPIcareers/jobs",
    "jobs": 0,
-   "seconds": 161
+   "seconds": 200
   },
   {
    "employer": "Kettler",
@@ -348,7 +350,7 @@
    "employer": "Lifestyle Communities",
    "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "Lion Real Estate Group",
@@ -362,13 +364,13 @@
    "status": "ok",
    "jobs": 28,
    "all_jobs_seen": 30,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "MAA",
    "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "MAXX Properties",
@@ -382,7 +384,7 @@
    "status": "ok",
    "jobs": 13,
    "all_jobs_seen": 50,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "Mission Rock Residential",
@@ -428,9 +430,9 @@
   },
   {
    "employer": "NRP Group",
-   "status": "error: Expecting value: line 1 column 1 (char 0)",
+   "status": "error: 429 Client Error: Too Many Requests for url: https://nrpgroup.wd1.myworkdayjobs.com/wday/cxs/nrpgroup/NRP/jobs",
    "jobs": 0,
-   "seconds": 1
+   "seconds": 200
   },
   {
    "employer": "Olympus Property Group",
@@ -458,7 +460,7 @@
    "status": "ok",
    "jobs": 18,
    "all_jobs_seen": 114,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "PRG Real Estate",
@@ -485,7 +487,7 @@
    "employer": "RangeWater Real Estate",
    "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 1
+   "seconds": 161
   },
   {
    "employer": "Riverstone Communities LLC",
@@ -513,7 +515,7 @@
    "status": "ok",
    "jobs": 8,
    "all_jobs_seen": 41,
-   "seconds": 4
+   "seconds": 5
   },
   {
    "employer": "Sentral",
@@ -527,7 +529,7 @@
    "status": "ok",
    "jobs": 1,
    "all_jobs_seen": 1,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "Sterling Group",
@@ -548,7 +550,7 @@
    "status": "ok",
    "jobs": 3,
    "all_jobs_seen": 3,
-   "seconds": 3
+   "seconds": 73
   },
   {
    "employer": "Tribridge Residential",
@@ -568,8 +570,8 @@
    "employer": "Trinity Property Consultants",
    "status": "ok",
    "jobs": 0,
-   "all_jobs_seen": 0,
-   "seconds": 1
+   "all_jobs_seen": 4,
+   "seconds": 0
   },
   {
    "employer": "VEST Residential",
@@ -590,14 +592,14 @@
    "status": "ok",
    "jobs": 2,
    "all_jobs_seen": 55,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "Weidner Apartment Homes",
    "status": "ok",
    "jobs": 4,
    "all_jobs_seen": 78,
-   "seconds": 7
+   "seconds": 6
   },
   {
    "employer": "Weinstein Properties",
@@ -611,7 +613,7 @@
    "status": "ok",
    "jobs": 32,
    "all_jobs_seen": 416,
-   "seconds": 30
+   "seconds": 16
   },
   {
    "employer": "Willow Bridge",
@@ -632,13 +634,14 @@
    "status": "ok",
    "jobs": 2,
    "all_jobs_seen": 84,
-   "seconds": 5
+   "seconds": 6
   },
   {
    "employer": "ZRS Management",
-   "status": "error: Expecting value: line 1 column 1 (char 0)",
-   "jobs": 0,
-   "seconds": 111
+   "status": "ok",
+   "jobs": 1,
+   "all_jobs_seen": 3,
+   "seconds": 31
   },
   {
    "employer": "(added by hand in manual_jobs.csv)",
@@ -1416,164 +1419,9 @@
    "url": "https://jobs.greystar.com/job/illinois/director-data-analytics/35302/101372473088"
   },
   {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician I",
-   "url": "https://careers-highmarkres.icims.com/jobs/11058/maintenance-technician-i/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Property Manager",
-   "url": "https://careers-highmarkres.icims.com/jobs/11055/property-manager/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician I",
-   "url": "https://careers-highmarkres.icims.com/jobs/11021/maintenance-technician-i/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10958/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Supervisor",
-   "url": "https://careers-highmarkres.icims.com/jobs/10928/maintenance-supervisor/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10927/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Property Manager",
-   "url": "https://careers-highmarkres.icims.com/jobs/10926/property-manager/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician I",
-   "url": "https://careers-highmarkres.icims.com/jobs/10923/maintenance-technician-i/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician I",
-   "url": "https://careers-highmarkres.icims.com/jobs/10922/maintenance-technician-i/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10894/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10892/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10790/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Property Manager",
-   "url": "https://careers-highmarkres.icims.com/jobs/10526/property-manager/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10468/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10465/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10432/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician I",
-   "url": "https://careers-highmarkres.icims.com/jobs/10394/maintenance-technician-i/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Supervisor",
-   "url": "https://careers-highmarkres.icims.com/jobs/10320/maintenance-supervisor/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10317/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Supervisor",
-   "url": "https://careers-highmarkres.icims.com/jobs/10316/maintenance-supervisor/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10313/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10305/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10298/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10291/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10282/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10276/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10238/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Technician II",
-   "url": "https://careers-highmarkres.icims.com/jobs/10224/maintenance-technician-ii/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Maintenance Supervisor",
-   "url": "https://careers-highmarkres.icims.com/jobs/10211/maintenance-supervisor/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Leasing Consultant",
-   "url": "https://careers-highmarkres.icims.com/jobs/10195/leasing-consultant/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Property Manager",
-   "url": "https://careers-highmarkres.icims.com/jobs/10091/property-manager/job"
-  },
-  {
-   "employer": "Highmark Residential",
-   "title": "Regional Manager",
-   "url": "https://careers-highmarkres.icims.com/jobs/9791/regional-manager/job"
+   "employer": "RMR",
+   "title": "Leasing Consultant (Bilingual), Residential",
+   "url": "https://careers-rmrgroup.icims.com/jobs/3601/leasing-consultant-%28bilingual%29%2c-residential/job"
   },
   {
    "employer": "West Shore Home",
@@ -1582,6 +1430,16 @@
   }
  ],
  "debug": {
+  "asset_living_requests": [
+   "https://olivia.paradox.ai/api/widget/init/xjcvxlvnuhdsprzwagcf?entry=static",
+   "https://p.conversion.ai/api/v1/code-changes?url=https%3A%2F%2Fwww.assetliving.com%2Fcareer%2Fopen-positions",
+   "https://p.conversion.ai/api/v1/bd?url=https%3A%2F%2Fwww.assetliving.com%2Fcareer%2Fopen-positions",
+   "https://api.paradox.ai/",
+   "https://asset-jobs-api.onrender.com/jobs",
+   "https://p.conversion.ai/api/v1/e/t",
+   "https://api.paradox.ai/api/v3/widget/xjcvxlvnuhdsprzwagcf/w/rules?widget_page_url=https:%2F%2Fwww.assetliving.com%2Fcareer%2Fopen-positions",
+   "https://api.paradox.ai/api/v3/widget/xjcvxlvnuhdsprzwagcf/w/init?widget_page_url=https:%2F%2Fwww.assetliving.com%2Fcareer%2Fopen-positions&source=2&conversation_id=0&widget_apply_type=0&init_widget=1&catch_all_on=1&kb_on=1&ec_on=0&job_search_on=1&start_interaction_type=2&widget_target_id=159586&widget_label_external_data=%5B%7B%22label_id%22:141361,%22label_name%22:%22Page+URL%22,%22default_value%22:%22%22,%22token%22:%22%23widget-page-url%22,%22mapping_value%22:%22https:%2F%2Fwww.assetliving.com%2Fcareer%2Fopen-positions%22%7D,%7B%22label_id%22:141362,%22label_name%22:%22Referring+URL%22,%22default_value%22:%22%22,%22token%22:%22%23widget-referring-url%22,%22mapping_value%22:%22%22%7D%5D"
+  ],
   "asset_living_keys": [
    "0 json responses, no job list"
   ]
