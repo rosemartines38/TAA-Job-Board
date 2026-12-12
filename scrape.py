@@ -1,9 +1,13 @@
 """TAA job board scraper.
 
 Reads employers.csv, pulls open jobs from each employer's hiring system,
-keeps NC jobs (and tags Triangle-area ones), and writes site/data/jobs.json.
+keeps NC jobs (plus Greater Charlotte jobs in York/Lancaster SC), works out the
+city even when a site only lists a property name (see places.py), tags
+Triangle-area ones, and writes data/jobs.json.
 
-Run:  python scraper/scrape.py
+Run:           python scrape.py
+Re-place only: python scrape.py --reprocess   (no scraping; re-runs the location
+               logic on the jobs already in data/jobs.json)
 """
 import csv
 import json
@@ -15,6 +19,8 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
 import requests
+
+from places import Placer, key
 
 ROOT = Path(__file__).resolve().parent
 EMPLOYERS = ROOT / "employers.csv"
@@ -67,100 +73,22 @@ def categorize(title):
     return "other"
 
 
-STATE_NAMES = {"north carolina": "NC", "south carolina": "SC", "georgia": "GA", "tennessee": "TN",
-               "virginia": "VA", "florida": "FL", "texas": "TX", "arizona": "AZ", "ohio": "OH",
-               "colorado": "CO", "maryland": "MD", "alabama": "AL"}
-
-
-def norm_state(s):
-    s = (s or "").strip()
-    s = re.sub(r"\s*(,|\(|-).*$", "", s) if len(s) > 2 else s
-    return STATE_NAMES.get(s.lower(), s.upper()[:2])
-
-
-# NC cities and towns we expect to see. Anything else gets flagged in report.json
-# so a human can check it, instead of silently showing junk in the dropdown.
-KNOWN_CITIES = TRIANGLE | {
-    "charlotte", "greensboro", "winston-salem", "high point", "burlington", "fayetteville",
-    "spring lake", "wilmington", "leland", "belville", "bolivia", "supply", "calabash",
-    "hampstead", "jacksonville", "morehead city", "new bern", "greenville", "rocky mount",
-    "wilson", "goldsboro", "asheville", "arden", "weaverville", "hendersonville", "boone",
-    "hickory", "statesville", "mooresville", "huntersville", "cornelius", "davidson",
-    "concord", "kannapolis", "gastonia", "belmont", "matthews", "mint hill", "pineville",
-    "indian trail", "monroe", "waxhaw", "salisbury", "lexington", "thomasville", "kernersville",
-    "clemmons", "elon", "graham", "gibsonville", "henderson", "oxford", "roxboro", "lumberton",
-    "southern pines", "aberdeen", "pinehurst", "harrisburg", "fort mill", "huntersville",
-}
-
-# Neighborhoods / alternate spellings -> the city people would search for.
-CITY_ALIASES = {
-    "uptown charlotte": "charlotte", "south end": "charlotte", "southpark": "charlotte",
-    "ballantyne": "charlotte", "university city": "charlotte", "noda": "charlotte",
-    "north hills": "raleigh", "downtown raleigh": "raleigh", "brier creek": "raleigh",
-    "downtown durham": "durham", "rtp": "research triangle park",
-    "winston salem": "winston-salem", "fuquay varina": "fuquay-varina",
-    "mt holly": "mount holly", "n. myrtle beach": "north myrtle beach",
-}
-
-SMALL_WORDS = {"at", "of", "the", "and", "on", "in"}
-
-
-def nice_case(s):
-    words = s.split(" ")
-    return " ".join(w if (i and w in SMALL_WORDS) else "-".join(p[:1].upper() + p[1:] for p in w.split("-"))
-                    for i, w in enumerate(words))
-
-
-def clean_location(raw):
-    """Turn whatever a hiring system puts in 'city' into (city, property).
-
-    Handles things like:
-      'Hawthorne At Friendly - 900 Hobbs Rd - Greensboro'  -> ('Greensboro', 'Hawthorne At Friendly')
-      'Hrp Corporate - 804 Green Valley Road - #300 - Greensboro' -> ('Greensboro', 'Hrp Corporate')
-      'Uptown Charlotte' -> ('Charlotte', None)
-      'Cary / Morrisville' -> ('Cary', None)
-      '2 Locations' -> ('', None)   (shown as 'Multiple locations')
-    """
-    raw = re.sub(r"\s+", " ", (raw or "")).strip()
-    if not raw or re.fullmatch(r"\d+ locations?", raw, re.I):
-        return "", None
-    prop = None
-    # "Property - street address - City": the city is the last real segment.
-    parts = [p.strip() for p in re.split(r"\s+-\s+", raw) if p.strip()]
-    if len(parts) > 1:
-        prop = parts[0]
-        raw = parts[-1]
-    # drop a trailing state / zip / country: "Raleigh, NC 27601, US"
-    raw = re.split(r",", raw)[0].strip()
-    # "Cary / Morrisville" -> first city
-    raw = re.split(r"\s*/\s*|\s+or\s+|\s*&\s*", raw)[0].strip()
-    key = raw.lower().replace(".", "").strip()
-    key = CITY_ALIASES.get(key, key)
-    # last resort: a known city hiding inside a longer string ("Evolve Lake Norman Mooresville")
-    if key not in KNOWN_CITIES:
-        hits = [c for c in KNOWN_CITIES if re.search(rf"\b{re.escape(c)}\b", key)]
-        if hits:
-            leftover = re.sub(rf"\b{re.escape(max(hits, key=len))}\b", "", key).strip(" .-")
-            is_direction = re.fullmatch(r"(n|s|e|w|north|south|east|west|downtown|uptown|greater)?", leftover)
-            if prop is None and not is_direction:
-                prop = nice_case(raw)
-            key = max(hits, key=len)
-    if re.search(r"\d|#|\btbd\b", key):  # an address, not a city
-        return "", prop
-    return nice_case(key), prop
-
-
-def job(title, url, city, state, posted=None, pay=None):
-    city, prop = clean_location(city)
+def job(title, url, city, state, posted=None, pay=None, extra=""):
+    """Raw job. Where it is gets worked out later by places.Placer."""
     return {
         "title": (title or "").strip(),
         "url": url,
-        "city": city,
-        "property": prop,
-        "state": norm_state(state),
+        "_loc": city or "",
+        "_st": state or "",
+        "_extra": extra or "",
         "posted_at": (posted or "")[:10] or None,
         "pay_range": pay,
     }
+
+
+def strip_html(h, limit=4000):
+    import html as _h
+    return re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", h or "")))[:limit]
 
 
 def fmt_pay(lo, hi, per=None):
@@ -175,13 +103,15 @@ def fmt_pay(lo, hi, per=None):
 
 def greenhouse(url):
     token = urlparse(url).path.strip("/").split("/")[0]
-    r = S.get(f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs", timeout=TIMEOUT)
+    r = S.get(f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs", params={"content": "true"}, timeout=TIMEOUT)
     r.raise_for_status()
     for j in r.json()["jobs"]:
         loc = (j.get("location") or {}).get("name", "")
         city, _, st = loc.partition(",")
+        offices = " ; ".join(f"{o.get('name','')} {o.get('location') or ''}" for o in j.get("offices") or [])
         # updated_at changes whenever a posting is edited, so only trust first_published
-        yield job(j["title"], j["absolute_url"], city, st.strip(), j.get("first_published"))
+        yield job(j["title"], j["absolute_url"], loc if not st else city, st.strip(), j.get("first_published"),
+                  extra=offices + " " + strip_html(j.get("content")))
 
 
 def workday(url):
@@ -200,10 +130,26 @@ def workday(url):
         d = r.json()
         posts = d.get("jobPostings", [])
         for j in posts:
-            loc = j.get("locationsText", "")  # e.g. "Raleigh, NC" or "2 Locations"
-            m = re.match(r"(?:[A-Z]{2}\s*-\s*)?([^,]+),\s*([A-Z]{2})", loc)
-            city, st = (m.group(1), m.group(2)) if m else (loc, "")
-            yield job(j["title"], f"https://{u.netloc}/{site}{j['externalPath']}", city, st)
+            loc = j.get("locationsText", "")  # e.g. "Raleigh, NC", "2 Locations" or just a property name
+            link = f"https://{u.netloc}/{site}{j['externalPath']}"
+            m = re.match(r"(?:[A-Z]{2}\s*-\s*)?([^,]+),\s*([A-Z]{2})\b", loc)
+            if m:
+                yield job(j["title"], link, m.group(1), m.group(2))
+                continue
+            # No "City, ST": open the posting to see every location and the text.
+            try:
+                info = call("GET", f"https://{u.netloc}/wday/cxs/{tenant}/{site}{j['externalPath']}",
+                            headers=headers).json().get("jobPostingInfo", {})
+                time.sleep(0.5)
+            except Exception:
+                info = {}
+            locs = [info.get("location")] + list(info.get("additionalLocations") or [])
+            locs = [l for l in locs if l] or [loc]
+            text = strip_html(info.get("jobDescription"))
+            for l in locs:
+                m = re.match(r"(?:[A-Z]{2}\s*-\s*)?([^,]+),\s*([A-Z]{2})\b", l)
+                yield job(j["title"], link, m.group(1) if m else l, m.group(2) if m else "",
+                          extra=text if len(locs) == 1 else "")
         offset += 20
         total = total or d.get("total", 0)  # Workday only reports the total on page 1
         if not posts or offset >= total or offset > 2000:
@@ -231,7 +177,9 @@ def ultipro(url):
             for loc in locs:
                 a = loc.get("Address") or {}
                 st = (a.get("State") or {}).get("Code", "")
-                yield job(j["Title"], f"{base}/OpportunityDetail?opportunityId={j['Id']}", a.get("City"), st, j.get("PostedDate"))
+                extra = " ".join(str(v) for v in [loc.get("LocalizedDescription"), a.get("Line1"), a.get("City"), st, a.get("PostalCode")] if v)
+                yield job(j["Title"], f"{base}/OpportunityDetail?opportunityId={j['Id']}",
+                          a.get("City") or loc.get("LocalizedDescription"), st, j.get("PostedDate"), extra=extra)
         skip += 50
         if not opps or skip >= d.get("totalCount", 0):
             break
@@ -250,11 +198,14 @@ def adp(url):
         reqs = d.get("jobRequisitions", [])
         for j in reqs:
             for loc in j.get("requisitionLocations") or [{}]:
-                a = loc.get("address", {})
+                a = loc.get("address", {}) or {}
                 st = (a.get("countrySubdivisionLevel1") or {}).get("codeValue", "")
+                name = (loc.get("nameCode") or {}).get("shortName") or ""
+                city = a.get("cityName") or name
+                extra = " ".join(str(v) for v in [name, a.get("lineOne"), a.get("cityName"), st, a.get("postalCode")] if v)
                 link = (f"https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html"
                         f"?cid={cid}&ccId={ccid}&lang=en_US&selectedMenuKey=CareerCenter&jobId={j['itemID']}")
-                yield job(j["requisitionTitle"], link, a.get("cityName"), st, j.get("postDate"))
+                yield job(j["requisitionTitle"], link, city, st, j.get("postDate"), extra=extra)
         skip += 50
         if len(reqs) < 50:
             break
@@ -272,8 +223,9 @@ def ukgready(url):
         for j in reqs:
             loc = j.get("location") or {}
             pay = fmt_pay(j.get("base_pay_from"), j.get("base_pay_to"), j.get("base_pay_frequency"))
+            extra = " ".join(str(v) for v in [loc.get("name"), loc.get("address_line_1"), loc.get("city"), loc.get("state"), loc.get("zip")] if v)
             yield job(j["job_title"], f"https://{u.netloc}/ta/{company}.careers?ShowJob={j['id']}",
-                      loc.get("city"), loc.get("state"), None, pay)
+                      loc.get("city") or loc.get("name"), loc.get("state"), None, pay, extra=extra)
         offset += 50
         if len(reqs) < 50:
             break
@@ -287,8 +239,9 @@ def paylocity(url):
         raise ValueError("pageData not found")
     for j in json.loads(m.group(1)).get("Jobs", []):
         loc = j.get("JobLocation") or {}
+        extra = " ".join(str(v) for v in [j.get("LocationName"), loc.get("Address"), loc.get("City"), loc.get("State"), loc.get("Zip")] if v)
         yield job(j["JobTitle"], f"https://recruiting.paylocity.com/Recruiting/Jobs/Details/{j['JobId']}",
-                  loc.get("City"), loc.get("State"), j.get("PublishedDate"))
+                  loc.get("City") or j.get("LocationName"), loc.get("State"), j.get("PublishedDate"), extra=extra)
 
 
 def workable(url):
@@ -339,62 +292,102 @@ ADAPTERS = {
 
 # ---------- main ----------
 
-def main():
-    old, tracking_since = {}, TODAY
-    if OUT.exists():
-        prev = json.loads(OUT.read_text())
-        old = {j["url"] + "|" + j["title"]: j for j in prev.get("jobs", [])}
-        # The first day we ran, every job looked "new". Remember that day so the
-        # site doesn't label those older jobs NEW.
-        tracking_since = prev.get("tracking_since") or prev.get("generated_at", TODAY)[:10]
+def finish(j, e, old, placer, employer_states):
+    """Place one raw job. Returns True if it's an NC (or Greater Charlotte SC) job."""
+    j["employer"] = e["employer"]
+    if not placer.place(j, employer_states):
+        return False
+    j["industry"] = (e.get("industry") or "apartment").strip().lower() or "apartment"
+    j["role_category"] = categorize(j["title"])
+    j["triangle"] = j["city"].lower() in TRIANGLE
+    j["first_seen"] = old.get(j["url"] + "|" + j["title"], {}).get("first_seen", TODAY)
+    j["is_active"] = True
+    return True
 
-    jobs, report, unknown_cities = [], [], {}
-    for e in csv.DictReader(EMPLOYERS.open(encoding="utf-8")):
-        if e["enabled"].strip().lower() != "yes":
-            continue
+
+def load_old():
+    if not OUT.exists():
+        return {}, TODAY, []
+    prev = json.loads(OUT.read_text())
+    old = {j["url"] + "|" + j["title"]: j for j in prev.get("jobs", [])}
+    # The first day we ran, every job looked "new". Remember that day so the
+    # site doesn't label those older jobs NEW.
+    tracking_since = prev.get("tracking_since") or prev.get("generated_at", TODAY)[:10]
+    return old, tracking_since, prev.get("jobs", [])
+
+
+def write(unique, tracking_since, report, placer):
+    seen, out = set(), []
+    for j in unique:  # dedupe (multi-location postings can repeat)
+        k = (j["employer"], j["title"], j["city"], j["url"])
+        if k not in seen:
+            seen.add(k)
+            out.append(j)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "tracking_since": tracking_since,
+        "counts": {"jobs": len(out), "triangle": sum(j["triangle"] for j in out),
+                   "employers": len({j["employer"] for j in out})},
+        "jobs": out,
+    }, indent=1))
+    (ROOT / "data" / "report.json").write_text(json.dumps({
+        "employers": report,
+        "placed_by_guess": placer.checks,          # double-check these; fix any in property_cities.csv
+        "no_state_not_placed": placer.unplaced,    # no state and nothing pointed to NC
+        "nc_city_unknown": [{"employer": j["employer"], "title": j["title"], "url": j["url"]}
+                            for j in out if not j["city"]],
+    }, indent=1))
+    placer.save()
+    print(f"\nWrote {len(out)} NC jobs ({sum(j['triangle'] for j in out)} in the Triangle).")
+
+
+def employers():
+    return [e for e in csv.DictReader(EMPLOYERS.open(encoding="utf-8")) if e["enabled"].strip().lower() == "yes"]
+
+
+def main():
+    old, tracking_since, _ = load_old()
+    placer = Placer(geocode=True)
+    jobs, report = [], []
+    for e in employers():
         fn = ADAPTERS.get(e["system"])
         if not fn:
             report.append({"employer": e["employer"], "status": "no adapter", "jobs": 0})
             continue
         try:
-            found = [j for j in fn(e["careers_url"]) if j["state"] == "NC"]
-            for j in found:
-                key = j["url"] + "|" + j["title"]
-                j["employer"] = e["employer"]
-                j["role_category"] = categorize(j["title"])
-                j["triangle"] = j["city"].lower() in TRIANGLE
-                if j["city"] and j["city"].lower() not in KNOWN_CITIES:
-                    unknown_cities[j["city"]] = e["employer"]
-                j["first_seen"] = old.get(key, {}).get("first_seen", TODAY)
-                j["is_active"] = True
+            raw = list(fn(e["careers_url"]))
+            # Which states does this company clearly work in? Used to tell
+            # Charlotte, NC from Charlotte, MI when a posting has no state.
+            from places import norm_state
+            states = {norm_state(j["_st"]) for j in raw} - {""}
+            found = [j for j in raw if finish(j, e, old, placer, states)]
             jobs.extend(found)
-            report.append({"employer": e["employer"], "status": "ok", "jobs": len(found)})
-            print(f"OK    {e['employer']}: {len(found)} NC jobs")
+            report.append({"employer": e["employer"], "status": "ok", "jobs": len(found), "all_jobs_seen": len(raw)})
+            print(f"OK    {e['employer']}: {len(found)} NC jobs (of {len(raw)})")
         except Exception as ex:  # one broken site shouldn't stop the run
             report.append({"employer": e["employer"], "status": f"error: {ex}"[:200], "jobs": 0})
             print(f"FAIL  {e['employer']}: {ex}", file=sys.stderr)
         time.sleep(1)
+    write(jobs, tracking_since, report, placer)
 
-    # dedupe (multi-location postings can repeat)
-    seen, unique = set(), []
-    for j in jobs:
-        k = (j["employer"], j["title"], j["city"], j["url"])
-        if k not in seen:
-            seen.add(k)
-            unique.append(j)
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "tracking_since": tracking_since,
-        "counts": {"jobs": len(unique), "triangle": sum(j["triangle"] for j in unique),
-                   "employers": len({j["employer"] for j in unique})},
-        "jobs": unique,
-    }, indent=1))
-    (ROOT / "data" / "report.json").write_text(json.dumps(
-        {"employers": report, "cities_to_check": unknown_cities}, indent=1))
-    print(f"\nWrote {len(unique)} NC jobs ({sum(j['triangle'] for j in unique)} in the Triangle).")
+def reprocess():
+    """Re-place the jobs already saved, without scraping (no map lookups)."""
+    old, tracking_since, prev = load_old()
+    rows = {e["employer"]: e for e in csv.DictReader(EMPLOYERS.open(encoding="utf-8"))}
+    placer = Placer(geocode=False)
+    jobs = []
+    for j in prev:
+        e = rows.get(j["employer"], {"employer": j["employer"]})
+        prop, city = j.get("property"), j.get("city") or ""
+        raw = job(j["title"], j["url"], f"{prop} - {city}" if prop and city else (city or prop or ""),
+                  j.get("state", ""), j.get("posted_at"), j.get("pay_range"))
+        if finish(raw, e, old, placer, {"NC"}):
+            raw["first_seen"] = j.get("first_seen", raw["first_seen"])
+            jobs.append(raw)
+    write(jobs, tracking_since, json.loads((ROOT / "data" / "report.json").read_text()).get("employers", []), placer)
 
 
 if __name__ == "__main__":
-    main()
+    reprocess() if "--reprocess" in sys.argv else main()

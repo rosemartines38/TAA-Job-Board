@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Carolina Apartment Jobs | Entryway NC</title>
+<meta name="description" content="Open jobs at apartment communities across North Carolina: leasing, maintenance, grounds, porter and more. Updated every day by Entryway North Carolina.">
+<meta property="og:title" content="North Carolina Apartment Jobs | Entryway NC">
+<meta property="og:description" content="Open jobs at apartment communities across North Carolina, updated every day.">
+<meta property="og:image" content="entryway-nc-logo.png">
+<style>
+  /* Colors from the Entryway NC logo */
+  :root {
+    --navy:#083A57; --navy-2:#0f4d72; --blue:#13A6DF; --sky:#75D1F2; --green:#BAC24D;
+    --sky-bg:#e7f6fd; --green-bg:#f1f3dc; --bg:#f4f7f9; --line:#dbe3e9; --muted:#4f6070; --ink:#14232e;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.45; }
+  a { color:var(--navy); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* top bar with logo + links */
+  .topbar { background:#fff; border-bottom:1px solid var(--line); }
+  .topbar .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px 20px; padding-top:10px; padding-bottom:10px; flex-wrap:wrap; }
+  .logo img { display:block; height:62px; width:auto; }
+  .links { display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; font-size:15px; font-weight:600; }
+  .links a { color:var(--navy); text-decoration:none; border-bottom:2px solid var(--blue); padding-bottom:1px; }
+  .links a:hover { border-bottom-color:var(--green); }
+
+  header.hero { background:var(--navy); color:#fff; padding:22px 0 20px; }
+  .hero .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .hero h1 { margin:0 0 4px; font-size:27px; line-height:1.2; letter-spacing:.2px; }
+  .hero p { margin:0; opacity:.92; }
+  .lang { background:transparent; color:#fff; border:1px solid var(--sky); border-radius:999px; padding:6px 12px; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .lang:hover { background:rgba(117,209,242,.15); }
+  .stripe { height:6px; background:linear-gradient(var(--blue) 0 50%, var(--sky) 50% 100%); }
+
+  .filters { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin:16px 0 12px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .field-label { display:block; font-size:13px; font-weight:600; color:var(--muted); margin:0 0 4px 2px; }
+  input[type=search], select, .ms-btn { width:100%; padding:11px 12px; border:1px solid #c3ced7; border-radius:10px; font-size:16px; background:#fff; color:inherit; font-family:inherit; }
+  input[type=search]:focus, select:focus, .ms-btn:focus { outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue); }
+
+  /* multi-select dropdown */
+  .ms { position:relative; }
+  .ms-btn { display:flex; justify-content:space-between; align-items:center; gap:8px; text-align:left; cursor:pointer; }
+  .ms-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ms-btn.has { border-color:var(--blue); background:var(--sky-bg); }
+  .ms-caret { color:var(--muted); font-size:12px; }
+  .ms-panel { position:absolute; z-index:20; top:calc(100% + 4px); left:0; right:0; min-width:240px; background:#fff; border:1px solid #c3ced7; border-radius:12px; box-shadow:0 10px 28px rgba(8,58,87,.18); }
+  .ms-opts { max-height:300px; overflow:auto; padding:6px; }
+  .ms-opt { display:flex; align-items:center; gap:10px; padding:8px 8px; border-radius:8px; cursor:pointer; }
+  .ms-opt:hover { background:var(--sky-bg); }
+  .ms-opt input { width:18px; height:18px; margin:0; accent-color:var(--navy); flex:none; }
+  .ms-opt .n { margin-left:auto; color:var(--muted); font-size:14px; }
+  .ms-opt.zero { color:#8a98a5; }
+  .ms-group { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); padding:8px 8px 2px; }
+  .ms-foot { display:flex; justify-content:space-between; gap:8px; padding:8px; border-top:1px solid var(--line); }
+  .ms-foot button { padding:8px 14px; border-radius:8px; font-size:15px; cursor:pointer; border:1px solid var(--navy); }
+  .ms-clear { background:#fff; color:var(--navy); }
+  .ms-done { background:var(--navy); color:#fff; }
+
+  .checks { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; border:1px solid #c3ced7; border-radius:999px; padding:7px 12px; font-size:15px; cursor:pointer; background:#fff; user-select:none; }
+  .chip input { margin:0; width:16px; height:16px; accent-color:var(--navy); }
+  .chip:has(input:checked) { border-color:var(--blue); background:var(--sky-bg); }
+  .chip.partner:has(input:checked) { border-color:var(--green); background:var(--green-bg); }
+  details.more { margin-top:10px; }
+  details.more summary { cursor:pointer; color:var(--navy); font-size:15px; font-weight:600; }
+
+  .countrow { display:flex; justify-content:space-between; align-items:baseline; gap:4px 12px; flex-wrap:wrap; margin:4px 2px 10px; }
+  .count { color:var(--muted); font-size:15px; margin:0; }
+  .count b { color:var(--ink); }
+  .note { color:var(--muted); font-size:13px; margin:0; }
+
+  .job { background:#fff; border:1px solid var(--line); border-left:4px solid var(--sky); border-radius:12px; padding:14px 16px; margin-bottom:10px; }
+  .job.is-partner { border-left-color:var(--green); }
+  .job h2 { font-size:18px; margin:0 0 2px; line-height:1.3; }
+  .job h2 a { color:var(--ink); text-decoration:none; }
+  .job h2 a:hover { text-decoration:underline; }
+  .co { color:#2b3a46; font-weight:600; }
+  .meta { color:var(--muted); font-size:15px; margin-top:2px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .tag { font-size:13px; font-weight:600; padding:3px 8px; border-radius:6px; background:#edf1f4; color:#33424e; }
+  .tag.partner { background:var(--green); color:var(--navy); }
+  .tag.new { background:var(--sky-bg); color:var(--navy); border:1px solid var(--sky); }
+  .tag.entry { background:#fff; color:var(--navy); border:1px solid var(--blue); }
+  .tag.pay { background:#e5f3ea; color:#1d5e36; }
+  .tag.similar { background:#fff4e0; color:#704600; }
+  .bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .apply { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; padding:10px 16px; border-radius:10px; }
+  .apply:hover { background:var(--navy-2); }
+  .posted { color:var(--muted); font-size:14px; }
+  .empty { background:#fff; border:1px dashed #c3ced7; border-radius:12px; padding:28px 16px; text-align:center; color:var(--muted); }
+  .empty button, .showmore { margin-top:10px; padding:10px 16px; border-radius:10px; border:1px solid var(--navy); background:#fff; color:var(--navy); font-size:16px; cursor:pointer; }
+  .showmore { display:block; width:100%; margin:4px 0 16px; }
+  .guide { background:#fff; border:1px solid var(--line); border-radius:12px; padding:2px 16px; margin:16px 0; }
+  .guide summary { cursor:pointer; font-weight:600; padding:12px 0; color:var(--navy); }
+  .guide h3 { font-size:16px; margin:14px 0 2px; }
+  .guide p, .guide li { margin:0 0 6px; color:#2b3a46; }
+  .guide ul { padding-left:20px; margin:6px 0 14px; }
+  footer { color:var(--muted); font-size:14px; padding:8px 0 40px; }
+  footer p { margin:0 0 8px; }
+  @media (max-width:560px) {
+    .logo img { height:48px; }
+    .links { font-size:14px; }
+    header.hero { padding:16px 0 14px; } .hero h1 { font-size:21px; } .hero p { font-size:14px; }
+    .filters { padding:12px; margin-top:12px; }
+    .row { grid-template-columns:1fr; gap:8px; margin-top:8px; }
+    input[type=search], select, .ms-btn { padding:9px 10px; }
+    .checks { gap:6px; margin-top:10px; } .chip { padding:5px 10px; font-size:14px; }
+    .guide { margin:12px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="logo" href="https://entrywaytalent.org" target="_blank" rel="noopener"><img src="entryway-nc-logo.png" width="173" height="62" alt="Entryway North Carolina"></a>
+    <nav class="links" aria-label="Entryway links">
+      <a href="https://entrywaytalent.org" target="_blank" rel="noopener" data-t="linkEntryway"></a>
+      <a href="https://entrywaytalent.org/program-partners/" target="_blank" rel="noopener" data-t="linkPartners"></a>
+    </nav>
+  </div>
+</div>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 data-t="title"></h1>
+        <p data-t="tagline"></p>
+      </div>
+      <button class="lang" id="lang" type="button"></button>
+    </div>
+  </div>
+</header>
+<div class="stripe" aria-hidden="true"></div>
+
+<main class="wrap">
+  <details class="guide" id="guide">
+    <summary data-t="guideTitle"></summary>
+    <div id="guideBody"></div>
+  </details>
+
+  <section class="filters" aria-label="Filters">
+    <label class="sr" for="q" data-t="searchLabel"></label>
+    <input type="search" id="q" autocomplete="off">
+    <div class="row">
+      <div><label class="field-label" for="area" data-t="areaLabel"></label><select id="area"></select></div>
+      <div><span class="field-label" id="cityLbl" data-t="cityLabel"></span><div class="ms" id="cityMs"></div></div>
+      <div><span class="field-label" id="typeLbl" data-t="typeLabel"></span><div class="ms" id="typeMs"></div></div>
+      <div><label class="field-label" for="industry" data-t="industryLabel"></label><select id="industry"></select></div>
+    </div>
+    <div class="checks">
+      <label class="chip partner"><input type="checkbox" id="partnerOnly"><span data-t="partnerOnly"></span></label>
+      <label class="chip"><input type="checkbox" id="entryOnly"><span data-t="entryOnly"></span></label>
+      <label class="chip"><input type="checkbox" id="payOnly"><span data-t="payOnly"></span></label>
+      <label class="chip"><input type="checkbox" id="newOnly"><span data-t="newOnly"></span></label>
+    </div>
+    <details class="more">
+      <summary data-t="moreFilters"></summary>
+      <div class="row">
+        <div><label class="field-label" for="employer" data-t="companyLabel"></label><select id="employer"></select></div>
+        <div><label class="field-label" for="sort" data-t="sortLabel"></label><select id="sort"></select></div>
+      </div>
+    </details>
+  </section>
+
+  <div class="countrow">
+    <p class="count" id="count" aria-live="polite"></p>
+    <p class="note" data-t="partnerNote"></p>
+  </div>
+  <div id="list"></div>
+  <button class="showmore" id="showmore" type="button" hidden></button>
+
+  <footer>
+    <p data-t="footer1"></p>
+    <p data-t="partnerNote"></p>
+    <p id="updated"></p>
+    <p><span data-t="questions"></span> <a href="mailto:nc@entrywaytalent.org">nc@entrywaytalent.org</a></p>
+  </footer>
+</main>
+
+<script>
+const T = {
+  en: {
+    title: "North Carolina Apartment Jobs",
+    tagline: "Open jobs at apartment communities across North Carolina, straight from each company's career page. Updated daily.",
+    langBtn: "Español",
+    linkEntryway: "entrywaytalent.org", linkPartners: "See Which Companies are Partners",
+    guideTitle: "New to apartment jobs? Start here",
+    searchLabel: "Search", searchPh: "Search jobs, companies or communities",
+    areaLabel: "Area", cityLabel: "City", typeLabel: "Job type", industryLabel: "Industry",
+    areas: { nc: "All of NC", gclt: "Greater Charlotte", clt: "Charlotte", triad: "Greensboro / Winston-Salem", rdu: "Greater Raleigh (Triangle)" },
+    anyCity: "Any city", anyType: "Any job type", noCity: "City not listed",
+    citiesInArea: "In this area", citiesOther: "Other cities",
+    clear: "Clear", done: "Done", more: n => `+${n} more`,
+    types: { leasing: "Leasing", pm: "Property Management", grounds: "Grounds", porter: "Porter",
+             maint: "Maintenance", srmaint: "Sr. Maintenance", other: "Other" },
+    industry: { apartment: "Apartment industry only", all: "Include similar industries" },
+    sortLabel: "Sort", newest: "Newest first", payFirst: "Jobs with pay first", az: "Job title A–Z",
+    partnerOnly: "Entryway Partners only", entryOnly: "Good first job", payOnly: "Shows pay", newOnly: "New this week",
+    moreFilters: "More filters", companyLabel: "Company", anyCompany: "Any company",
+    jobsCount: n => `<b>${n.toLocaleString()}</b> ${n === 1 ? "job" : "jobs"} open`,
+    partnerTag: "Entryway Partner*", partnerNote: "*Entryway Partner benefits subject to availability.",
+    similarTag: "Similar industry",
+    apply: "View & apply", newTag: "New", entryTag: "Good first job",
+    today: "Posted today", yesterday: "Posted yesterday", daysAgo: n => `Posted ${n} days ago`, onDate: d => `Posted ${d}`,
+    empty: "No jobs match these filters right now.", clearAll: "Clear filters", widen: "Show all of NC",
+    showMore: n => `Show ${n} more jobs`,
+    footer1: "Jobs are collected every day from apartment companies' own career pages. Always check the details on the company's page before you apply.",
+    updated: d => `Last updated ${d}.`,
+    questions: "Questions about the Entryway program? Email",
+    loadErr: "Jobs couldn't load. Please refresh the page.",
+    guide: `
+      <p>Apartment communities hire for many kinds of jobs, and lots of them don't need a degree. Here are the most common:</p>
+      <h3>Leasing consultant / leasing agent</h3>
+      <p>Shows apartments, helps people apply, and answers residents' questions. A good fit if you like talking with people. Customer service, retail or sales experience helps.</p>
+      <h3>Maintenance technician</h3>
+      <p>Fixes things in apartments: plumbing, appliances, heating and air, electrical. Many people start as a make-ready or assistant technician and learn on the job. <b>Sr. Maintenance</b> covers supervisors, leads and senior technicians.</p>
+      <h3>Grounds</h3>
+      <p>Keeps the outside of the community looking good: landscaping, common areas and curb appeal.</p>
+      <h3>Porter</h3>
+      <p>Keeps the community clean: trash pickup, valet trash, hallways and common areas. Often open to people without experience.</p>
+      <h3>Property management</h3>
+      <p>Community managers and assistant managers run the property: leasing goals, budgets, residents and the team.</p>
+      <h3>Tips</h3>
+      <ul>
+        <li>Tap <b>View & apply</b> to apply on the company's own website.</li>
+        <li>Jobs close when they're filled, so apply soon.</li>
+        <li>Read each posting for requirements like a driver's license, weekend shifts or being on call.</li>
+        <li>Many apartment companies offer employees a discount on rent. Ask about it.</li>
+        <li><b>Good first job</b> is our best guess from the job title. Always check the posting.</li>
+      </ul>`
+  },
+  es: {
+    title: "Empleos en apartamentos de Carolina del Norte",
+    tagline: "Empleos en comunidades de apartamentos en todo Carolina del Norte, directo de la página de empleo de cada empresa. Se actualiza a diario.",
+    langBtn: "English",
+    linkEntryway: "entrywaytalent.org", linkPartners: "Ver qué empresas son socias",
+    guideTitle: "¿Nuevo en trabajos de apartamentos? Empieza aquí",
+    searchLabel: "Buscar", searchPh: "Buscar empleos, empresas o comunidades",
+    areaLabel: "Zona", cityLabel: "Ciudad", typeLabel: "Tipo de empleo", industryLabel: "Industria",
+    areas: { nc: "Todo Carolina del Norte", gclt: "Área de Charlotte", clt: "Charlotte", triad: "Greensboro / Winston-Salem", rdu: "Área de Raleigh (Triángulo)" },
+    anyCity: "Cualquier ciudad", anyType: "Cualquier tipo de empleo", noCity: "Ciudad no indicada",
+    citiesInArea: "En esta zona", citiesOther: "Otras ciudades",
+    clear: "Borrar", done: "Listo", more: n => `+${n} más`,
+    types: { leasing: "Alquileres (Leasing)", pm: "Administración de propiedades", grounds: "Jardinería (Grounds)", porter: "Limpieza (Porter)",
+             maint: "Mantenimiento", srmaint: "Mantenimiento sénior", other: "Otros" },
+    industry: { apartment: "Solo industria de apartamentos", all: "Incluir industrias similares" },
+    sortLabel: "Ordenar", newest: "Más recientes primero", payFirst: "Con salario primero", az: "Puesto A–Z",
+    partnerOnly: "Solo socios de Entryway", entryOnly: "Buen primer empleo", payOnly: "Muestra salario", newOnly: "Nuevos esta semana",
+    moreFilters: "Más filtros", companyLabel: "Empresa", anyCompany: "Cualquier empresa",
+    jobsCount: n => `<b>${n.toLocaleString("es")}</b> ${n === 1 ? "empleo disponible" : "empleos disponibles"}`,
+    partnerTag: "Socio de Entryway*", partnerNote: "*Los beneficios de los socios de Entryway están sujetos a disponibilidad.",
+    similarTag: "Industria similar",
+    apply: "Ver y aplicar", newTag: "Nuevo", entryTag: "Buen primer empleo",
+    today: "Publicado hoy", yesterday: "Publicado ayer", daysAgo: n => `Publicado hace ${n} días`, onDate: d => `Publicado el ${d}`,
+    empty: "No hay empleos con estos filtros en este momento.", clearAll: "Borrar filtros", widen: "Ver todo Carolina del Norte",
+    showMore: n => `Ver ${n} empleos más`,
+    footer1: "Los empleos se recopilan todos los días de las páginas de empleo de cada empresa de apartamentos. Siempre revisa los detalles en la página de la empresa antes de aplicar.",
+    updated: d => `Última actualización: ${d}.`,
+    questions: "¿Preguntas sobre el programa de Entryway? Escribe a",
+    loadErr: "No se pudieron cargar los empleos. Por favor, actualiza la página.",
+    guide: `
+      <p>Las comunidades de apartamentos contratan para muchos tipos de empleo, y muchos no requieren título universitario. Estos son los más comunes. Los anuncios de empleo están en inglés, así que incluimos el nombre del puesto en inglés:</p>
+      <h3>Agente de alquileres (Leasing Consultant / Leasing Agent)</h3>
+      <p>Muestra apartamentos, ayuda a las personas a solicitar y responde preguntas de los residentes. Ideal si te gusta tratar con la gente. Ayuda tener experiencia en servicio al cliente, tiendas o ventas.</p>
+      <h3>Técnico de mantenimiento (Maintenance Technician)</h3>
+      <p>Repara cosas en los apartamentos: plomería, electrodomésticos, calefacción y aire acondicionado, electricidad. Muchas personas empiezan como make-ready o técnico asistente y aprenden en el trabajo. <b>Mantenimiento sénior</b> incluye supervisores, líderes y técnicos con más experiencia.</p>
+      <h3>Jardinería (Grounds)</h3>
+      <p>Mantiene el exterior de la comunidad en buen estado: jardines, áreas comunes y buena presentación.</p>
+      <h3>Limpieza (Porter)</h3>
+      <p>Mantiene la comunidad limpia: recoger basura, pasillos y áreas comunes. Muchas veces no requiere experiencia.</p>
+      <h3>Administración de propiedades (Property Management)</h3>
+      <p>Los gerentes y asistentes de gerente dirigen la propiedad: metas de alquiler, presupuesto, residentes y el equipo.</p>
+      <h3>Consejos</h3>
+      <ul>
+        <li>Toca <b>Ver y aplicar</b> para aplicar en el sitio web de la empresa.</li>
+        <li>Los empleos se cierran cuando se llenan, así que aplica pronto.</li>
+        <li>Lee cada anuncio para ver requisitos como licencia de conducir, turnos de fin de semana o estar de guardia.</li>
+        <li>Muchas empresas de apartamentos ofrecen a sus empleados un descuento en la renta. Pregunta por él.</li>
+        <li><b>Buen primer empleo</b> es nuestra mejor estimación según el nombre del puesto. Siempre revisa el anuncio.</li>
+      </ul>`
+  }
+};
+
+// ---------- areas (by county, so every town lands in the right area) ----------
+const AREA_ORDER = ["nc", "gclt", "clt", "triad", "rdu"];
+const AREA_COUNTIES = {
+  gclt: ["Mecklenburg", "Cabarrus", "Gaston", "Iredell", "Lincoln", "Rowan", "Union", "Anson", "Stanly", "York", "Lancaster"],
+  triad: ["Guilford", "Forsyth", "Davidson", "Davie", "Randolph", "Rockingham", "Stokes", "Yadkin", "Alamance"],
+  rdu: ["Wake", "Durham", "Orange", "Johnston", "Chatham", "Franklin", "Granville", "Person", "Harnett", "Lee"],
+};
+const CITY_AREA_OVERRIDE = { "Mebane": "rdu" }; // Alamance County, but people think of it as the Triangle
+function areaOf(j) {
+  if (CITY_AREA_OVERRIDE[j.city]) return CITY_AREA_OVERRIDE[j.city];
+  for (const a of ["gclt", "triad", "rdu"]) if (AREA_COUNTIES[a].includes(j.county)) return a;
+  return null;
+}
+function inArea(j, area) {
+  if (area === "nc") return true;
+  if (area === "clt") return j.city === "Charlotte";
+  return j._area === area;
+}
+
+// ---------- job types (from the job title) ----------
+const TYPE_ORDER = ["leasing", "pm", "grounds", "porter", "maint", "srmaint", "other"];
+function jobType(title) {
+  const t = title.toLowerCase();
+  if (/porter|cleaner|limpiador|housekeep|custodi|janitor|waste tech|valet trash|trash/.test(t)) return "porter";
+  if (/grounds|landscap/.test(t)) return "grounds";
+  if (/mainten|technician|\btech\b|make.?ready|hvac|service (tech|manager|supervisor|director)|painter|electrician|plumber|facilit/.test(t))
+    return /supervisor|manager|director|team lead|\blead\b|senior|\bsr\b|\biii\b|chief|regional/.test(t) ? "srmaint" : "maint";
+  if (/community manager|property manager|assistant manager|community director|assistant community|business manager|office manager|portfolio manager|community relations|resident services|general manager/.test(t)) return "pm";
+  if (/leas/.test(t) && !/new home/.test(t)) return "leasing";
+  return "other";
+}
+
+// ---------- Entryway partners ----------
+const STOPW = new Set("the llc inc corp corporation co company group residential communities community real estate partners property properties management living apartments homes organization services formerly and".split(" "));
+const pkey = s => s.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(w => w && !STOPW.has(w)).join(" ");
+const nameKeys = name => [name.replace(/\(.*?\)/g, ""), ...(name.match(/\(([^)]*)\)/g) || []).map(m => m.slice(1, -1))].map(pkey).filter(Boolean);
+let PARTNER_KEYS = new Set();
+const isPartner = employer => nameKeys(employer || "").some(k => PARTNER_KEYS.has(k));
+
+// ---------- state ----------
+const PAGE = 40;
+let JOBS = [], META = {}, shown = PAGE;
+let lang = "en";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "").startsWith("es") ? "es" : "en"); } catch (e) {}
+const $ = id => document.getElementById(id);
+const t = k => T[lang][k];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayISO = new Date().toLocaleDateString("en-CA");
+const daysBetween = iso => Math.round((new Date(todayISO) - new Date(iso)) / 864e5);
+const NOCITY = "__none__";
+
+const ENTRY = /porter|groundskeep|grounds keeper|housekeep|custodi|janitor|cleaner|make.?ready|apprentice|trainee|helper|leasing (consultant|agent|associate|professional|specialist)|(maintenance|service) (assistant|helper|tech(nician)? i)\b|assistant (maintenance|service)|concierge|front desk|receptionist|painter/i;
+const NOT_ENTRY = /manager|supervisor|director|lead|senior|\bsr\b|\bii\b|\biii\b|regional|chief|specialist ii/i;
+const isEntry = j => ENTRY.test(j.title) && !NOT_ENTRY.test(j.title);
+
+function postedDate(j) {
+  if (j.posted_at) return j.posted_at;
+  if (META.tracking_since && j.first_seen <= META.tracking_since) return null;
+  return j.first_seen;
+}
+const isNew = j => { const d = postedDate(j); return d && daysBetween(d) <= 7; };
+function postedText(j) {
+  const d = postedDate(j);
+  if (!d) return "";
+  const n = daysBetween(d);
+  if (n <= 0) return t("today");
+  if (n === 1) return t("yesterday");
+  if (n < 31) return t("daysAgo")(n);
+  return t("onDate")(new Date(d + "T12:00").toLocaleDateString(lang, { month: "short", day: "numeric" }));
+}
+
+// ---------- multi-select dropdown ----------
+const MS = {};
+function makeMS(id, labelId, placeholderKey) {
+  const root = $(id);
+  root.innerHTML = `<button type="button" class="ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="${labelId} ${id}-txt">
+      <span class="ms-text" id="${id}-txt"></span><span class="ms-caret" aria-hidden="true">▾</span></button>
+    <div class="ms-panel" role="group" aria-labelledby="${labelId}" hidden><div class="ms-opts"></div>
+      <div class="ms-foot"><button type="button" class="ms-clear"></button><button type="button" class="ms-done"></button></div></div>`;
+  const st = MS[id] = { root, sel: new Set(), labels: {}, placeholderKey,
+    btn: root.querySelector(".ms-btn"), panel: root.querySelector(".ms-panel"), opts: root.querySelector(".ms-opts") };
+  const open = v => { st.panel.hidden = !v; st.btn.setAttribute("aria-expanded", v); };
+  st.btn.onclick = () => { Object.values(MS).forEach(o => o !== st && (o.panel.hidden = true, o.btn.setAttribute("aria-expanded", false))); open(st.panel.hidden); };
+  root.querySelector(".ms-done").onclick = () => { open(false); st.btn.focus(); };
+  root.querySelector(".ms-clear").onclick = () => { st.sel.clear(); update(); };
+  st.opts.addEventListener("change", e => {
+    if (!e.target.matches("input")) return;
+    e.target.checked ? st.sel.add(e.target.value) : st.sel.delete(e.target.value);
+    update();
+  });
+  document.addEventListener("click", e => { if (!e.composedPath().includes(root)) open(false); });
+  root.addEventListener("keydown", e => { if (e.key === "Escape") { open(false); st.btn.focus(); } });
+}
+function fillMS(id, groups) { // groups: [{title?, items:[[value,label,count]]}]
+  const st = MS[id];
+  st.labels = {};
+  st.opts.innerHTML = groups.filter(g => g.items.length).map(g =>
+    (g.title ? `<div class="ms-group">${esc(g.title)}</div>` : "") +
+    g.items.map(([v, label, n]) => { st.labels[v] = label;
+      return `<label class="ms-opt${n ? "" : " zero"}"><input type="checkbox" value="${esc(v)}"${st.sel.has(v) ? " checked" : ""}><span>${esc(label)}</span><span class="n">${n}</span></label>`; }).join("")
+  ).join("");
+  const picked = [...st.sel].map(v => st.labels[v]).filter(Boolean);
+  st.root.querySelector(".ms-text").textContent = !picked.length ? t(st.placeholderKey)
+    : picked.length <= 2 ? picked.join(", ") : `${picked.slice(0, 2).join(", ")} ${t("more")(picked.length - 2)}`;
+  st.btn.classList.toggle("has", picked.length > 0);
+  st.root.querySelector(".ms-clear").textContent = t("clear");
+  st.root.querySelector(".ms-done").textContent = t("done");
+}
+
+// ---------- menus + filtering ----------
+function setOptions(sel, items, keep) {
+  sel.innerHTML = items.map(([v, label]) => `<option value="${esc(v)}">${esc(label)}</option>`).join("");
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+}
+const cityVal = j => j.city || NOCITY;
+const passIndustry = j => $("industry").value === "all" || (j.industry || "apartment") === "apartment";
+
+function passes(j, skip) {
+  if (!passIndustry(j)) return false;
+  if (skip !== "area" && !inArea(j, $("area").value)) return false;
+  if (skip !== "city" && MS.cityMs.sel.size && !MS.cityMs.sel.has(cityVal(j))) return false;
+  if (skip !== "type" && MS.typeMs.sel.size && !MS.typeMs.sel.has(j._type)) return false;
+  if (skip !== "employer" && $("employer").value && j.employer !== $("employer").value) return false;
+  if ($("partnerOnly").checked && !j._partner) return false;
+  if ($("entryOnly").checked && !isEntry(j)) return false;
+  if ($("payOnly").checked && !j.pay_range) return false;
+  if ($("newOnly").checked && !isNew(j)) return false;
+  return true;
+}
+
+function buildMenus() {
+  setOptions($("area"), AREA_ORDER.map(a => [a, t("areas")[a]]), $("area").value || "nc");
+  setOptions($("industry"), [["apartment", t("industry").apartment], ["all", t("industry").all]], $("industry").value || "apartment");
+  setOptions($("sort"), [["newest", t("newest")], ["pay", t("payFirst")], ["az", t("az")]], $("sort").value || "newest");
+  const area = $("area").value;
+
+  // Cities: everything in the chosen area. A city you picked stays listed even if you change area.
+  const cityCounts = {};
+  JOBS.filter(j => passes(j, "city")).forEach(j => cityCounts[cityVal(j)] = (cityCounts[cityVal(j)] || 0) + 1);
+  const areaCities = new Set(JOBS.filter(j => passIndustry(j) && inArea(j, area)).map(cityVal));
+  const label = v => v === NOCITY ? t("noCity") : v;
+  const sortCities = a => a.sort((x, y) => (x === NOCITY) - (y === NOCITY) || x.localeCompare(y));
+  const inA = sortCities([...areaCities]);
+  const outA = sortCities([...MS.cityMs.sel].filter(c => !areaCities.has(c)));
+  fillMS("cityMs", [
+    { title: outA.length ? t("citiesInArea") : "", items: inA.map(c => [c, label(c), cityCounts[c] || 0]) },
+    { title: t("citiesOther"), items: outA.map(c => [c, label(c), cityCounts[c] || 0]) },
+  ]);
+
+  const typeCounts = {};
+  JOBS.filter(j => passes(j, "type")).forEach(j => typeCounts[j._type] = (typeCounts[j._type] || 0) + 1);
+  fillMS("typeMs", [{ items: TYPE_ORDER.map(k => [k, t("types")[k], typeCounts[k] || 0]) }]);
+
+  const emps = {};
+  JOBS.filter(j => passes(j, "employer")).forEach(j => emps[j.employer] = (emps[j.employer] || 0) + 1);
+  const keepEmp = $("employer").value;
+  if (keepEmp && !emps[keepEmp]) emps[keepEmp] = 0;
+  setOptions($("employer"), [["", t("anyCompany")], ...Object.keys(emps).sort().map(e => [e, `${e} (${emps[e]})`])], keepEmp);
+}
+
+function filtered() {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = JOBS.filter(j => {
+    if (!passes(j)) return false;
+    const hay = `${j.title} ${j.employer} ${j.property || ""} ${j.city} ${t("types")[j._type]}`.toLowerCase();
+    return words.every(w => hay.includes(w));
+  });
+  const by = $("sort").value;
+  const newestKey = j => postedDate(j) || "0000";
+  list.sort((a, b) =>
+    by === "az" ? a.title.localeCompare(b.title) :
+    by === "pay" ? (!!b.pay_range - !!a.pay_range) || newestKey(b).localeCompare(newestKey(a)) :
+    newestKey(b).localeCompare(newestKey(a)) || a.title.localeCompare(b.title));
+  return list;
+}
+
+function card(j) {
+  const where = [j.property, j.city ? (j.state && j.state !== "NC" ? `${j.city}, ${j.state}` : j.city) : t("noCity")].filter(Boolean).join(" · ");
+  const tags = [
+    j._partner && `<span class="tag partner" title="${esc(t("partnerNote"))}">${t("partnerTag")}</span>`,
+    isNew(j) && `<span class="tag new">${t("newTag")}</span>`,
+    isEntry(j) && `<span class="tag entry">${t("entryTag")}</span>`,
+    j.pay_range && `<span class="tag pay">${esc(j.pay_range)}</span>`,
+    `<span class="tag">${esc(t("types")[j._type])}</span>`,
+    (j.industry || "apartment") !== "apartment" && `<span class="tag similar">${t("similarTag")}</span>`,
+  ].filter(Boolean).join("");
+  return `<article class="job${j._partner ? " is-partner" : ""}">
+    <h2><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h2>
+    <div class="co">${esc(j.employer)}</div>
+    <div class="meta">${esc(where)}</div>
+    <div class="tags">${tags}</div>
+    <div class="bottom">
+      <span class="posted">${esc(postedText(j))}</span>
+      <a class="apply" href="${esc(j.url)}" target="_blank" rel="noopener">${t("apply")} →</a>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const list = filtered();
+  $("count").innerHTML = t("jobsCount")(list.length);
+  if (!list.length) {
+    const widen = $("area").value !== "nc" ? `<button type="button" id="widen">${t("widen")}</button> ` : "";
+    $("list").innerHTML = `<div class="empty">${t("empty")}<br>${widen}<button type="button" id="clearAll">${t("clearAll")}</button></div>`;
+    $("clearAll").onclick = clearFilters;
+    if ($("widen")) $("widen").onclick = () => { $("area").value = "nc"; update(); };
+  } else {
+    $("list").innerHTML = list.slice(0, shown).map(card).join("");
+  }
+  const left = list.length - shown;
+  $("showmore").hidden = left <= 0;
+  $("showmore").textContent = t("showMore")(Math.min(left, PAGE));
+}
+
+function update() { shown = PAGE; buildMenus(); render(); }
+
+function clearFilters() {
+  $("q").value = ""; $("employer").value = "";
+  MS.cityMs.sel.clear(); MS.typeMs.sel.clear();
+  ["partnerOnly", "entryOnly", "payOnly", "newOnly"].forEach(id => $(id).checked = false);
+  update();
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = `${t("title")} | Entryway NC`;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  $("guideBody").innerHTML = t("guide");
+  $("q").placeholder = t("searchPh");
+  $("lang").textContent = t("langBtn");
+  $("lang").lang = lang === "en" ? "es" : "en";
+  if (META.generated_at) $("updated").textContent = t("updated")(new Date(META.generated_at).toLocaleString(lang, { dateStyle: "medium", timeStyle: "short" }));
+  buildMenus(); render();
+}
+
+makeMS("cityMs", "cityLbl", "anyCity");
+makeMS("typeMs", "typeLbl", "anyType");
+$("lang").onclick = () => { lang = lang === "en" ? "es" : "en"; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang(); };
+$("area").addEventListener("change", () => { // keep only picked cities that are in the new area
+  const keep = new Set(JOBS.filter(j => inArea(j, $("area").value)).map(cityVal));
+  [...MS.cityMs.sel].forEach(c => keep.has(c) || MS.cityMs.sel.delete(c));
+});
+["area", "industry", "employer", "sort", "partnerOnly", "entryOnly", "payOnly", "newOnly"].forEach(id => $(id).addEventListener("change", update));
+$("q").addEventListener("input", () => { shown = PAGE; render(); });
+$("showmore").onclick = () => { shown += PAGE; render(); };
+
+applyLang();
+Promise.all([
+  fetch("../data/jobs.json", { cache: "no-cache" }).then(r => r.json()),
+  fetch("partners.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ partners: [] })),
+]).then(([d, p]) => {
+  PARTNER_KEYS = new Set((p.partners || []).flatMap(nameKeys));
+  META = d;
+  JOBS = (d.jobs || []).map(j => ({ ...j, _type: jobType(j.title), _area: areaOf(j), _partner: isPartner(j.employer) }));
+  applyLang();
+}).catch(() => { $("list").innerHTML = `<div class="empty">${t("loadErr")}</div>`; });
+</script>
+</body>
+</html>

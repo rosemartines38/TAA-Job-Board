@@ -156,7 +156,7 @@
    "jobs": 10
   }
  ],
- "cities_to_check": {
-  "Mocksville": "NHE"
- }
+ "placed_by_guess": [],
+ "no_state_not_placed": [],
+ "nc_city_unknown": []
 }
