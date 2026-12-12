@@ -2,24 +2,23 @@
  "employers": [
   {
    "employer": "Allegiant-Carter Property Management",
-   "status": "ok",
+   "status": "error: HTTPSConnectionPool(host='workforcenow.adp.com', port=443): Read timed out. (read timeout=30)",
    "jobs": 0,
-   "all_jobs_seen": 19,
-   "seconds": 0
+   "seconds": 30
   },
   {
    "employer": "Avanath",
    "status": "ok",
    "jobs": 0,
    "all_jobs_seen": 87,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "Avenue5 Residential",
    "status": "ok",
    "jobs": 8,
    "all_jobs_seen": 282,
-   "seconds": 2
+   "seconds": 1
   },
   {
    "employer": "Bainbridge",
@@ -32,14 +31,14 @@
    "employer": "Bell Partners",
    "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 61
+   "seconds": 1
   },
   {
    "employer": "Birge & Held",
    "status": "ok",
    "jobs": 0,
    "all_jobs_seen": 50,
-   "seconds": 1
+   "seconds": 2
   },
   {
    "employer": "BlueCore Residential",
@@ -53,7 +52,7 @@
    "status": "ok",
    "jobs": 14,
    "all_jobs_seen": 117,
-   "seconds": 2
+   "seconds": 1
   },
   {
    "employer": "Cardinal Group",
@@ -92,10 +91,9 @@
   },
   {
    "employer": "Continental Realty Corporation",
-   "status": "ok",
-   "jobs": 1,
-   "all_jobs_seen": 11,
-   "seconds": 0
+   "status": "error: HTTPSConnectionPool(host='workforcenow.adp.com', port=443): Read timed out. (read timeout=30)",
+   "jobs": 0,
+   "seconds": 30
   },
   {
    "employer": "Cortland Partners",
@@ -122,7 +120,7 @@
    "employer": "CWS Apartments",
    "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 101
+   "seconds": 91
   },
   {
    "employer": "Dasmin REsidential",
@@ -136,20 +134,19 @@
    "status": "ok",
    "jobs": 3,
    "all_jobs_seen": 161,
-   "seconds": 1
-  },
-  {
-   "employer": "Embrey",
-   "status": "ok",
-   "jobs": 0,
-   "all_jobs_seen": 19,
    "seconds": 0
   },
   {
-   "employer": "Equity Residential",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://equitylifestyleproperties.wd5.myworkdayjobs.com/wday/cxs/equitylifestyleproperties/ELS/jobs",
+   "employer": "Embrey",
+   "status": "error: 500 Server Error: Internal Server Error for url: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=1085a666-f1d5-4967-abe0-9e3a3aa06be0&ccI",
    "jobs": 0,
-   "seconds": 100
+   "seconds": 1
+  },
+  {
+   "employer": "Equity Residential",
+   "status": "error: Expecting value: line 1 column 1 (char 0)",
+   "jobs": 0,
+   "seconds": 0
   },
   {
    "employer": "Fortis Property Management",
@@ -160,23 +157,23 @@
   },
   {
    "employer": "Gables Residential",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://gables.wd5.myworkdayjobs.com/wday/cxs/gables/Gables_Careers/jobs",
+   "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 100
+   "seconds": 0
   },
   {
    "employer": "Gallery Residential",
    "status": "ok",
    "jobs": 8,
    "all_jobs_seen": 78,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "Greystar Real Estate Partners",
    "status": "ok",
    "jobs": 97,
    "all_jobs_seen": 197,
-   "seconds": 6
+   "seconds": 3
   },
   {
    "employer": "Griffis Residential",
@@ -190,7 +187,7 @@
    "status": "ok",
    "jobs": 35,
    "all_jobs_seen": 75,
-   "seconds": 3
+   "seconds": 0
   },
   {
    "employer": "HHHunt Communities",
@@ -204,26 +201,26 @@
    "status": "ok",
    "jobs": 0,
    "all_jobs_seen": 0,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "JPI",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://jpi.wd1.myworkdayjobs.com/wday/cxs/jpi/JPIcareers/jobs",
+   "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 100
+   "seconds": 1
   },
   {
    "employer": "Kettler",
    "status": "ok",
    "jobs": 3,
    "all_jobs_seen": 3,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "Lifestyle Communities",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://lifestylecommunities.wd1.myworkdayjobs.com/wday/cxs/lifestylecommunities/Lifestyle_Communities_Careers/jobs",
+   "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 100
+   "seconds": 131
   },
   {
    "employer": "Lion Real Estate Group",
@@ -234,17 +231,16 @@
   },
   {
    "employer": "MAXX Properties",
-   "status": "ok",
+   "status": "error: HTTPSConnectionPool(host='workforcenow.adp.com', port=443): Read timed out. (read timeout=30)",
    "jobs": 0,
-   "all_jobs_seen": 4,
-   "seconds": 0
+   "seconds": 30
   },
   {
    "employer": "Middleburg Communities",
    "status": "ok",
    "jobs": 13,
    "all_jobs_seen": 50,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "Mission Rock Residential",
@@ -279,14 +275,14 @@
    "status": "ok",
    "jobs": 15,
    "all_jobs_seen": 152,
-   "seconds": 8
+   "seconds": 9
   },
   {
    "employer": "NHE",
    "status": "ok",
    "jobs": 10,
    "all_jobs_seen": 32,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "Olympus Property Group",
@@ -297,16 +293,14 @@
   },
   {
    "employer": "Pedcor Homes Corporation",
-   "status": "ok",
+   "status": "error: 500 Server Error: Internal Server Error for url: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=6ca85413-e562-40b1-821a-73ffb404b5b8&ccI",
    "jobs": 0,
-   "all_jobs_seen": 7,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "Pedcor Management Corp.",
-   "status": "ok",
-   "jobs": 2,
-   "all_jobs_seen": 19,
+   "status": "error: 502 Server Error: Bad Gateway for url: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=6ca85413-e562-40b1-821a-73ffb404b5b8&ccId=92001431",
+   "jobs": 0,
    "seconds": 0
   },
   {
@@ -314,41 +308,40 @@
    "status": "ok",
    "jobs": 18,
    "all_jobs_seen": 114,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "PRG Real Estate",
-   "status": "ok",
-   "jobs": 1,
-   "all_jobs_seen": 8,
-   "seconds": 0
+   "status": "error: 500 Server Error: Internal Server Error for url: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=441ca0ab-91a8-4ac4-b299-29a4e1e539d4&ccI",
+   "jobs": 0,
+   "seconds": 1
   },
   {
    "employer": "RADCO",
    "status": "ok",
    "jobs": 0,
    "all_jobs_seen": 11,
-   "seconds": 9
+   "seconds": 1
   },
   {
    "employer": "RangeWater Real Estate",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://liverangewater.wd1.myworkdayjobs.com/wday/cxs/liverangewater/RangeWaterRealEstate/jobs",
+   "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 100
+   "seconds": 1
   },
   {
    "employer": "Riverstone Communities LLC",
    "status": "ok",
    "jobs": 2,
    "all_jobs_seen": 31,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "RPM Living",
    "status": "ok",
    "jobs": 20,
    "all_jobs_seen": 20,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "Sentral",
@@ -376,27 +369,25 @@
    "status": "ok",
    "jobs": 2,
    "all_jobs_seen": 2,
-   "seconds": 0
+   "seconds": 1
   },
   {
    "employer": "TRG Management Company",
    "status": "ok",
    "jobs": 3,
    "all_jobs_seen": 3,
-   "seconds": 33
+   "seconds": 4
   },
   {
    "employer": "Tribridge Residential",
-   "status": "ok",
-   "jobs": 4,
-   "all_jobs_seen": 10,
+   "status": "error: 404 Client Error: Not Found for url: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=d7b2019c-0de0-4225-a40a-37fe8bec49a2&ccId=&lang=en_U",
+   "jobs": 0,
    "seconds": 0
   },
   {
    "employer": "VEST Residential",
-   "status": "ok",
-   "jobs": 3,
-   "all_jobs_seen": 19,
+   "status": "error: 404 Client Error: Not Found for url: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=deb12c70-bf89-404c-8148-68d680812efd&ccId=9201136077",
+   "jobs": 0,
    "seconds": 0
   },
   {
@@ -404,7 +395,7 @@
    "status": "ok",
    "jobs": 0,
    "all_jobs_seen": 7,
-   "seconds": 1
+   "seconds": 0
   },
   {
    "employer": "Waterton Residential",
@@ -425,20 +416,20 @@
    "status": "ok",
    "jobs": 43,
    "all_jobs_seen": 45,
-   "seconds": 2
+   "seconds": 1
   },
   {
    "employer": "WinnResidential",
    "status": "ok",
    "jobs": 8,
    "all_jobs_seen": 296,
-   "seconds": 21
+   "seconds": 14
   },
   {
    "employer": "ZRS Management",
-   "status": "error: 429 Client Error: Too Many Requests for url: https://zrsmanagement.wd5.myworkdayjobs.com/wday/cxs/zrsmanagement/ZRS_Careers/jobs",
+   "status": "error: Expecting value: line 1 column 1 (char 0)",
    "jobs": 0,
-   "seconds": 100
+   "seconds": 31
   },
   {
    "employer": "(added by hand in manual_jobs.csv)",
@@ -561,12 +552,6 @@
    "title": "Security Officer Wed-Sun 3pm-11pm",
    "location": "Northern Virginia",
    "url": "https://job-boards.greenhouse.io/comstock/jobs/4535138009"
-  },
-  {
-   "employer": "Continental Realty Corporation",
-   "title": "Dir of Retail Investments - Hybrid or Remote Considered",
-   "location": "",
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ca7075c5-306b-43f4-ac35-ef1f578664aa&ccId=19000101_000001&lang=en_US&selectedMenuKey=CareerCenter&jobId=9203089115824_1"
   },
   {
    "employer": "Cortland Partners",
@@ -775,14 +760,14 @@
   {
    "employer": "Hawthorne Residential Partners",
    "title": "Maintenance Supervisor",
-   "location": "Montgomery AL",
-   "url": "https://job-boards.greenhouse.io/hrpliving/jobs/4544780009"
+   "location": "Montgomery AL; Pike Road AL",
+   "url": "https://job-boards.greenhouse.io/hrpliving/jobs/4544778009"
   },
   {
    "employer": "Hawthorne Residential Partners",
    "title": "Maintenance Supervisor",
-   "location": "Montgomery AL; Pike Road AL",
-   "url": "https://job-boards.greenhouse.io/hrpliving/jobs/4544778009"
+   "location": "Montgomery AL",
+   "url": "https://job-boards.greenhouse.io/hrpliving/jobs/4544780009"
   },
   {
    "employer": "Hawthorne Residential Partners",
@@ -915,12 +900,6 @@
    "title": "Director of Community Accounting",
    "location": "",
    "url": "https://sentral.breezy.hr/p/2046d8ae3d71-director-of-community-accounting"
-  },
-  {
-   "employer": "VEST Residential",
-   "title": "Maintenance Technician (Virginia Beach, VA)",
-   "location": " US",
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=deb12c70-bf89-404c-8148-68d680812efd&ccId=9201136077600_3&lang=en_US&selectedMenuKey=CareerCenter&jobId=9201527005476_101"
   },
   {
    "employer": "Walton Communities",
